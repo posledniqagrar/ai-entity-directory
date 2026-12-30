@@ -735,14 +735,17 @@
                     </div>
 
                     <!-- Desktop Pricing Filter -->
-                    <select id="pricing-filter-desktop" aria-label="Filter by pricing" class="hidden sm:block flex-shrink-0 whitespace-nowrap min-w-[138px] px-2.5 py-1.5 rounded-md text-xs text-white bg-[#1a1b32]/85 border border-white/10 outline-none focus:border-purple-500">
-                        <option value="all" style="background:#16172d;">All Pricing</option>
-                        <option value="free-or-freemium" style="background:#16172d;">Free &amp; Freemium</option>
-                        <option value="Free" style="background:#16172d;">100% Free</option>
-                        <option value="Freemium" style="background:#16172d;">Freemium</option>
-                        <option value="Paid" style="background:#16172d;">Paid</option>
-                        <option value="Open Source" style="background:#16172d;">Open Source</option>
-                    </select>
+                    <div class="hidden sm:block relative flex-shrink-0">
+                        <select id="pricing-filter-desktop" aria-label="Filter by pricing" class="h-[30px] appearance-none pl-2.5 pr-7 rounded-md text-xs text-white bg-[#1a1b32]/85 border border-white/10 outline-none focus:border-purple-500 cursor-pointer whitespace-nowrap">
+                            <option value="all" style="background:#16172d;">All Pricing</option>
+                            <option value="free-or-freemium" style="background:#16172d;">Free &amp; Freemium</option>
+                            <option value="Free" style="background:#16172d;">100% Free</option>
+                            <option value="Freemium" style="background:#16172d;">Freemium</option>
+                            <option value="Paid" style="background:#16172d;">Paid</option>
+                            <option value="Open Source" style="background:#16172d;">Open Source</option>
+                        </select>
+                        <span class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-white/70">▾</span>
+                    </div>
 
                     <!-- Search Field -->
                     <div class="w-full sm:w-64 relative flex-grow sm:flex-grow-0">

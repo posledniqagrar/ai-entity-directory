@@ -1,37 +1,73 @@
 const express = require('express');
 const { getDb } = require('../database');
-const { authenticate } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Get all services with pagination and filtering
+// Get all services with pagination, filtering, pricing, deals, and sorting
 router.get('/', async (req, res) => {
-  const { page = 1, limit = 12, search = '', category = '' } = req.query;
-  const offset = (page - 1) * limit;
+  const {
+    page = 1,
+    limit = 12,
+    search = '',
+    category = '',
+    pricing = '',
+    deals = '',
+    sort = 'featured'
+  } = req.query;
+
+  const pageNum = Math.max(1, parseInt(page) || 1);
+  const limitNum = Math.min(100, Math.max(1, parseInt(limit) || 12));
+  const offset = (pageNum - 1) * limitNum;
   const db = getDb();
-  
-  let query = 'SELECT * FROM services WHERE 1=1';
-  let countQuery = 'SELECT COUNT(*) as total FROM services WHERE 1=1';
+
+  let query = 'SELECT * FROM services WHERE status = "approved"';
+  let countQuery = 'SELECT COUNT(*) as total FROM services WHERE status = "approved"';
   const params = [];
-  
+
   if (search) {
-    query += ' AND (name LIKE ? OR description LIKE ?)';
-    countQuery += ' AND (name LIKE ? OR description LIKE ?)';
-    params.push(`%${search}%`, `%${search}%`);
+    query += ' AND (name LIKE ? OR description LIKE ? OR category LIKE ?)';
+    countQuery += ' AND (name LIKE ? OR description LIKE ? OR category LIKE ?)';
+    params.push(`%${search}%`, `%${search}%`, `%${search}%`);
   }
-  
-  if (category && category !== 'all') {
-    query += ' AND category = ?';
-    countQuery += ' AND category = ?';
+
+  if (category && category !== 'all' && category !== 'deals' && category !== 'guides') {
+    query += ' AND LOWER(category) = LOWER(?)';
+    countQuery += ' AND LOWER(category) = LOWER(?)';
     params.push(category);
   }
-  
-  query += ' ORDER BY is_featured DESC, name LIMIT ? OFFSET ?';
-  const services = await db.all(query, [...params, limit, offset]);
-  
+
+  if (deals === '1' || deals === 'true' || category === 'deals') {
+    query += ' AND is_deal = 1';
+    countQuery += ' AND is_deal = 1';
+  }
+
+  if (pricing && pricing !== 'all') {
+    if (pricing === 'free-or-freemium') {
+      query += ' AND LOWER(pricing_model) IN ("free", "freemium", "open source")';
+      countQuery += ' AND LOWER(pricing_model) IN ("free", "freemium", "open source")';
+    } else {
+      query += ' AND LOWER(pricing_model) = LOWER(?)';
+      countQuery += ' AND LOWER(pricing_model) = LOWER(?)';
+      params.push(pricing);
+    }
+  }
+
+  if (sort === 'rating') {
+    query += ' ORDER BY rating DESC, rating_count DESC, name ASC';
+  } else if (sort === 'name') {
+    query += ' ORDER BY name ASC';
+  } else if (sort === 'newest') {
+    query += ' ORDER BY id DESC';
+  } else {
+    query += ' ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC';
+  }
+
+  query += ' LIMIT ? OFFSET ?';
+  const services = await db.all(query, [...params, limitNum, offset]);
+
   const countResult = await db.get(countQuery, params);
   const total = countResult.total;
-  
+
   // Get favorites if user is authenticated
   let favorites = [];
   const token = req.cookies.token || req.headers.authorization?.split(' ')[1];
@@ -45,34 +81,67 @@ router.get('/', async (req, res) => {
       }
     } catch (e) {}
   }
-  
+
   res.json({
     services,
     favorites,
     pagination: {
-      currentPage: parseInt(page),
-      totalPages: Math.ceil(total / limit),
+      currentPage: pageNum,
+      totalPages: Math.max(1, Math.ceil(total / limitNum)),
       totalItems: total,
-      itemsPerPage: limit
+      itemsPerPage: limitNum
     }
   });
 });
 
-// Get all categories
+// Get native OS monetization placements (Sponsored Desktop Shortcuts & Pinned Start Menu Apps)
+router.get('/placements', async (req, res) => {
+  const db = getDb();
+  const sponsored = await db.all(
+    'SELECT id, name, slug, category, logo_url, pricing_model, rating, sponsor_tier, deal_badge FROM services WHERE status = "approved" AND is_sponsored = 1 ORDER BY is_featured DESC, rating DESC'
+  );
+  const dealsCountRow = await db.get('SELECT COUNT(*) as count FROM services WHERE status = "approved" AND is_deal = 1');
+
+  res.json({
+    desktopShortcuts: sponsored.filter(s => s.sponsor_tier === 'desktop_shortcut').slice(0, 3),
+    pinnedStartApps: sponsored.filter(s => s.sponsor_tier === 'pinned_start' || s.sponsor_tier === 'desktop_shortcut').slice(0, 4),
+    dealsCount: dealsCountRow?.count || 0
+  });
+});
+
+// Get all categories with counts
 router.get('/categories', async (req, res) => {
   const db = getDb();
-  const categories = await db.all('SELECT DISTINCT category FROM services ORDER BY category');
+  const categories = await db.all('SELECT DISTINCT category FROM services WHERE status = "approved" ORDER BY category');
   res.json(categories.map(c => c.category));
 });
 
-// Get single service
+// Get single service by slug
+router.get('/slug/:slug', async (req, res) => {
+  const db = getDb();
+  const service = await db.get('SELECT * FROM services WHERE slug = ? AND status = "approved"', [req.params.slug]);
+  if (!service) {
+    return res.status(404).json({ error: 'Service not found' });
+  }
+  const related = await db.all(
+    'SELECT id, name, slug, category, logo_url, pricing_model, rating FROM services WHERE status = "approved" AND category = ? AND id != ? ORDER BY is_featured DESC, rating DESC LIMIT 4',
+    [service.category, service.id]
+  );
+  res.json({ ...service, related });
+});
+
+// Get single service by ID
 router.get('/:id', async (req, res) => {
   const db = getDb();
   const service = await db.get('SELECT * FROM services WHERE id = ?', [req.params.id]);
   if (!service) {
     return res.status(404).json({ error: 'Service not found' });
   }
-  res.json(service);
+  const related = await db.all(
+    'SELECT id, name, slug, category, logo_url, pricing_model, rating FROM services WHERE status = "approved" AND category = ? AND id != ? ORDER BY is_featured DESC, rating DESC LIMIT 4',
+    [service.category, service.id]
+  );
+  res.json({ ...service, related });
 });
 
 module.exports = router;

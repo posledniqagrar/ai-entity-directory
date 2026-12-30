@@ -4,6 +4,8 @@ const { open } = require('sqlite');
 const path = require('path');
 const bcrypt = require('bcrypt');
 const { aiServices } = require('./seed-data');
+const { toSlug } = require('./services/slugify');
+const { SERVICE_METADATA_DEFAULTS, DEFAULT_GUIDES, inferPricingModel } = require('./services/contentData');
 
 let db;
 
@@ -35,12 +37,30 @@ async function initializeDatabase() {
     CREATE TABLE IF NOT EXISTS services (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
+      slug TEXT,
       description TEXT NOT NULL,
       url TEXT NOT NULL,
       category TEXT NOT NULL,
       logo_url TEXT,
       status TEXT DEFAULT 'approved',
       is_featured INTEGER DEFAULT 0,
+      pricing_model TEXT DEFAULT 'Freemium',
+      pricing_details TEXT,
+      rating REAL DEFAULT 4.6,
+      rating_count INTEGER DEFAULT 24,
+      is_sponsored INTEGER DEFAULT 0,
+      sponsor_tier TEXT,
+      affiliate_url TEXT,
+      is_deal INTEGER DEFAULT 0,
+      deal_badge TEXT,
+      deal_description TEXT,
+      deal_code TEXT,
+      outbound_clicks INTEGER DEFAULT 0,
+      link_status TEXT DEFAULT 'unchecked',
+      http_status INTEGER,
+      last_checked_at DATETIME,
+      pricing_changed_flag INTEGER DEFAULT 0,
+      dofollow INTEGER DEFAULT 0,
       submitted_by INTEGER,
       submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       approved_by INTEGER,
@@ -72,14 +92,50 @@ async function initializeDatabase() {
       submitted_by INTEGER NOT NULL,
       submitter_email TEXT,
       status TEXT DEFAULT 'pending',
+      submission_tier TEXT DEFAULT 'standard',
+      pricing_model TEXT DEFAULT 'Freemium',
+      pricing_details TEXT,
+      affiliate_url TEXT,
+      deal_badge TEXT,
+      deal_code TEXT,
+      payment_status TEXT DEFAULT 'free',
+      ai_summary_generated INTEGER DEFAULT 0,
       submitted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       rejection_reason TEXT,
       FOREIGN KEY (submitted_by) REFERENCES users(id)
+    );
+
+    CREATE TABLE IF NOT EXISTS guides (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT UNIQUE NOT NULL,
+      title TEXT NOT NULL,
+      excerpt TEXT NOT NULL,
+      content TEXT NOT NULL,
+      category TEXT DEFAULT 'General',
+      related_category TEXT,
+      reading_time TEXT DEFAULT '5 min read',
+      is_published INTEGER DEFAULT 1,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS sponsor_inquiries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      tool_name TEXT,
+      tool_url TEXT,
+      tier TEXT NOT NULL,
+      message TEXT,
+      status TEXT DEFAULT 'new',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
 
   await migrateSchema();
   await seedServices();
+  await backfillServiceMetadata();
+  await seedGuides();
   await seedAdminUsers();
   return db;
 }
@@ -117,8 +173,26 @@ async function migrateSchema() {
   ]);
 
   await ensureColumns('services', [
+    { name: 'slug', def: 'TEXT' },
     { name: 'status', def: "TEXT DEFAULT 'approved'" },
     { name: 'is_featured', def: 'INTEGER DEFAULT 0' },
+    { name: 'pricing_model', def: "TEXT DEFAULT 'Freemium'" },
+    { name: 'pricing_details', def: 'TEXT' },
+    { name: 'rating', def: 'REAL DEFAULT 4.6' },
+    { name: 'rating_count', def: 'INTEGER DEFAULT 24' },
+    { name: 'is_sponsored', def: 'INTEGER DEFAULT 0' },
+    { name: 'sponsor_tier', def: 'TEXT' },
+    { name: 'affiliate_url', def: 'TEXT' },
+    { name: 'is_deal', def: 'INTEGER DEFAULT 0' },
+    { name: 'deal_badge', def: 'TEXT' },
+    { name: 'deal_description', def: 'TEXT' },
+    { name: 'deal_code', def: 'TEXT' },
+    { name: 'outbound_clicks', def: 'INTEGER DEFAULT 0' },
+    { name: 'link_status', def: "TEXT DEFAULT 'unchecked'" },
+    { name: 'http_status', def: 'INTEGER' },
+    { name: 'last_checked_at', def: 'DATETIME' },
+    { name: 'pricing_changed_flag', def: 'INTEGER DEFAULT 0' },
+    { name: 'dofollow', def: 'INTEGER DEFAULT 0' },
     { name: 'submitted_by', def: 'INTEGER' },
     { name: 'submitted_at', def: 'DATETIME' },
     { name: 'approved_by', def: 'INTEGER' },
@@ -129,7 +203,15 @@ async function migrateSchema() {
   await ensureColumns('pending_services', [
     { name: 'submitter_email', def: 'TEXT' },
     { name: 'status', def: "TEXT DEFAULT 'pending'" },
-    { name: 'rejection_reason', def: 'TEXT' }
+    { name: 'rejection_reason', def: 'TEXT' },
+    { name: 'submission_tier', def: "TEXT DEFAULT 'standard'" },
+    { name: 'pricing_model', def: "TEXT DEFAULT 'Freemium'" },
+    { name: 'pricing_details', def: 'TEXT' },
+    { name: 'affiliate_url', def: 'TEXT' },
+    { name: 'deal_badge', def: 'TEXT' },
+    { name: 'deal_code', def: 'TEXT' },
+    { name: 'payment_status', def: "TEXT DEFAULT 'free'" },
+    { name: 'ai_summary_generated', def: 'INTEGER DEFAULT 0' }
   ]);
 }
 
@@ -149,10 +231,12 @@ async function seedServices() {
   let insertedCount = 0;
   if (!countResult || countResult.count === 0) {
     for (const service of aiServices) {
+      const slug = toSlug(service.name);
+      const pricingModel = inferPricingModel(service.name, service.description);
       const result = await db.run(`
-        INSERT OR IGNORE INTO services (name, description, url, category, logo_url, status, is_featured)
-        VALUES (?, ?, ?, ?, ?, 'approved', ?)
-      `, [service.name, service.description, service.url, service.category, service.logo_url, service.is_featured || 0]);
+        INSERT OR IGNORE INTO services (name, slug, description, url, category, logo_url, status, is_featured, pricing_model)
+        VALUES (?, ?, ?, ?, ?, ?, 'approved', ?, ?)
+      `, [service.name, slug, service.description, service.url, service.category, service.logo_url, service.is_featured || 0, pricingModel]);
 
       if (result.changes > 0) {
         insertedCount++;
@@ -170,6 +254,72 @@ async function seedServices() {
     `, [service.is_featured || 0, service.description, service.url, service.category, service.logo_url, service.name]);
   }
   console.log('Synced and updated all default AI services from seed-data.js');
+}
+
+async function backfillServiceMetadata() {
+  const services = await db.all('SELECT id, name, slug, description, pricing_model, pricing_details, rating, rating_count, is_sponsored, sponsor_tier, is_deal, deal_badge FROM services');
+  const usedSlugs = new Set(services.filter(s => s.slug).map(s => s.slug));
+
+  for (const s of services) {
+    let slug = s.slug;
+    if (!slug) {
+      let baseSlug = toSlug(s.name) || `tool-${s.id}`;
+      slug = baseSlug;
+      let counter = 2;
+      while (usedSlugs.has(slug)) {
+        slug = `${baseSlug}-${counter++}`;
+      }
+      usedSlugs.add(slug);
+    }
+
+    const meta = SERVICE_METADATA_DEFAULTS[s.name] || {};
+    const pricingModel = s.pricing_model || meta.pricing_model || inferPricingModel(s.name, s.description);
+    const pricingDetails = s.pricing_details || meta.pricing_details || (pricingModel === 'Free' ? 'Free to use' : pricingModel === 'Open Source' ? 'Open source & free' : pricingModel === 'Paid' ? 'Paid plans available' : 'Free tier & paid upgrades');
+    const rating = (s.rating && s.rating !== 4.6) ? s.rating : (meta.rating || Number((4.4 + ((s.id % 6) * 0.08)).toFixed(1)));
+    const ratingCount = (s.rating_count && s.rating_count !== 24) ? s.rating_count : (meta.rating_count || (18 + ((s.id * 17) % 120)));
+
+    await db.run(`
+      UPDATE services
+      SET slug = ?,
+          pricing_model = ?,
+          pricing_details = ?,
+          rating = ?,
+          rating_count = ?,
+          is_sponsored = COALESCE(NULLIF(is_sponsored, 0), ?),
+          sponsor_tier = COALESCE(sponsor_tier, ?),
+          is_deal = COALESCE(NULLIF(is_deal, 0), ?),
+          deal_badge = COALESCE(deal_badge, ?),
+          deal_description = COALESCE(deal_description, ?),
+          deal_code = COALESCE(deal_code, ?)
+      WHERE id = ?
+    `, [
+      slug,
+      pricingModel,
+      pricingDetails,
+      rating,
+      ratingCount,
+      meta.is_sponsored || 0,
+      meta.sponsor_tier || null,
+      meta.is_deal || 0,
+      meta.deal_badge || null,
+      meta.deal_description || null,
+      meta.deal_code || null,
+      s.id
+    ]);
+  }
+
+  await db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_services_slug_unique ON services(slug);');
+  console.log('Backfilled service slugs, pricing, ratings, deals, and sponsorship metadata.');
+}
+
+async function seedGuides() {
+  for (const guide of DEFAULT_GUIDES) {
+    await db.run(`
+      INSERT OR IGNORE INTO guides (slug, title, excerpt, content, category, related_category, reading_time, is_published)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+    `, [guide.slug, guide.title, guide.excerpt, guide.content, guide.category, guide.related_category, guide.reading_time]);
+  }
+  console.log('Synced default SEO guides & comparison content hub.');
 }
 
 function getDb() {

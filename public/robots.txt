@@ -1,7 +1,14 @@
 User-agent: *
 Allow: /
+Allow: /tool/
+Allow: /category/
+Allow: /best/
+Allow: /deals
+Allow: /guides
+Allow: /compare/
 Disallow: /admin
 Disallow: /api/admin/
 Disallow: /api/auth/
+Disallow: /go/
 
 Sitemap: https://aientity.co.uk/sitemap.xml

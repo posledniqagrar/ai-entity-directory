@@ -323,37 +323,37 @@
     <div class="desktop-env min-h-[100dvh] flex flex-col justify-between">
 
         <!-- Navigation Bar -->
-        <nav class="bg-black/35 backdrop-blur-md border-b border-white/15 sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-14">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center overflow-hidden bg-transparent">
+        <nav class="bg-black/35 backdrop-blur-md border-b border-white/15 sticky top-0 z-50" style="padding-top: env(safe-area-inset-top, 0px);">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-14 gap-2">
+                    <div class="flex items-center space-x-2.5 min-w-0">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center overflow-hidden bg-transparent flex-shrink-0">
                             <img src="/images/aie-logo.png?v=8" alt="AI Entity logo" class="w-full h-full object-cover" />
                         </div>
-                        <div>
-                            <a href="/" class="text-lg font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                        <div class="min-w-0">
+                            <a href="/" class="text-base sm:text-lg font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent block truncate">
                                 AI Entity
                             </a>
-                            <p class="text-[10px] text-purple-300/60 leading-tight">Premium AI Directory</p>
+                            <p class="text-[10px] text-purple-300/60 leading-tight hidden sm:block">Premium AI Directory</p>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-4">
-                        <a href="/" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">← Desktop Directory</a>
-                        <a href="/profile" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Favorites Folder</a>
-                        <button onclick="logout()" class="aero-btn bg-red-600/35 border-red-500/30 px-4 py-1.5 rounded text-xs font-semibold hover:bg-red-600/45">Logout</button>
+                    <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
+                        <a href="/" class="aero-btn px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold">← Desktop</a>
+                        <a href="/profile" class="aero-btn px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hidden sm:inline-block">Favorites</a>
+                        <button onclick="logout()" class="aero-btn bg-red-600/35 border-red-500/30 px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hover:bg-red-600/45">Logout</button>
                     </div>
                 </div>
             </div>
         </nav>
 
         <!-- Main Window Container -->
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+        <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 flex-grow w-full">
             <div id="submit-window" class="aero-glass rounded-xl border border-white/25 flex flex-col overflow-hidden w-full">
                 <!-- Window Header (Title Bar) -->
                 <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10">
                     <div class="flex items-center space-x-2">
                         <span>📝</span>
-                        <span class="text-xs font-semibold text-white/90">Submit AI Service Wizard</span>
+                        <span class="text-xs font-semibold text-white/90">Submit AI Service Wizard (AI Auto-Fill Enabled)</span>
                     </div>
                     <!-- Window Controls -->
                     <div class="flex items-center space-x-1.5">
@@ -363,89 +363,176 @@
                 </div>
 
                 <!-- Window Content body -->
-                <div class="p-6 bg-[#16172d]/85 text-white select-text space-y-6">
+                <div class="p-4 sm:p-6 bg-[#16172d]/85 text-white select-text space-y-5">
                     <div>
-                        <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                            Submit an AI Service (100% Free)
+                        <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                            Submit an AI Service
                         </h1>
-                        <p class="text-white/60 text-xs mt-1">Know a great AI tool? Submit it for a free review and help grow our community. There are no fees to list, forever.</p>
+                        <p class="text-white/65 text-xs mt-1">Standard directory listings are 100% free forever — or choose Fast-Track for 48-hour guaranteed review, do-follow SEO backlink, and custom placement.</p>
                     </div>
 
                     <form id="submit-form" class="space-y-4">
+                        <!-- Submission Tier Selector -->
                         <div>
-                            <label class="block text-xs font-semibold text-white/70 mb-1">Service Name *</label>
-                            <input type="text" id="name" required placeholder="e.g. Jasper"
-                                   class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="block text-xs font-semibold text-white/80">Select Listing Tier</label>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-bold uppercase">🎉 85% Off Launch Pricing</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="p-3 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-white">Standard</span>
+                                        <input type="radio" name="submission_tier" value="standard" checked class="accent-purple-500">
+                                    </div>
+                                    <div class="text-base font-extrabold text-emerald-300 mt-1">£0 <span class="text-[10px] font-normal text-white/50">Free</span></div>
+                                    <p class="text-[10px] text-white/60 mt-1">Community review queue &amp; indexable SEO tool page.</p>
+                                </label>
+                                <label class="p-3 rounded-lg border border-blue-400/35 bg-blue-500/10 hover:bg-blue-500/15 cursor-pointer transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-blue-200">⚡ Fast-Track</span>
+                                        <input type="radio" name="submission_tier" value="fast_track" class="accent-blue-500">
+                                    </div>
+                                    <div class="flex items-baseline gap-1.5 mt-1">
+                                        <span class="text-base font-extrabold text-white">£6</span>
+                                        <span class="text-[11px] line-through text-white/40">£39</span>
+                                        <span class="text-[10px] font-normal text-white/55">one-time</span>
+                                    </div>
+                                    <p class="text-[10px] text-white/70 mt-1">48h guaranteed review, do-follow backlink &amp; custom icon.</p>
+                                </label>
+                                <label class="p-3 rounded-lg border border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/15 cursor-pointer transition flex flex-col justify-between">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-amber-200">🚀 Featured</span>
+                                        <input type="radio" name="submission_tier" value="featured" class="accent-amber-500">
+                                    </div>
+                                    <div class="flex items-baseline gap-1.5 mt-1">
+                                        <span class="text-base font-extrabold text-white">£12</span>
+                                        <span class="text-[11px] line-through text-white/40">£79</span>
+                                        <span class="text-[10px] font-normal text-white/55">30 days</span>
+                                    </div>
+                                    <p class="text-[10px] text-white/70 mt-1">Fast-Track + Pinned Start Menu App &amp; Deals spotlight.</p>
+                                </label>
+                            </div>
                         </div>
-                        
+
+                        <!-- URL + AI Auto-Fill Pipeline -->
                         <div>
-                            <label class="block text-xs font-semibold text-white/70 mb-1">Description *</label>
-                            <textarea id="description" rows="3" required placeholder="What does this AI service do..."
+                            <label class="block text-xs font-semibold text-white/75 mb-1">Website URL *</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="url" required placeholder="https://your-ai-tool.com"
+                                       class="flex-grow px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none">
+                                <button type="button" id="ai-autofill-btn" onclick="autoFillFromUrl()"
+                                        class="aero-btn aero-btn-blue px-4 py-2.5 rounded text-xs font-semibold whitespace-nowrap">
+                                    ✨ Auto-Fill with AI
+                                </button>
+                            </div>
+                            <p id="autofill-status" class="text-[10px] text-purple-300/80 mt-1">Paste your homepage URL and click Auto-Fill to automatically extract summary, category, pricing, and icon.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-white/75 mb-1">Service Name *</label>
+                                <input type="text" id="name" required placeholder="e.g. OpusClip"
+                                       class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-white/75 mb-1">Category *</label>
+                                <select id="category" required class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all text-white outline-none">
+                                    <option value="" style="background-color: #16172d;">Select a category</option>
+                                    <option value="Text" style="background-color: #16172d;">Text &amp; Writing</option>
+                                    <option value="Image" style="background-color: #16172d;">Image Generation</option>
+                                    <option value="Video" style="background-color: #16172d;">Video Creation</option>
+                                    <option value="Audio" style="background-color: #16172d;">Audio &amp; Voice</option>
+                                    <option value="Code" style="background-color: #16172d;">Code &amp; Development</option>
+                                    <option value="Productivity" style="background-color: #16172d;">Productivity</option>
+                                    <option value="Data" style="background-color: #16172d;">Data &amp; Analytics</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-white/75 mb-1">Description *</label>
+                            <textarea id="description" rows="3" required placeholder="Plain-English description of what this AI service does..."
                                       class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none"></textarea>
-                            <p class="text-[10px] text-white/40 mt-0.5">Brief description of what this AI service does (max 500 chars)</p>
+                            <p class="text-[10px] text-white/40 mt-0.5">Clear summary shown in Explorer &amp; Google SoftwareApplication schema (max 500 chars)</p>
                         </div>
-                        
-                        <div>
-                            <label class="block text-xs font-semibold text-white/70 mb-1">Website URL *</label>
-                            <input type="url" id="url" required placeholder="https://example.com"
-                                   class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-white/75 mb-1">Pricing Model *</label>
+                                <select id="pricing_model" class="w-full px-3 py-2.5 rounded text-xs outline-none">
+                                    <option value="Freemium" style="background-color: #16172d;">Freemium</option>
+                                    <option value="Free" style="background-color: #16172d;">100% Free</option>
+                                    <option value="Paid" style="background-color: #16172d;">Paid</option>
+                                    <option value="Open Source" style="background-color: #16172d;">Open Source</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-white/75 mb-1">Pricing Summary (Optional)</label>
+                                <input type="text" id="pricing_details" placeholder="e.g. Free tier; Pro from $19/mo"
+                                       class="w-full px-3 py-2.5 rounded text-xs outline-none">
+                            </div>
                         </div>
-                        
-                        <div>
-                            <label class="block text-xs font-semibold text-white/70 mb-1">Category *</label>
-                            <select id="category" required class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all text-white outline-none">
-                                <option value="" style="background-color: #16172d;">Select a category</option>
-                                <option value="Text" style="background-color: #16172d;">Text & Writing</option>
-                                <option value="Image" style="background-color: #16172d;">Image Generation</option>
-                                <option value="Video" style="background-color: #16172d;">Video Creation</option>
-                                <option value="Audio" style="background-color: #16172d;">Audio & Voice</option>
-                                <option value="Code" style="background-color: #16172d;">Code & Development</option>
-                                <option value="Productivity" style="background-color: #16172d;">Productivity</option>
-                                <option value="Data" style="background-color: #16172d;">Data & Analytics</option>
-                            </select>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-white/75 mb-1">Custom Window Icon / Logo URL (Optional)</label>
+                                <input type="url" id="logo_url" placeholder="https://example.com/logo.png"
+                                       class="w-full px-3 py-2.5 rounded text-xs outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-white/75 mb-1">Affiliate / Partner URL (Optional)</label>
+                                <input type="url" id="affiliate_url" placeholder="https://example.com/?via=aientity"
+                                       class="w-full px-3 py-2.5 rounded text-xs outline-none">
+                            </div>
                         </div>
-                        
-                        <div>
-                            <label class="block text-xs font-semibold text-white/70 mb-1">Logo URL (Optional)</label>
-                            <input type="url" id="logo_url" placeholder="https://example.com/logo.png"
-                                   class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none">
-                            <p class="text-[10px] text-white/40 mt-0.5">Leave blank for auto-generated avatar logo</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-300 mb-1">🎁 Deal Badge (Optional — lists in Deals Folder)</label>
+                                <input type="text" id="deal_badge" placeholder="e.g. 20% Off Annual or 100 Free Credits"
+                                       class="w-full px-3 py-2 rounded text-xs outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-300 mb-1">Promo Code (Optional)</label>
+                                <input type="text" id="deal_code" placeholder="e.g. AIENTITY20"
+                                       class="w-full px-3 py-2 rounded text-xs outline-none">
+                            </div>
                         </div>
-                        
+
                         <div class="bg-purple-950/20 border border-purple-500/20 rounded-lg p-3.5">
                             <p class="text-xs text-purple-300 leading-normal">
-                                <strong>📝 Review Process:</strong> Your submission will be reviewed by our team. 
-                                You will see its updated status under "My Submissions" below once it is processed.
+                                <strong>📝 Review Process:</strong> Standard listings are 100% free forever. Fast-Track (£6) and Featured (£12) open secure Stripe checkout right after submitting for guaranteed 48-hour priority review.
                             </p>
                         </div>
-                        
-                        <button type="submit" 
+
+                        <button type="submit"
                                 class="w-full aero-btn aero-btn-blue text-white py-2.5 rounded text-xs font-semibold transition">
-                            Submit for Review
+                            Submit AI Service
                         </button>
                     </form>
 
-                    <div id="success-message" class="hidden bg-green-500/10 border border-green-500/30 rounded-lg p-3 text-green-300 text-xs"></div>
+                    <div id="paid-banner" class="hidden bg-emerald-500/15 border border-emerald-400/40 rounded-lg p-3.5 text-emerald-200 text-xs font-semibold"></div>
+                    <div id="success-message" class="hidden bg-green-500/10 border border-green-500/30 rounded-lg p-3.5 text-green-300 text-xs space-y-2.5"></div>
                     <div id="error-message" class="hidden bg-red-500/10 border border-red-500/30 rounded-lg p-3 text-red-300 text-xs"></div>
                 </div>
             </div>
 
             <!-- Submissions list window frame -->
-            <div id="submissions-window" class="aero-glass rounded-xl border border-white/25 flex flex-col overflow-hidden w-full mt-8">
+            <div id="submissions-window" class="aero-glass rounded-xl border border-white/25 flex flex-col overflow-hidden w-full mt-6 sm:mt-8">
                 <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10">
                     <div class="flex items-center space-x-2">
                         <span>📂</span>
                         <span class="text-xs font-semibold text-white/90">My Submissions Folder</span>
                     </div>
                 </div>
-                <div class="p-6 bg-[#16172d]/85 text-white select-text space-y-4">
+                <div class="p-4 sm:p-6 bg-[#16172d]/85 text-white select-text space-y-4">
                     <div id="submissions-list" class="space-y-3"></div>
                 </div>
             </div>
         </div>
 
         <!-- Footer -->
-        <footer class="border-t border-white/10 py-6 bg-black/25 text-center text-xs text-white/40">
+        <footer class="border-t border-white/10 py-6 bg-black/25 text-center text-xs text-white/40" style="padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-center space-x-2 items-center mb-2">
                 <img src="/images/aie-logo.png?v=8" alt="AI Entity logo" class="w-6 h-6 object-contain" />
                 <span class="font-medium text-white/60">AI Entity System</span>
@@ -456,25 +543,75 @@
     </div>
 
     <script>
-        // Apply saved theme preference
         const savedTheme = localStorage.getItem('selected-theme') || 'win7';
-        if (savedTheme === 'win98') {
-            document.body.classList.add('theme-win98');
-        } else if (savedTheme === 'win11') {
-            document.body.classList.add('theme-win11');
-        } else {
-            document.body.classList.add('theme-win7');
-        }
+        if (savedTheme === 'win98') document.body.classList.add('theme-win98');
+        else if (savedTheme === 'win11') document.body.classList.add('theme-win11');
+        else document.body.classList.add('theme-win7');
 
         let currentUser = null;
+        let aiSummaryUsed = 0;
+
+        // Pre-select tier or show Stripe paid confirmation from query string
+        (function preselectTier() {
+            const params = new URLSearchParams(window.location.search);
+            const tierParam = params.get('tier');
+            if (tierParam) {
+                const radio = document.querySelector(`input[name="submission_tier"][value="${tierParam}"]`);
+                if (radio) radio.checked = true;
+            }
+            const paidParam = params.get('paid');
+            if (paidParam) {
+                const banner = document.getElementById('paid-banner');
+                if (banner) {
+                    banner.textContent = paidParam === 'featured'
+                        ? '✅ Payment confirmed for Featured Spotlight (£12)! Your listing is prioritized for 48-hour review and 30-day Start Menu placement.'
+                        : '✅ Payment confirmed for Fast-Track Listing (£6)! Your listing is prioritized for guaranteed 48-hour review and do-follow SEO backlink.';
+                    banner.classList.remove('hidden');
+                }
+            }
+        })();
+
+        async function autoFillFromUrl() {
+            const urlVal = document.getElementById('url').value.trim();
+            const btn = document.getElementById('ai-autofill-btn');
+            const status = document.getElementById('autofill-status');
+            if (!urlVal) {
+                status.textContent = 'Please enter a valid website URL first.';
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Analyzing...';
+            status.textContent = 'Scraping homepage metadata, summarizing in plain English, and detecting pricing...';
+            try {
+                const resp = await fetch('/api/submissions/analyze-url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ url: urlVal })
+                });
+                const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'Analysis failed');
+
+                if (data.name) document.getElementById('name').value = data.name;
+                if (data.description) document.getElementById('description').value = data.description;
+                if (data.category) document.getElementById('category').value = data.category;
+                if (data.pricing_model) document.getElementById('pricing_model').value = data.pricing_model;
+                if (data.pricing_details) document.getElementById('pricing_details').value = data.pricing_details;
+                if (data.logo_url) document.getElementById('logo_url').value = data.logo_url;
+                aiSummaryUsed = 1;
+                status.textContent = `✓ Auto-filled ${data.name} (${data.category}, ${data.pricing_model})${data.ai_enriched ? ' via LLM' : ' via Smart Scraper'}. Review and submit!`;
+            } catch (err) {
+                status.textContent = 'Could not auto-fill URL: ' + err.message;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '✨ Auto-Fill with AI';
+            }
+        }
 
         async function checkAuth() {
             try {
                 const response = await fetch('/api/auth/me', { credentials: 'include' });
-                if (!response.ok) {
-                    window.location.href = '/login';
-                    return;
-                }
+                if (!response.ok) { window.location.href = '/login'; return; }
                 const data = await response.json();
                 currentUser = data.user;
                 loadMySubmissions();
@@ -487,22 +624,23 @@
             try {
                 const response = await fetch('/api/submissions/my-submissions', { credentials: 'include' });
                 const submissions = await response.json();
-                
                 const container = document.getElementById('submissions-list');
                 if (submissions.length === 0) {
                     container.innerHTML = '<p class="text-white/40 text-xs">You haven\'t submitted any services yet.</p>';
                     return;
                 }
-                
                 container.innerHTML = submissions.map(sub => `
-                    <div class="border border-white/10 bg-[#1b1c35]/50 rounded-lg p-4 relative overflow-hidden group select-none">
-                        <div class="absolute top-0 left-0 right-0 h-[40%] bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
-                        <div class="flex justify-between items-start relative z-10">
+                    <div class="border border-white/10 bg-[#1b1c35]/50 rounded-lg p-4 relative overflow-hidden">
+                        <div class="flex justify-between items-start gap-2">
                             <div class="w-full">
-                                <h3 class="font-semibold text-sm text-white">${sub.name}</h3>
-                                <p class="text-white/60 text-xs mt-1 leading-normal select-text">${sub.description.substring(0, 150)}...</p>
-                                <div class="flex items-center gap-3 mt-3 flex-wrap text-[10px]">
+                                <div class="flex items-center justify-between flex-wrap gap-2">
+                                    <h3 class="font-semibold text-sm text-white">${sub.name}</h3>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 uppercase font-bold">${sub.submission_tier || 'standard'}</span>
+                                </div>
+                                <p class="text-white/65 text-xs mt-1 leading-normal">${sub.description.substring(0, 150)}...</p>
+                                <div class="flex items-center gap-2.5 mt-3 flex-wrap text-[10px]">
                                     <span class="px-2 py-0.5 rounded font-semibold ${getStatusColor(sub.status)}">${sub.status}</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/25">${sub.pricing_model || 'Freemium'}</span>
                                     <span class="text-white/40">Submitted: ${new Date(sub.submitted_at).toLocaleDateString()}</span>
                                 </div>
                                 ${sub.rejection_reason ? `<div class="mt-2.5 p-2.5 bg-red-500/10 border border-red-500/20 rounded text-xs text-red-300"><strong>Rejection Reason:</strong> ${sub.rejection_reason}</div>` : ''}
@@ -526,21 +664,27 @@
 
         document.getElementById('submit-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+            const selectedTier = document.querySelector('input[name="submission_tier"]:checked')?.value || 'standard';
             const submitData = {
                 name: document.getElementById('name').value,
                 description: document.getElementById('description').value,
                 url: document.getElementById('url').value,
                 category: document.getElementById('category').value,
-                logo_url: document.getElementById('logo_url').value
+                logo_url: document.getElementById('logo_url').value,
+                submission_tier: selectedTier,
+                pricing_model: document.getElementById('pricing_model').value,
+                pricing_details: document.getElementById('pricing_details').value,
+                affiliate_url: document.getElementById('affiliate_url').value,
+                deal_badge: document.getElementById('deal_badge').value,
+                deal_code: document.getElementById('deal_code').value,
+                ai_summary_generated: aiSummaryUsed
             };
-            
+
             const successDiv = document.getElementById('success-message');
             const errorDiv = document.getElementById('error-message');
-            
             successDiv.classList.add('hidden');
             errorDiv.classList.add('hidden');
-            
+
             try {
                 const response = await fetch('/api/submissions/submit', {
                     method: 'POST',
@@ -548,15 +692,26 @@
                     credentials: 'include',
                     body: JSON.stringify(submitData)
                 });
-                
+                const data = await response.json();
                 if (response.ok) {
-                    successDiv.textContent = 'Service submitted successfully. Admin will review it shortly.';
+                    if (data.paymentUrl) {
+                        const priceText = data.tier === 'featured' ? '£12' : '£6';
+                        successDiv.innerHTML = `
+                            <div>${data.message}</div>
+                            <a href="${data.paymentUrl}" target="_blank" rel="noopener noreferrer"
+                               class="inline-block aero-btn aero-btn-blue px-4 py-2 rounded text-xs font-bold text-white">
+                               💳 Complete Secure Stripe Checkout (${priceText}) →
+                            </a>
+                        `;
+                    } else {
+                        successDiv.textContent = data.message || 'Service submitted successfully.';
+                    }
                     successDiv.classList.remove('hidden');
                     document.getElementById('submit-form').reset();
+                    aiSummaryUsed = 0;
                     loadMySubmissions();
                 } else {
-                    const data = await response.json();
-                    errorDiv.textContent = data.error || 'Submission failed';
+                    errorDiv.textContent = data.error || (data.errors ? data.errors.map(x => x.msg).join(', ') : 'Submission failed');
                     errorDiv.classList.remove('hidden');
                 }
             } catch (error) {

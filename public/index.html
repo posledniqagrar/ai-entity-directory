@@ -455,6 +455,7 @@
             box-shadow: none !important;
         }
         .theme-win98 #taskbar-active-tabs button,
+        .theme-win98 #taskbar a[href="/submit"],
         .theme-win98 #taskbar button:not(#start-button):not(#language-tray-btn) {
             border-top: 2px solid #ffffff !important;
             border-left: 2px solid #ffffff !important;
@@ -721,9 +722,14 @@
                             </div>
                         </div>
                     </div>
-                    <button onclick="openSponsorModal()" class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold transition">
-                        🚀 Promote Your AI
-                    </button>
+                    <div class="flex items-center space-x-2">
+                        <a href="/submit" class="text-[10px] px-2.5 py-0.5 rounded bg-purple-500/25 hover:bg-purple-500/40 text-purple-100 border border-purple-400/40 font-semibold transition">
+                            📝 Submit AI Service
+                        </a>
+                        <button onclick="openSponsorModal()" class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold transition">
+                            🚀 Promote Your AI
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Navigation Bar (Address Bar, Pricing Filter & Search) -->
@@ -784,6 +790,7 @@
                                 </select>
                             </div>
                             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                                <a href="/submit" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-purple-600/35 border border-purple-400/50 text-white font-bold">📝 Submit AI</a>
                                 <button onclick="openDealsFolder()" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">🎁 Deals</button>
                                 <button onclick="openGuidesHub()" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-200 font-semibold">📚 Guides</button>
                                 <button onclick="openBestOf('free-ai-video-editors')" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200 font-semibold">🎬 Free Video AI</button>
@@ -839,6 +846,12 @@
                         <span class="text-base">💻</span>
                         <span class="text-xs text-white/90 hidden sm:inline font-semibold">Directory Explorer</span>
                     </button>
+
+                    <!-- Submit AI Service Quick Launch in Taskbar -->
+                    <a href="/submit" aria-label="Submit an AI Service" class="h-9 px-2.5 sm:px-3 rounded bg-purple-600/35 border border-purple-400/45 flex items-center space-x-1.5 hover:bg-purple-600/50 transition flex-shrink-0 shadow-sm">
+                        <span class="text-sm sm:text-base">📝</span>
+                        <span class="text-[11px] sm:text-xs text-white font-semibold whitespace-nowrap">Submit AI</span>
+                    </a>
                 </div>
 
                 <!-- Taskbar Tabs Center (Active Windows) -->
@@ -918,7 +931,7 @@
                         <div onclick="goToFavoritesPage()" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
                             <span>⭐</span><span>Favorites</span>
                         </div>
-                        <div onclick="goToSubmitPage()" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
+                        <div onclick="goToSubmitPage()" class="flex items-center space-x-2 px-2 py-1.5 rounded bg-purple-600/25 border border-purple-400/35 hover:bg-purple-600/40 text-xs text-white font-bold cursor-pointer">
                             <span>📝</span><span>Submit AI</span>
                         </div>
                         <div onclick="openSponsorModal(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-amber-300 font-semibold cursor-pointer">
@@ -1499,9 +1512,10 @@
                     <div onclick="goToFavoritesPage()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition">
                         <span>⭐</span><span>Favorites Folder</span>
                     </div>
-                    <div onclick="goToSubmitPage()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition">
-                        <span>📝</span><span>Submit AI Tool</span>
-                    </div>
+                    <a href="/submit" class="mt-1 flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/40 text-white text-xs font-bold transition shadow-sm">
+                        <span class="flex items-center space-x-2"><span>📝</span><span>Submit AI Service</span></span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-bold">FREE</span>
+                    </a>
                 `;
             }
 

@@ -505,10 +505,16 @@
                             </p>
                         </div>
 
-                        <button type="submit"
-                                class="w-full aero-btn aero-btn-blue text-white py-2.5 rounded text-xs font-semibold transition">
-                            Submit AI Service
-                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <button type="submit" id="submit-action-btn"
+                                    class="flex-1 aero-btn aero-btn-blue text-white py-2.5 px-4 rounded text-xs font-bold transition">
+                                📝 Submit Free AI Service (£0)
+                            </button>
+                            <a id="direct-stripe-btn" href="https://buy.stripe.com/00w5kFdjv7mB6fHbUZ8g000" target="_blank" rel="noopener noreferrer"
+                               class="sm:w-auto text-center aero-btn bg-emerald-600/30 border-emerald-400/45 text-emerald-100 py-2.5 px-4 rounded text-xs font-bold hover:bg-emerald-600/45 transition">
+                                💳 Fast-Track Pay £6 via Stripe →
+                            </a>
+                        </div>
                     </form>
 
                     <div id="paid-banner" class="hidden bg-emerald-500/15 border border-emerald-400/40 rounded-lg p-3.5 text-emerald-200 text-xs font-semibold"></div>
@@ -551,6 +557,26 @@
         let currentUser = null;
         let aiSummaryUsed = 0;
 
+        function updateSubmitButtonsForTier() {
+            const tier = document.querySelector('input[name="submission_tier"]:checked')?.value || 'standard';
+            const submitBtn = document.getElementById('submit-action-btn');
+            const stripeBtn = document.getElementById('direct-stripe-btn');
+            if (!submitBtn || !stripeBtn) return;
+            if (tier === 'fast_track') {
+                submitBtn.textContent = '⚡ Submit & Pay £6 via Stripe →';
+                stripeBtn.href = 'https://buy.stripe.com/00w5kFdjv7mB6fHbUZ8g000';
+                stripeBtn.textContent = '💳 Direct Stripe Checkout (£6) →';
+            } else if (tier === 'featured') {
+                submitBtn.textContent = '🚀 Submit & Pay £12 via Stripe →';
+                stripeBtn.href = 'https://buy.stripe.com/4gM4gB5R336lcE5f7b8g001';
+                stripeBtn.textContent = '💳 Direct Stripe Checkout (£12) →';
+            } else {
+                submitBtn.textContent = '📝 Submit Free AI Service (£0)';
+                stripeBtn.href = 'https://buy.stripe.com/00w5kFdjv7mB6fHbUZ8g000';
+                stripeBtn.textContent = '💳 Or Fast-Track (£6) via Stripe →';
+            }
+        }
+
         // Pre-select tier or show Stripe paid confirmation from query string
         (function preselectTier() {
             const params = new URLSearchParams(window.location.search);
@@ -559,6 +585,10 @@
                 const radio = document.querySelector(`input[name="submission_tier"][value="${tierParam}"]`);
                 if (radio) radio.checked = true;
             }
+            document.querySelectorAll('input[name="submission_tier"]').forEach(r => {
+                r.addEventListener('change', updateSubmitButtonsForTier);
+            });
+            updateSubmitButtonsForTier();
             const paidParam = params.get('paid');
             if (paidParam) {
                 const banner = document.getElementById('paid-banner');

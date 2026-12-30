@@ -175,7 +175,7 @@ async function startServer() {
     try {
       const db = getDb();
       const { categories, guides } = await loadSeoNavContext(db);
-      const services = await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 200');
+      const services = await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 300');
       const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved"');
       const total = totalRow?.total || services.length;
 
@@ -299,7 +299,7 @@ async function startServer() {
       }
 
       const services = await db.all(
-        'SELECT * FROM services WHERE status = "approved" AND category = ? ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 200',
+        'SELECT * FROM services WHERE status = "approved" AND category = ? ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 300',
         [matchedCategory]
       );
       const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved" AND category = ?', [matchedCategory]);

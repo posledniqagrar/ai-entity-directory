@@ -512,4 +512,13 @@ const aiServices = [
   }
 ];
 
-module.exports = { aiServices };
+const { extraServicesPart1 } = require('./services/extraServicesPart1');
+const { extraServicesPart2 } = require('./services/extraServicesPart2');
+
+const allSeededServices = [
+  ...aiServices,
+  ...extraServicesPart1,
+  ...extraServicesPart2
+];
+
+module.exports = { aiServices: allSeededServices };

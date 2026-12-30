@@ -227,33 +227,48 @@ async function ensureColumns(table, columns) {
 }
 
 async function seedServices() {
-  const countResult = await db.get('SELECT COUNT(*) as count FROM services');
   let insertedCount = 0;
-  if (!countResult || countResult.count === 0) {
-    for (const service of aiServices) {
-      const slug = toSlug(service.name);
-      const pricingModel = inferPricingModel(service.name, service.description);
-      const result = await db.run(`
-        INSERT OR IGNORE INTO services (name, slug, description, url, category, logo_url, status, is_featured, pricing_model)
-        VALUES (?, ?, ?, ?, ?, ?, 'approved', ?, ?)
-      `, [service.name, slug, service.description, service.url, service.category, service.logo_url, service.is_featured || 0, pricingModel]);
+  for (const service of aiServices) {
+    const slug = toSlug(service.name);
+    const pricingModel = service.pricing_model || inferPricingModel(service.name, service.description);
+    const pricingDetails = service.pricing_details || null;
+    const result = await db.run(`
+      INSERT OR IGNORE INTO services (name, slug, description, url, category, logo_url, status, is_featured, pricing_model, pricing_details)
+      VALUES (?, ?, ?, ?, ?, ?, 'approved', ?, ?, ?)
+    `, [service.name, slug, service.description, service.url, service.category, service.logo_url, service.is_featured || 0, pricingModel, pricingDetails]);
 
-      if (result.changes > 0) {
-        insertedCount++;
-      }
+    if (result.changes > 0) {
+      insertedCount++;
     }
-    console.log(`Seeded ${insertedCount} default AI services`);
+  }
+  if (insertedCount > 0) {
+    console.log(`Seeded ${insertedCount} new AI services into directory`);
   }
 
-  // Update existing/new services with correct fields from seed-data.js
+  // Sync existing seeded services cleanly without touching user-submitted entries
   for (const service of aiServices) {
     await db.run(`
       UPDATE services 
-      SET is_featured = ?, description = ?, url = ?, category = ?, logo_url = ? 
+      SET is_featured = ?,
+          description = ?,
+          url = ?,
+          category = ?,
+          logo_url = ?,
+          pricing_model = COALESCE(?, pricing_model),
+          pricing_details = COALESCE(?, pricing_details)
       WHERE name = ?
-    `, [service.is_featured || 0, service.description, service.url, service.category, service.logo_url, service.name]);
+    `, [
+      service.is_featured || 0,
+      service.description,
+      service.url,
+      service.category,
+      service.logo_url,
+      service.pricing_model || null,
+      service.pricing_details || null,
+      service.name
+    ]);
   }
-  console.log('Synced and updated all default AI services from seed-data.js');
+  console.log(`Synced and updated all ${aiServices.length} default AI services from seed-data.js`);
 }
 
 async function backfillServiceMetadata() {

@@ -75,7 +75,7 @@ const SERVICE_METADATA_DEFAULTS = {
     rating: 4.9,
     rating_count: 278
   },
-  'Runway': {
+  'Runway ML': {
     pricing_model: 'Freemium',
     pricing_details: 'Free 125 credits; Standard from $12/mo',
     rating: 4.8,
@@ -115,7 +115,7 @@ const SERVICE_METADATA_DEFAULTS = {
     deal_description: 'Automate docs, wikis, and meeting summaries right inside your Notion workspace.',
     deal_code: 'NOTIONAI'
   },
-  'Canva Magic Studio': {
+  'Canva AI': {
     pricing_model: 'Freemium',
     pricing_details: 'Free tier; Pro from $12.99/mo',
     rating: 4.8,

@@ -1280,6 +1280,9 @@
         let currentBestConfig = null;
         let allLoadedServices = [];
         let cachedCategories = [];
+        let categoryCountsMap = {};
+        let totalServicesCount = 0;
+        let dealsServicesCount = 0;
         let sponsoredDesktopShortcuts = [];
 
         let isExplorerOpen = true;
@@ -1420,9 +1423,26 @@
             } catch (e) {}
         }
 
+        const CATEGORY_ICONS = {
+            Text: '✍️',
+            Image: '🖼️',
+            Video: '🎬',
+            Audio: '🔊',
+            Code: '💻',
+            Productivity: '⚡',
+            Data: '📊'
+        };
+
         async function loadCategories() {
-            const response = await fetch('/api/services/categories');
-            cachedCategories = await response.json();
+            const response = await fetch('/api/services/categories-with-counts');
+            const data = await response.json();
+            totalServicesCount = data.total || 0;
+            dealsServicesCount = data.deals || 0;
+            categoryCountsMap = {};
+            cachedCategories = (data.categories || []).map(row => {
+                categoryCountsMap[row.category] = row.count;
+                return row.category;
+            });
             renderCategoryMenus();
         }
 
@@ -1430,8 +1450,8 @@
             const select = document.getElementById('category-filter');
             if (select) {
                 select.innerHTML = `
-                    <option value="all">📂 All Categories</option>
-                    <option value="deals">🎁 AI Deals &amp; Offers</option>
+                    <option value="all">📂 All Services (${totalServicesCount})</option>
+                    <option value="deals">🎁 AI Deals &amp; Offers (${dealsServicesCount})</option>
                     <option value="guides">📚 Guides &amp; Best-Of</option>
                     <option value="favorites">⭐ Favorites Folder</option>
                     <option value="submit">📝 Submit AI Tool</option>
@@ -1439,7 +1459,9 @@
                 cachedCategories.forEach(cat => {
                     const option = document.createElement('option');
                     option.value = cat;
-                    option.textContent = `📁 ${cat}`;
+                    const cnt = categoryCountsMap[cat] || 0;
+                    const icon = CATEGORY_ICONS[cat] || '📁';
+                    option.textContent = `${icon} ${cat} (${cnt})`;
                     select.appendChild(option);
                 });
                 select.value = currentMode === 'deals' ? 'deals' : (currentMode === 'guides' || currentMode === 'guide_detail' ? 'guides' : currentCategory);
@@ -1453,17 +1475,23 @@
                     return currentMode === 'directory' && currentCategory === cat;
                 };
                 navTree.innerHTML = `
-                    <a href="/" onclick="event.preventDefault(); selectCategory('all')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition ${isActive('directory', 'all') ? 'bg-white/10 border border-white/10' : ''}">
-                        <span>📂</span><span>All Services</span>
+                    <a href="/" onclick="event.preventDefault(); selectCategory('all')" class="flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition ${isActive('directory', 'all') ? 'bg-white/10 border border-white/10' : ''}">
+                        <span class="flex items-center space-x-2"><span>📂</span><span>All Services</span></span>
+                        <span class="text-[10px] text-white/50 font-mono">${totalServicesCount}</span>
                     </a>
-                ` + cachedCategories.map(cat => `
-                    <a href="/category/${slugifyText(cat)}" onclick="event.preventDefault(); selectCategory('${escHtml(cat)}')" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition ${isActive('directory', cat) ? 'bg-white/10 border border-white/10' : ''}">
-                        <span>📁</span><span>${escHtml(cat)}</span>
-                    </a>
-                `).join('') + `
+                ` + cachedCategories.map(cat => {
+                    const cnt = categoryCountsMap[cat] || 0;
+                    const icon = CATEGORY_ICONS[cat] || '📁';
+                    return `
+                    <a href="/category/${slugifyText(cat)}" onclick="event.preventDefault(); selectCategory('${escHtml(cat)}')" class="flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition ${isActive('directory', cat) ? 'bg-white/10 border border-white/10' : ''}">
+                        <span class="flex items-center space-x-2"><span>${icon}</span><span>${escHtml(cat)}</span></span>
+                        <span class="text-[10px] text-white/50 font-mono">${cnt}</span>
+                    </a>`;
+                }).join('') + `
                     <div class="border-b border-white/10 my-2"></div>
-                    <a href="/deals" onclick="event.preventDefault(); openDealsFolder()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-emerald-300 text-xs font-semibold transition ${isActive('deals') ? 'bg-emerald-500/15 border border-emerald-500/30' : ''}">
-                        <span>🎁</span><span>Deals &amp; Offers</span>
+                    <a href="/deals" onclick="event.preventDefault(); openDealsFolder()" class="flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-emerald-300 text-xs font-semibold transition ${isActive('deals') ? 'bg-emerald-500/15 border border-emerald-500/30' : ''}">
+                        <span class="flex items-center space-x-2"><span>🎁</span><span>Deals &amp; Offers</span></span>
+                        <span class="text-[10px] text-emerald-300/75 font-mono">${dealsServicesCount}</span>
                     </a>
                     <a href="/guides" onclick="event.preventDefault(); openGuidesHub()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-purple-200 text-xs font-semibold transition ${isActive('guides') ? 'bg-purple-500/15 border border-purple-500/30' : ''}">
                         <span>📚</span><span>Guides &amp; Best-Of</span>
@@ -1479,11 +1507,15 @@
 
             const startCats = document.getElementById('start-menu-categories');
             if (startCats) {
-                startCats.innerHTML = cachedCategories.map(cat => `
-                    <div onclick="selectCategory('${escHtml(cat)}'); toggleStartMenu();" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded hover:bg-white/10 text-white/90 text-xs font-medium transition cursor-pointer">
-                        <span>📁</span><span>${escHtml(cat)} AI</span>
-                    </div>
-                `).join('');
+                startCats.innerHTML = cachedCategories.map(cat => {
+                    const cnt = categoryCountsMap[cat] || 0;
+                    const icon = CATEGORY_ICONS[cat] || '📁';
+                    return `
+                    <div onclick="selectCategory('${escHtml(cat)}'); toggleStartMenu();" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-white/10 text-white/90 text-xs font-medium transition cursor-pointer">
+                        <span class="flex items-center space-x-2"><span>${icon}</span><span>${escHtml(cat)} AI</span></span>
+                        <span class="text-[10px] text-white/45 font-mono">${cnt}</span>
+                    </div>`;
+                }).join('');
             }
         }
 
@@ -1525,20 +1557,16 @@
             currentBestConfig = null;
             currentCategory = cat;
             currentPage = 1;
-            if (opts.pricing !== undefined) {
-                currentPricing = opts.pricing;
-                syncPricingSelects();
-            }
-            if (opts.search !== undefined) {
-                currentSearch = opts.search;
-                const si = document.getElementById('explorer-search-input');
-                if (si) si.value = currentSearch;
-            }
+            currentPricing = opts.pricing !== undefined ? opts.pricing : 'all';
+            syncPricingSelects();
+            currentSearch = opts.search !== undefined ? opts.search : '';
+            const si = document.getElementById('explorer-search-input');
+            if (si) si.value = currentSearch;
 
             renderCategoryMenus();
 
             let activeTitle = 'AI Entity Explorer';
-            if (cat !== 'all') activeTitle = `${cat} AI`;
+            if (cat !== 'all') activeTitle = `${cat} AI Folder`;
             const address = `AI Browser > AI Entity > ${cat === 'all' ? 'All Services' : cat}`;
             setExplorerHeader(activeTitle, address, '');
 
@@ -1560,6 +1588,11 @@
             currentCategory = 'deals';
             currentBestConfig = null;
             currentPage = 1;
+            currentPricing = 'all';
+            syncPricingSelects();
+            currentSearch = '';
+            const si = document.getElementById('explorer-search-input');
+            if (si) si.value = '';
             renderCategoryMenus();
 
             const bannerHtml = `
@@ -1842,7 +1875,7 @@
             try {
                 const params = new URLSearchParams({
                     page: currentPage,
-                    limit: 9,
+                    limit: 200,
                     search: currentSearch,
                     category: currentMode === 'deals' ? 'deals' : currentCategory,
                     pricing: currentPricing
@@ -1858,7 +1891,8 @@
                 renderPagination(data.pagination);
 
                 const statusBarText = document.getElementById('status-bar-count');
-                statusBarText.textContent = `${data.pagination.totalItems} item(s) found | Page ${data.pagination.currentPage} of ${data.pagination.totalPages}`;
+                const folderName = currentMode === 'deals' ? 'Deals & Offers' : (currentCategory === 'all' ? 'All Services' : `${currentCategory} AI`);
+                statusBarText.textContent = `Showing ${data.services.length} of ${data.pagination.totalItems} item(s) in ${folderName}`;
             } catch (error) {
                 loadingDiv.classList.add('hidden');
                 gridDiv.innerHTML = '<div class="text-center text-red-400 col-span-full py-8 text-xs">Failed to load Explorer data</div>';
@@ -2438,12 +2472,15 @@
             { id: 'cat-image', label: 'Images AI', defaultLabel: 'Images AI', icon: '🖼️', xIndex: 1, yIndex: 1, action: "selectCategory('Image')" },
             { id: 'cat-video', label: 'Video AI', defaultLabel: 'Video AI', icon: '🎬', xIndex: 1, yIndex: 2, action: "selectCategory('Video')" },
             { id: 'cat-audio', label: 'Audio AI', defaultLabel: 'Audio AI', icon: '🔊', xIndex: 1, yIndex: 3, action: "selectCategory('Audio')" },
-            { id: 'sponsor', label: 'Promote AI', defaultLabel: 'Promote AI', icon: '🚀', xIndex: 1, yIndex: 4, action: 'openSponsorModal()' },
-            { id: 'contact', label: 'Contact Us', defaultLabel: 'Contact Us', icon: '✉️', xIndex: 1, yIndex: 5, action: 'openContactWindow()' }
+            { id: 'cat-code', label: 'Code AI', defaultLabel: 'Code AI', icon: '💻', xIndex: 1, yIndex: 4, action: "selectCategory('Code')" },
+            { id: 'cat-productivity', label: 'Productivity', defaultLabel: 'Productivity', icon: '⚡', xIndex: 1, yIndex: 5, action: "selectCategory('Productivity')" },
+            { id: 'cat-data', label: 'Data AI', defaultLabel: 'Data AI', icon: '📊', xIndex: 2, yIndex: 0, action: "selectCategory('Data')" },
+            { id: 'sponsor', label: 'Promote AI', defaultLabel: 'Promote AI', icon: '🚀', xIndex: 2, yIndex: 1, action: 'openSponsorModal()' },
+            { id: 'contact', label: 'Contact Us', defaultLabel: 'Contact Us', icon: '✉️', xIndex: 2, yIndex: 2, action: 'openContactWindow()' }
         ];
 
         function initShortcutsState() {
-            const saved = localStorage.getItem('desktop-shortcuts-state-v2');
+            const saved = localStorage.getItem('desktop-shortcuts-state-v3');
             if (saved) {
                 try { desktopShortcuts = JSON.parse(saved); }
                 catch (e) { desktopShortcuts = JSON.parse(JSON.stringify(DEFAULT_SHORTCUTS)); }
@@ -2456,14 +2493,14 @@
             desktopShortcuts = desktopShortcuts.filter(s => s.id !== 'login' && s.id !== 'register');
             if (!isAuthenticated) {
                 desktopShortcuts.push(
-                    { id: 'login', label: 'Log In', defaultLabel: 'Log In', icon: '🔑', xIndex: 2, yIndex: 0, action: 'goToLoginPage()', isAuth: true },
-                    { id: 'register', label: 'Register', defaultLabel: 'Register', icon: '➕', xIndex: 2, yIndex: 1, action: 'window.location.href="/register"', isAuth: true }
+                    { id: 'login', label: 'Log In', defaultLabel: 'Log In', icon: '🔑', xIndex: 2, yIndex: 3, action: 'goToLoginPage()', isAuth: true },
+                    { id: 'register', label: 'Register', defaultLabel: 'Register', icon: '➕', xIndex: 2, yIndex: 4, action: 'window.location.href="/register"', isAuth: true }
                 );
             }
         }
 
         function saveShortcutsState() {
-            localStorage.setItem('desktop-shortcuts-state-v2', JSON.stringify(desktopShortcuts));
+            localStorage.setItem('desktop-shortcuts-state-v3', JSON.stringify(desktopShortcuts));
         }
 
         function renderDesktopShortcuts() {
@@ -2478,8 +2515,8 @@
                     id: `sponsored-${sp.id}`,
                     label: sp.name,
                     logoUrl: sp.logo_url,
-                    xIndex: 2,
-                    yIndex: 2 + idx,
+                    xIndex: 3,
+                    yIndex: idx,
                     isSponsored: true,
                     action: `showServiceDetails(${sp.id}, '${escHtml(sp.slug)}')`
                 });
@@ -2607,7 +2644,7 @@
                 const s = desktopShortcuts.find(x => x.id === activeShortcutId);
                 if (s) { s.deleted = true; saveShortcutsState(); renderDesktopShortcuts(); }
             } else if (action === 'restore') {
-                localStorage.removeItem('desktop-shortcuts-state-v2');
+                localStorage.removeItem('desktop-shortcuts-state-v3');
                 initShortcutsState(); checkAuth();
             }
         }

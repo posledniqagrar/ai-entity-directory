@@ -16,7 +16,7 @@ router.get('/', async (req, res) => {
   } = req.query;
 
   const pageNum = Math.max(1, parseInt(page) || 1);
-  const limitNum = Math.min(100, Math.max(1, parseInt(limit) || 12));
+  const limitNum = Math.min(500, Math.max(1, parseInt(limit) || 200));
   const offset = (pageNum - 1) * limitNum;
   const db = getDb();
 
@@ -109,11 +109,24 @@ router.get('/placements', async (req, res) => {
   });
 });
 
-// Get all categories with counts
+// Get all categories
 router.get('/categories', async (req, res) => {
   const db = getDb();
   const categories = await db.all('SELECT DISTINCT category FROM services WHERE status = "approved" ORDER BY category');
   res.json(categories.map(c => c.category));
+});
+
+// Get all categories with exact item counts for folders
+router.get('/categories-with-counts', async (req, res) => {
+  const db = getDb();
+  const rows = await db.all('SELECT category, COUNT(*) as count FROM services WHERE status = "approved" GROUP BY category ORDER BY category');
+  const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved"');
+  const dealsRow = await db.get('SELECT COUNT(*) as count FROM services WHERE status = "approved" AND is_deal = 1');
+  res.json({
+    total: totalRow?.total || 0,
+    deals: dealsRow?.count || 0,
+    categories: rows
+  });
 });
 
 // Get single service by slug

@@ -175,7 +175,7 @@ async function startServer() {
     try {
       const db = getDb();
       const { categories, guides } = await loadSeoNavContext(db);
-      const services = await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 9');
+      const services = await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 200');
       const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved"');
       const total = totalRow?.total || services.length;
 
@@ -213,7 +213,7 @@ async function startServer() {
         initialRoute: { type: 'home' },
         initialServices: services,
         semanticBlock,
-        statusCountText: `${total} item(s) found | Page 1 of ${Math.max(1, Math.ceil(total / 9))}`
+        statusCountText: `Showing all ${total} item(s)`
       });
       res.send(html);
     } catch (err) {
@@ -299,7 +299,7 @@ async function startServer() {
       }
 
       const services = await db.all(
-        'SELECT * FROM services WHERE status = "approved" AND category = ? ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 9',
+        'SELECT * FROM services WHERE status = "approved" AND category = ? ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 200',
         [matchedCategory]
       );
       const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved" AND category = ?', [matchedCategory]);
@@ -375,7 +375,7 @@ async function startServer() {
         query += ` AND pricing_model IN (${page.pricing.map(() => '?').join(',')})`;
         params.push(...page.pricing);
       }
-      query += ' ORDER BY is_featured DESC, rating DESC, name ASC LIMIT 12';
+      query += ' ORDER BY is_featured DESC, rating DESC, name ASC LIMIT 200';
       const services = await db.all(query, params);
 
       const jsonLd = [

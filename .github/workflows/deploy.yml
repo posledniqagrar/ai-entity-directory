@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
 
       - name: Install dependencies
         run: npm ci
@@ -26,7 +26,7 @@ jobs:
         run: npm test --if-present
 
       - name: Install Railway CLI
-        run: npm install -g @railway/cli
+        run: npm install -g @railway/cli@4
 
       - name: Set Railway environment variables from secret (staging)
         if: ${{ env.RAILWAY_ENV_VARS_VAL != '' && github.ref == 'refs/heads/staging' }}
@@ -63,11 +63,14 @@ jobs:
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_API_KEY }}
         run: |
-          railway up --project ${{ secrets.RAILWAY_PROJECT_STAGING }} --service ai-services-directory --environment staging
+          railway up --service ai-services-directory --ci || \
+          RAILWAY_API_TOKEN="${{ secrets.RAILWAY_API_KEY }}" RAILWAY_TOKEN="" railway up --project ${{ secrets.RAILWAY_PROJECT_STAGING }} --service ai-services-directory --environment staging --ci
 
       - name: Deploy to Railway (production)
         if: ${{ startsWith(github.ref, 'refs/tags/') }}
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_API_KEY }}
         run: |
-          railway up --project b8446e38-e66a-480a-aac1-c7d3051be8b9 --service ai-services-directory --environment production
+          railway up --service ai-services-directory --ci || \
+          RAILWAY_API_TOKEN="${{ secrets.RAILWAY_API_KEY }}" RAILWAY_TOKEN="" railway up --project b8446e38-e66a-480a-aac1-c7d3051be8b9 --service ai-services-directory --environment production --ci || \
+          railway up --project b8446e38-e66a-480a-aac1-c7d3051be8b9 --service ai-services-directory --environment production --ci

@@ -47,13 +47,13 @@ router.get('/stats', async (req, res) => {
   });
 });
 
-// Get pending submissions (Fast-Track & Featured prioritized first)
+// Get pending submissions (Fast-Track & Featured prioritized first, includes guest startup submissions)
 router.get('/pending', async (req, res) => {
   const db = getDb();
   const pending = await db.all(`
-    SELECT ps.*, u.email as submitter_email 
+    SELECT ps.*, COALESCE(NULLIF(ps.submitter_email, ''), u.email, 'Guest Founder') as submitter_email
     FROM pending_services ps
-    JOIN users u ON ps.submitted_by = u.id
+    LEFT JOIN users u ON ps.submitted_by = u.id
     WHERE ps.status = 'pending'
     ORDER BY
       CASE ps.submission_tier
@@ -115,7 +115,7 @@ router.post('/approve/:id', async (req, res) => {
       pending.deal_badge || null,
       pending.deal_code || null,
       isFastOrFeatured ? 1 : 0,
-      pending.submitted_by,
+      pending.submitted_by > 0 ? pending.submitted_by : null,
       pending.submitted_at,
       req.user.id
     ]

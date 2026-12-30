@@ -339,8 +339,8 @@
                     </div>
                     <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
                         <a href="/" class="aero-btn px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold">← Desktop</a>
-                        <a href="/profile" class="aero-btn px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hidden sm:inline-block">Favorites</a>
-                        <button onclick="logout()" class="aero-btn bg-red-600/35 border-red-500/30 px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hover:bg-red-600/45">Logout</button>
+                        <a id="nav-favorites-link" href="/profile" class="aero-btn px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hidden sm:inline-block">Favorites</a>
+                        <button id="nav-auth-btn" onclick="handleNavAuth()" class="aero-btn bg-purple-600/35 border-purple-400/40 px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hover:bg-purple-600/50">Log In</button>
                     </div>
                 </div>
             </div>
@@ -365,13 +365,18 @@
                 <!-- Window Content body -->
                 <div class="p-4 sm:p-6 bg-[#16172d]/85 text-white select-text space-y-5">
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-                            Submit an AI Service
-                        </h1>
-                        <p class="text-white/65 text-xs mt-1">Standard directory listings are 100% free forever — or choose Fast-Track for 48-hour guaranteed review, do-follow SEO backlink, and custom placement.</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                                Submit Your AI Startup — Free &amp; No Account Needed
+                            </h1>
+                            <span class="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold">✓ 15-Second Free Submission</span>
+                        </div>
+                        <p class="text-white/65 text-xs mt-1">Paste your URL, click <strong>Auto-Fill with AI</strong>, enter your email, and submit for <strong>£0 Free Forever</strong> — or upgrade to Fast-Track (£6) for guaranteed 48-hour review &amp; a do-follow SEO backlink.</p>
                     </div>
 
                     <form id="submit-form" class="space-y-4">
+                        <!-- Anti-spam honeypot -->
+                        <input type="text" id="company_fax" name="company_fax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                         <!-- Submission Tier Selector -->
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -412,6 +417,13 @@
                                     <p class="text-[10px] text-white/70 mt-1">Fast-Track + Pinned Start Menu App &amp; Deals spotlight.</p>
                                 </label>
                             </div>
+                        </div>
+
+                        <!-- Founder / Submitter Email (No account needed!) -->
+                        <div id="founder-email-wrapper">
+                            <label class="block text-xs font-semibold text-white/75 mb-1">Founder / Contact Email * <span class="text-emerald-300/80 font-normal">(no account required — only used to notify you when approved)</span></label>
+                            <input type="email" id="submitter_email" required placeholder="founder@yourstartup.ai"
+                                   class="w-full px-3 py-2.5 rounded text-xs focus:ring-1 focus:ring-purple-500 transition-all outline-none">
                         </div>
 
                         <!-- URL + AI Auto-Fill Pipeline -->
@@ -639,15 +651,38 @@
         }
 
         async function checkAuth() {
+            const authBtn = document.getElementById('nav-auth-btn');
+            const favLink = document.getElementById('nav-favorites-link');
+            const emailInput = document.getElementById('submitter_email');
+            const subList = document.getElementById('submissions-list');
             try {
                 const response = await fetch('/api/auth/me', { credentials: 'include' });
-                if (!response.ok) { window.location.href = '/login'; return; }
-                const data = await response.json();
-                currentUser = data.user;
-                loadMySubmissions();
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUser = data.user;
+                    if (emailInput && currentUser.email) {
+                        emailInput.value = currentUser.email;
+                    }
+                    if (authBtn) {
+                        authBtn.textContent = 'Logout';
+                        authBtn.className = 'aero-btn bg-red-600/35 border-red-500/30 px-2.5 sm:px-4 py-1.5 rounded text-[11px] sm:text-xs font-semibold hover:bg-red-600/45';
+                    }
+                    loadMySubmissions();
+                } else {
+                    currentUser = null;
+                    if (favLink) favLink.classList.add('hidden');
+                    if (subList) {
+                        subList.innerHTML = '<p class="text-white/55 text-xs">No account is required to submit for free! Want to track submission statuses &amp; bookmark tools? <a href="/register" class="text-purple-300 hover:underline font-semibold">Create a free account</a> or <a href="/login" class="text-blue-300 hover:underline font-semibold">Log in</a> anytime.</p>';
+                    }
+                }
             } catch (error) {
-                window.location.href = '/login';
+                currentUser = null;
             }
+        }
+
+        function handleNavAuth() {
+            if (currentUser) logout();
+            else window.location.href = '/login';
         }
 
         async function loadMySubmissions() {
@@ -701,6 +736,8 @@
                 url: document.getElementById('url').value,
                 category: document.getElementById('category').value,
                 logo_url: document.getElementById('logo_url').value,
+                submitter_email: document.getElementById('submitter_email').value,
+                company_fax: document.getElementById('company_fax')?.value || '',
                 submission_tier: selectedTier,
                 pricing_model: document.getElementById('pricing_model').value,
                 pricing_details: document.getElementById('pricing_details').value,
@@ -738,8 +775,12 @@
                     }
                     successDiv.classList.remove('hidden');
                     document.getElementById('submit-form').reset();
+                    if (currentUser && currentUser.email) {
+                        document.getElementById('submitter_email').value = currentUser.email;
+                    }
+                    updateSubmitButtonsForTier();
                     aiSummaryUsed = 0;
-                    loadMySubmissions();
+                    if (currentUser) loadMySubmissions();
                 } else {
                     errorDiv.textContent = data.error || (data.errors ? data.errors.map(x => x.msg).join(', ') : 'Submission failed');
                     errorDiv.classList.remove('hidden');

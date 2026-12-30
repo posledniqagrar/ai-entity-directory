@@ -3,7 +3,7 @@ const path = require('path');
 const { escapeHtml, toSlug } = require('./slugify');
 const { CATEGORY_META, BEST_OF_PAGES } = require('./contentData');
 
-const BASE_URL = (process.env.FRONTEND_URL || 'https://aientity.co.uk').replace(/\/+$/, '');
+const BASE_URL = (process.env.FRONTEND_URL || 'https://www.aientity.co.uk').replace(/\/+$/, '');
 const INDEX_HTML_PATH = path.join(__dirname, '..', 'public', 'index.html');
 
 function getTemplateHtml() {

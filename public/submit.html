@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Submit AI Service - AI Entity Directory</title>
+    <title>Submit an AI Tool or Service | AI Entity Directory</title>
+    <meta name="description" content="Submit your AI tool or SaaS product to the AI Entity Directory for free or fast-track review, do-follow SEO backlinks, and featured placement.">
+    <link rel="canonical" href="https://www.aientity.co.uk/submit">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
@@ -672,7 +674,7 @@
                     currentUser = null;
                     if (favLink) favLink.classList.add('hidden');
                     if (subList) {
-                        subList.innerHTML = '<p class="text-white/55 text-xs">No account is required to submit for free! Want to track submission statuses &amp; bookmark tools? <a href="/register" class="text-purple-300 hover:underline font-semibold">Create a free account</a> or <a href="/login" class="text-blue-300 hover:underline font-semibold">Log in</a> anytime.</p>';
+                        subList.innerHTML = '<p class="text-white/55 text-xs">No account is required to submit for free! Want to track submission statuses &amp; bookmark tools? <a href="/register?next=%2Fsubmit" class="text-purple-300 hover:underline font-semibold">Create a free account</a> or <a href="/login?next=%2Fsubmit" class="text-blue-300 hover:underline font-semibold">Log in</a> anytime.</p>';
                     }
                 }
             } catch (error) {
@@ -682,7 +684,7 @@
 
         function handleNavAuth() {
             if (currentUser) logout();
-            else window.location.href = '/login';
+            else window.location.href = '/login?next=%2Fsubmit';
         }
 
         async function loadMySubmissions() {

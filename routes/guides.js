@@ -9,7 +9,7 @@ router.get('/', async (req, res) => {
   try {
     const db = getDb();
     const guides = await db.all(
-      'SELECT id, slug, title, excerpt, category, related_category, reading_time, created_at, updated_at FROM guides WHERE is_published = 1 ORDER BY id DESC'
+      'SELECT id, slug, title, meta_title, meta_description, excerpt, category, related_category, reading_time, created_at, updated_at FROM guides WHERE is_published = 1 ORDER BY id DESC'
     );
     res.json({
       guides,

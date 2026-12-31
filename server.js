@@ -5,18 +5,28 @@ const path = require('path');
 const { initializeDatabase, getDb } = require('./database');
 const { toSlug } = require('./services/slugify');
 const {
+  DEALS_META,
+  GUIDES_HUB_META,
+  buildHomeMeta,
+  resolveCategoryMeta
+} = require('./services/contentData');
+const {
   BASE_URL,
   CATEGORY_META,
   BEST_OF_PAGES,
+  truncateDescription,
   buildSoftwareAppJsonLd,
   buildBreadcrumbJsonLd,
   buildItemListJsonLd,
-  renderSemanticSeoBlock,
+  renderSidebarNavHtml,
+  renderSemanticHeaderBlock,
+  renderSemanticFooterBlock,
   renderHybridPage,
   generateSitemapXml,
   findCategoryBySlug
 } = require('./services/seoRenderer');
 const { scheduleWeeklyLinkCheck } = require('./services/linkChecker');
+const { getEmailProvider } = require('./services/email');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,15 +34,20 @@ const PORT = process.env.PORT || 3000;
 // Trust proxy (required for Railway to read x-forwarded-proto correctly behind load balancers)
 app.enable('trust proxy');
 
-// Force HTTPS in production
-if (process.env.NODE_ENV === 'production') {
-  app.use((req, res, next) => {
-    if (req.headers['x-forwarded-proto'] !== 'https') {
-      return res.redirect(301, `https://${req.hostname}${req.url}`);
-    }
-    next();
-  });
-}
+// Enforce HTTPS behind reverse proxies (Railway/Cloudflare) and in production,
+// and add HSTS + upgrade-insecure-requests on HTTPS responses to eliminate mixed content
+app.use((req, res, next) => {
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  const isLocalhost = req.hostname === 'localhost' || req.hostname === '127.0.0.1';
+  if (!isLocalhost && (proto === 'http' || (process.env.NODE_ENV === 'production' && !req.secure && proto !== 'https'))) {
+    return res.redirect(308, `https://${req.hostname}${req.url}`);
+  }
+  if (req.secure || proto === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    res.setHeader('Content-Security-Policy', 'upgrade-insecure-requests');
+  }
+  next();
+});
 
 // Middleware
 app.use(express.json());
@@ -105,12 +120,20 @@ app.get('/sitemap.xml', async (req, res) => {
 // Serve static assets (index: false so "/" goes through our Hybrid SSR handler)
 app.use(express.static('public', { index: false }));
 
-// Helper to load common SEO navigation lists
+// Helper to load common SEO navigation lists & folder counts
 async function loadSeoNavContext(db) {
-  const catRows = await db.all('SELECT DISTINCT category FROM services WHERE status = "approved" ORDER BY category');
+  const catRows = await db.all('SELECT category, COUNT(*) as count FROM services WHERE status = "approved" GROUP BY category ORDER BY category');
   const categories = catRows.map(c => c.category);
+  const categoryCounts = {};
+  let totalCount = 0;
+  for (const row of catRows) {
+    categoryCounts[row.category] = row.count;
+    totalCount += row.count;
+  }
+  const dealsRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved" AND is_deal = 1');
+  const dealsCount = dealsRow?.total || 0;
   const guides = await db.all('SELECT id, slug, title, excerpt, category, related_category, reading_time FROM guides WHERE is_published = 1 ORDER BY id DESC');
-  return { categories, guides };
+  return { categories, categoryCounts, totalCount, dealsCount, guides };
 }
 
 // Ensure the database is ready before starting the server
@@ -174,13 +197,11 @@ async function startServer() {
   app.get('/', async (req, res) => {
     try {
       const db = getDb();
-      const { categories, guides } = await loadSeoNavContext(db);
+      const navCtx = await loadSeoNavContext(db);
       const services = await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 300');
-      const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved"');
-      const total = totalRow?.total || services.length;
+      const total = navCtx.totalCount || services.length;
 
-      const title = 'AI Entity - Free AI Services, Tools Directory & Software Deals';
-      const description = `Discover, compare, and launch ${total}+ curated AI tools for writing, video editing, image generation, coding, voice, and productivity inside the interactive AI Entity OS.`;
+      const { title, description } = buildHomeMeta(total);
 
       const jsonLd = [
         {
@@ -197,22 +218,30 @@ async function startServer() {
         buildItemListJsonLd('Featured AI Services Directory', services)
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
+      const initialRoute = { type: 'home' };
+      const semanticBlock = renderSemanticHeaderBlock({
         h1: 'AI Entity — Free AI Services & Tools Directory',
-        intro: description,
-        categories,
-        guides,
+        intro: description
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title,
         description,
         canonicalPath: '/',
         jsonLdArray: jsonLd,
-        initialRoute: { type: 'home' },
+        initialRoute,
         initialServices: services,
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: 'All Curated AI Tools Directory',
         statusCountText: `Showing all ${total} item(s)`
       });
       res.send(html);
@@ -235,7 +264,7 @@ async function startServer() {
         return res.status(404).redirect('/');
       }
 
-      const { categories, guides } = await loadSeoNavContext(db);
+      const navCtx = await loadSeoNavContext(db);
       const relatedTools = await db.all(
         'SELECT * FROM services WHERE status = "approved" AND category = ? AND id != ? ORDER BY is_featured DESC, rating DESC LIMIT 8',
         [service.category, service.id]
@@ -244,7 +273,8 @@ async function startServer() {
       const catSlug = toSlug(service.category);
 
       const title = `${service.name} — ${service.category} AI Tool Review, Pricing (${service.pricing_model}) & Alternatives | AI Entity`;
-      const description = `${service.name} (${service.pricing_model}, ★ ${Number(service.rating || 4.7).toFixed(1)}/5): ${(service.description || '').slice(0, 155)}...`;
+      const metaSnippet = truncateDescription(service.description, 115);
+      const description = `${service.name} (${service.pricing_model}, ★ ${Number(service.rating || 4.7).toFixed(1)}/5): ${metaSnippet}`;
 
       const jsonLd = [
         buildSoftwareAppJsonLd(service),
@@ -255,15 +285,25 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
+      const initialRoute = {
+        type: 'tool',
+        slug: service.slug,
+        serviceId: service.id,
+        category: service.category
+      };
+      const semanticBlock = renderSemanticHeaderBlock({
         h1: `${service.name} — ${service.category} AI Tool`,
         intro: description,
         tool: service,
-        relatedTools,
-        categories,
-        guides,
+        relatedTools
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title,
@@ -271,14 +311,12 @@ async function startServer() {
         canonicalPath: `/tool/${service.slug}`,
         ogImage: service.logo_url || undefined,
         jsonLdArray: jsonLd,
-        initialRoute: {
-          type: 'tool',
-          slug: service.slug,
-          serviceId: service.id,
-          category: service.category
-        },
+        initialRoute,
         initialServices: catServices,
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: `${service.category} AI Tools & Alternatives`,
         statusCountText: `Inspecting ${service.name} in ${service.category}`
       });
       res.send(html);
@@ -292,8 +330,8 @@ async function startServer() {
   app.get('/category/:slug', async (req, res) => {
     try {
       const db = getDb();
-      const { categories, guides } = await loadSeoNavContext(db);
-      const matchedCategory = findCategoryBySlug(categories, req.params.slug);
+      const navCtx = await loadSeoNavContext(db);
+      const matchedCategory = findCategoryBySlug(navCtx.categories, req.params.slug);
       if (!matchedCategory) {
         return res.status(404).redirect('/');
       }
@@ -302,17 +340,12 @@ async function startServer() {
         'SELECT * FROM services WHERE status = "approved" AND category = ? ORDER BY is_sponsored DESC, is_featured DESC, rating DESC, name ASC LIMIT 300',
         [matchedCategory]
       );
-      const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved" AND category = ?', [matchedCategory]);
-      const total = totalRow?.total || services.length;
+      const total = navCtx.categoryCounts[matchedCategory] || services.length;
 
-      const meta = CATEGORY_META[matchedCategory] || {
-        slug: toSlug(matchedCategory),
-        headline: `Best ${matchedCategory} AI Tools`,
-        description: `Explore the top ${matchedCategory} AI services and software tools in AI Entity Directory.`
-      };
+      const meta = resolveCategoryMeta(matchedCategory, total);
 
       const canonicalSlug = toSlug(matchedCategory);
-      const title = `${meta.headline} (${total}+ Tools) | AI Entity Directory`;
+      const title = meta.title;
       const description = meta.description;
 
       const jsonLd = [
@@ -330,22 +363,30 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
+      const initialRoute = { type: 'category', category: matchedCategory, slug: canonicalSlug };
+      const semanticBlock = renderSemanticHeaderBlock({
         h1: meta.headline,
-        intro: description,
-        categories,
-        guides,
+        intro: description
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title,
         description,
         canonicalPath: `/category/${canonicalSlug}`,
         jsonLdArray: jsonLd,
-        initialRoute: { type: 'category', category: matchedCategory, slug: canonicalSlug },
+        initialRoute,
         initialServices: services,
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: `${matchedCategory} AI Tools Directory`,
         statusCountText: `${total} item(s) found in ${matchedCategory}`
       });
       res.send(html);
@@ -363,7 +404,7 @@ async function startServer() {
       if (!page) return res.status(404).redirect('/');
 
       const db = getDb();
-      const { categories, guides } = await loadSeoNavContext(db);
+      const navCtx = await loadSeoNavContext(db);
 
       let query = 'SELECT * FROM services WHERE status = "approved"';
       const params = [];
@@ -394,29 +435,37 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
+      const initialRoute = {
+        type: 'best',
+        slug: page.slug,
+        category: page.category,
+        pricing: page.pricing ? 'free-or-freemium' : 'all',
+        headline: page.h1,
+        intro: page.intro
+      };
+      const semanticBlock = renderSemanticHeaderBlock({
         h1: page.h1,
-        intro: page.intro,
-        categories,
-        guides,
+        intro: page.intro
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title: `${page.title} | AI Entity`,
         description: page.description,
         canonicalPath: `/best/${page.slug}`,
         jsonLdArray: jsonLd,
-        initialRoute: {
-          type: 'best',
-          slug: page.slug,
-          category: page.category,
-          pricing: page.pricing ? 'free-or-freemium' : 'all',
-          headline: page.h1,
-          intro: page.intro
-        },
+        initialRoute,
         initialServices: services,
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: page.h1,
         statusCountText: `${services.length} curated item(s) in ${page.h1}`
       });
       res.send(html);
@@ -433,11 +482,11 @@ async function startServer() {
   app.get('/deals', async (req, res) => {
     try {
       const db = getDb();
-      const { categories, guides } = await loadSeoNavContext(db);
+      const navCtx = await loadSeoNavContext(db);
       const deals = await db.all('SELECT * FROM services WHERE status = "approved" AND is_deal = 1 ORDER BY is_sponsored DESC, is_featured DESC, rating DESC');
 
-      const title = 'AI Software Deals, Free Credits & Promo Codes | AI Entity';
-      const description = `Claim ${deals.length}+ verified AI software discounts, free trials, starter credits, and exclusive promo codes inside the AI Entity Deals folder.`;
+      const title = DEALS_META.title;
+      const description = DEALS_META.description;
 
       const jsonLd = [
         buildItemListJsonLd('AI Software Deals & Promo Codes', deals),
@@ -447,22 +496,30 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
-        h1: 'AI Software Deals, Discounts & Promo Codes',
-        intro: description,
-        categories,
-        guides,
+      const initialRoute = { type: 'deals' };
+      const semanticBlock = renderSemanticHeaderBlock({
+        h1: DEALS_META.headline,
+        intro: description
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title,
         description,
         canonicalPath: '/deals',
         jsonLdArray: jsonLd,
-        initialRoute: { type: 'deals' },
+        initialRoute,
         initialServices: deals,
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: 'Featured AI Software Deals & Promo Codes',
         statusCountText: `${deals.length} active AI deal(s) available`
       });
       res.send(html);
@@ -476,10 +533,10 @@ async function startServer() {
   app.get('/guides', async (req, res) => {
     try {
       const db = getDb();
-      const { categories, guides } = await loadSeoNavContext(db);
+      const navCtx = await loadSeoNavContext(db);
       const services = await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_featured DESC, rating DESC LIMIT 9');
-      const title = 'AI Guides, Best-Of Lists & Tool Comparisons | AI Entity';
-      const description = 'Read practical AI buyer guides, Best-Of roundups, and side-by-side comparisons like ChatGPT vs Claude vs Gemini.';
+      const title = GUIDES_HUB_META.title;
+      const description = GUIDES_HUB_META.description;
 
       const jsonLd = [
         buildBreadcrumbJsonLd([
@@ -488,23 +545,31 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
-        h1: 'AI Guides, Best-Of Lists & Comparisons',
-        intro: description,
-        categories,
-        guides,
+      const initialRoute = { type: 'guides' };
+      const semanticBlock = renderSemanticHeaderBlock({
+        h1: GUIDES_HUB_META.headline,
+        intro: description
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title,
         description,
         canonicalPath: '/guides',
         jsonLdArray: jsonLd,
-        initialRoute: { type: 'guides' },
+        initialRoute,
         initialServices: services,
         semanticBlock,
-        statusCountText: `${guides.length} AI guides & ${BEST_OF_PAGES.length} Best-Of collections`
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: 'Top Rated AI Tools Featured in Our Guides',
+        statusCountText: `${navCtx.guides.length} AI guides & ${BEST_OF_PAGES.length} Best-Of collections`
       });
       res.send(html);
     } catch (err) {
@@ -519,7 +584,7 @@ async function startServer() {
       const guide = await db.get('SELECT * FROM guides WHERE slug = ? AND is_published = 1', [req.params.slug]);
       if (!guide) return res.status(404).redirect('/guides');
 
-      const { categories, guides } = await loadSeoNavContext(db);
+      const navCtx = await loadSeoNavContext(db);
       const services = guide.related_category
         ? await db.all('SELECT * FROM services WHERE status = "approved" AND category = ? ORDER BY is_featured DESC, rating DESC LIMIT 6', [guide.related_category])
         : await db.all('SELECT * FROM services WHERE status = "approved" ORDER BY is_featured DESC, rating DESC LIMIT 6');
@@ -543,23 +608,34 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
+      const initialRoute = { type: 'guide', slug: guide.slug };
+      const semanticBlock = renderSemanticHeaderBlock({
         h1: guide.title,
         intro: guide.excerpt,
-        activeGuide: guide,
-        categories,
-        guides,
+        activeGuide: guide
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
+
+      const guideTitle = guide.meta_title || `${guide.title} | AI Entity`;
+      const guideDescription = guide.meta_description || guide.excerpt;
 
       const html = renderHybridPage({
-        title: `${guide.title} | AI Entity`,
-        description: guide.excerpt,
+        title: guideTitle,
+        description: guideDescription,
         canonicalPath: `/guides/${guide.slug}`,
         jsonLdArray: jsonLd,
-        initialRoute: { type: 'guide', slug: guide.slug },
+        initialRoute,
         initialServices: services,
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: `Mentioned ${guide.related_category || ''} AI Tools`.trim(),
         statusCountText: `Reading Guide: ${guide.title}`
       });
       res.send(html);
@@ -580,9 +656,10 @@ async function startServer() {
       const toolB = await db.get('SELECT * FROM services WHERE slug = ? AND status = "approved"', [parts[1]]);
       if (!toolA || !toolB) return res.status(404).redirect('/guides');
 
-      const { categories, guides } = await loadSeoNavContext(db);
-      const title = `${toolA.name} vs ${toolB.name}: Features, Pricing & Ratings Compared | AI Entity`;
-      const description = `Side-by-side comparison of ${toolA.name} (${toolA.pricing_model}, ★ ${toolA.rating}) vs ${toolB.name} (${toolB.pricing_model}, ★ ${toolB.rating}).`;
+      const navCtx = await loadSeoNavContext(db);
+      const baseCompareTitle = `${toolA.name} vs ${toolB.name} (2026): Which AI Is Best?`;
+      const title = baseCompareTitle.length <= 49 ? `${baseCompareTitle} | AI Entity` : baseCompareTitle;
+      const description = `Side-by-side comparison of ${toolA.name} (${toolA.pricing_model}, ★ ${Number(toolA.rating || 4.7).toFixed(1)}) vs ${toolB.name} (${toolB.pricing_model}, ★ ${Number(toolB.rating || 4.7).toFixed(1)}) in 2026. Compare features, pricing & limits.`;
 
       const jsonLd = [
         buildBreadcrumbJsonLd([
@@ -592,23 +669,31 @@ async function startServer() {
         ])
       ];
 
-      const semanticBlock = renderSemanticSeoBlock({
+      const initialRoute = { type: 'compare', slugA: toolA.slug, slugB: toolB.slug, toolA, toolB };
+      const semanticBlock = renderSemanticHeaderBlock({
         h1: `${toolA.name} vs ${toolB.name}`,
         intro: description,
-        comparison: { toolA, toolB },
-        categories,
-        guides,
+        comparison: { toolA, toolB }
+      });
+      const semanticFooter = renderSemanticFooterBlock({
+        categories: navCtx.categories,
+        categoryCounts: navCtx.categoryCounts,
+        guides: navCtx.guides,
         bestOfList: BEST_OF_PAGES
       });
+      const sidebarNavHtml = renderSidebarNavHtml({ ...navCtx, initialRoute });
 
       const html = renderHybridPage({
         title,
         description,
         canonicalPath: `/compare/${toolA.slug}-vs-${toolB.slug}`,
         jsonLdArray: jsonLd,
-        initialRoute: { type: 'compare', slugA: toolA.slug, slugB: toolB.slug, toolA, toolB },
+        initialRoute,
         initialServices: [toolA, toolB],
         semanticBlock,
+        semanticFooter,
+        sidebarNavHtml,
+        gridHeading: `${toolA.name} vs ${toolB.name} Overview`,
         statusCountText: `Comparing ${toolA.name} vs ${toolB.name}`
       });
       res.send(html);
@@ -643,9 +728,11 @@ async function startServer() {
   scheduleWeeklyLinkCheck();
 
   app.listen(PORT, () => {
+    const emailProvider = getEmailProvider();
     console.log(`✅ Server running on port ${PORT}`);
     console.log(`🌐 Railway URL: https://${process.env.RAILWAY_STATIC_URL || 'localhost'}`);
     console.log(`👤 Admin: s.arsov@gmail.com`);
+    console.log(`📧 Outgoing email: ${emailProvider ? `${emailProvider.toUpperCase()} enabled` : 'disabled (set RESEND_API_KEY or SMTP_HOST)'}`);
   });
 }
 

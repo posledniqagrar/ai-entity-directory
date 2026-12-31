@@ -8,21 +8,21 @@
     <meta name="theme-color" content="#0f1026">
 
     <!-- SEO_HEAD_START -->
-    <title>AI Entity - Free AI Services, Tools Directory &amp; Software Deals</title>
-    <meta name="description" content="Discover, compare, and launch curated AI services, tools, and software deals for writing, video editing, images, coding, audio, and productivity.">
+    <title>Free AI Services, Tools Directory &amp; Software Deals | AI Entity</title>
+    <meta name="description" content="Discover 171+ free and freemium AI tools for writing, video, images, audio, coding &amp; productivity. Compare ratings, pricing &amp; verified AI software deals.">
     <meta name="keywords" content="ai directory, ai tools directory, free ai tools, best artificial intelligence software, ai software deals, ai tool comparisons">
     <meta name="author" content="AI Entity">
-    <link rel="canonical" href="https://aientity.co.uk">
+    <link rel="canonical" href="https://www.aientity.co.uk/">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://aientity.co.uk/">
-    <meta property="og:title" content="AI Entity - Free AI Services &amp; Tools Directory">
-    <meta property="og:description" content="Discover, compare, and launch curated AI services, tools, and SaaS platforms. 100% free to explore.">
-    <meta property="og:image" content="https://aientity.co.uk/images/aie-logo.png?v=8">
+    <meta property="og:url" content="https://www.aientity.co.uk/">
+    <meta property="og:title" content="Free AI Services, Tools Directory &amp; Software Deals | AI Entity">
+    <meta property="og:description" content="Discover 171+ free and freemium AI tools for writing, video, images, audio, coding &amp; productivity. Compare ratings, pricing &amp; verified AI software deals.">
+    <meta property="og:image" content="https://www.aientity.co.uk/images/aie-logo.png?v=8">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://aientity.co.uk/">
-    <meta name="twitter:title" content="AI Entity - Free AI Services &amp; Tools Directory">
-    <meta name="twitter:description" content="Discover, compare, and launch curated AI services, tools, and SaaS platforms.">
-    <meta name="twitter:image" content="https://aientity.co.uk/images/aie-logo.png?v=8">
+    <meta name="twitter:url" content="https://www.aientity.co.uk/">
+    <meta name="twitter:title" content="Free AI Services, Tools Directory &amp; Software Deals | AI Entity">
+    <meta name="twitter:description" content="Discover 171+ free and freemium AI tools for writing, video, images, audio, coding &amp; productivity. Compare ratings, pricing &amp; verified AI software deals.">
+    <meta name="twitter:image" content="https://www.aientity.co.uk/images/aie-logo.png?v=8">
     <!-- SEO_HEAD_END -->
 
     <!-- Dynamic Mobile Viewport Sync (prevents iOS Safari & Android Chrome bottom toolbar overlap) -->
@@ -519,8 +519,8 @@
             border-radius: 0px !important;
             color: #000000 !important;
         }
-        .theme-win98 #services-grid > article h2,
-        .theme-win98 #services-grid > article h2 a,
+        .theme-win98 #services-grid > article h3,
+        .theme-win98 #services-grid > article h3 a,
         .theme-win98 #services-grid > article p {
             color: #000000 !important;
         }
@@ -529,8 +529,8 @@
             color: #ffffff !important;
             border-color: #000080 !important;
         }
-        .theme-win98 #services-grid > article:hover h2,
-        .theme-win98 #services-grid > article:hover h2 a,
+        .theme-win98 #services-grid > article:hover h3,
+        .theme-win98 #services-grid > article:hover h3 a,
         .theme-win98 #services-grid > article:hover p,
         .theme-win98 #services-grid > article:hover span,
         .theme-win98 #services-grid > article:hover button,
@@ -648,7 +648,7 @@
     <div class="desktop-env flex flex-col justify-between relative p-0 m-0">
 
         <!-- Top/Middle Area: Desktop Workspace -->
-        <div id="desktop-workspace" class="flex-grow flex p-1.5 sm:p-5 relative overflow-hidden">
+        <main id="desktop-workspace" class="flex-grow flex p-1.5 sm:p-5 relative overflow-hidden">
 
             <!-- Desktop Shortcuts Container (Dynamically Rendered & Draggable on Desktop, Grid on Mobile) -->
             <div id="desktop-shortcuts-container" class="absolute inset-0 z-10 select-none p-4 pointer-events-none">
@@ -678,9 +678,9 @@
                         <div class="relative">
                             <span class="hover:text-white cursor-pointer transition py-1 px-1" onclick="toggleMenuDropdown('file', event)">File</span>
                             <div id="menu-dd-file" class="hidden absolute top-6 left-0 bg-[#16172d] border border-white/20 rounded shadow-xl py-1 w-40 z-50 text-[11px] text-white/95">
-                                <div onclick="goToSubmitPage()" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">📝 Submit AI Tool</div>
+                                <a href="/submit" class="block px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">📝 Submit AI Tool</a>
                                 <div onclick="openSponsorModal(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">🚀 Promote / Sponsor</div>
-                                <div onclick="selectCategory('all'); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">💻 Explore All</div>
+                                <a href="/" onclick="event.preventDefault(); selectCategory('all'); closeAllDropdowns();" class="block px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">💻 Explore All</a>
                                 <hr class="border-white/10 my-1">
                                 <div onclick="closeExplorer(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Close Explorer</div>
                             </div>
@@ -696,14 +696,14 @@
                             <span class="hover:text-white cursor-pointer transition py-1 px-1" onclick="toggleMenuDropdown('view', event)">View</span>
                             <div id="menu-dd-view" class="hidden absolute top-6 left-0 bg-[#16172d] border border-white/20 rounded shadow-xl py-1 w-44 z-50 text-[11px] text-white/95">
                                 <div onclick="toggleSidebar(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Toggle Navigation Pane</div>
-                                <div onclick="openDealsFolder(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">🎁 AI Deals Folder</div>
-                                <div onclick="openGuidesHub(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">📚 Guides &amp; Comparisons</div>
+                                <a href="/deals" onclick="event.preventDefault(); openDealsFolder(); closeAllDropdowns();" class="block px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">🎁 AI Deals Folder</a>
+                                <a href="/guides" onclick="event.preventDefault(); openGuidesHub(); closeAllDropdowns();" class="block px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">📚 Guides &amp; Comparisons</a>
                                 <div onclick="maximizeExplorer(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Maximize / Restore</div>
                             </div>
                         </div>
                         <a href="/deals" onclick="event.preventDefault(); openDealsFolder();" class="hover:text-emerald-300 text-emerald-300/90 cursor-pointer transition font-semibold">🎁 Deals</a>
                         <a href="/guides" onclick="event.preventDefault(); openGuidesHub();" class="hover:text-purple-300 cursor-pointer transition font-semibold">📚 Guides</a>
-                        <span class="hover:text-white cursor-pointer transition font-semibold" onclick="goToFavoritesPage()">⭐ Favorites</span>
+                        <a href="/profile" onclick="event.preventDefault(); goToFavoritesPage();" class="hover:text-white cursor-pointer transition font-semibold">⭐ Favorites</a>
                         <div class="relative">
                             <span class="hover:text-white cursor-pointer transition py-1 px-1" onclick="toggleMenuDropdown('tools', event)">Tools</span>
                             <div id="menu-dd-tools" class="hidden absolute top-6 left-0 bg-[#16172d] border border-white/20 rounded shadow-xl py-1 w-40 z-50 text-[11px] text-white/95">
@@ -729,6 +729,10 @@
                         <button onclick="openSponsorModal()" class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold transition">
                             🚀 Promote Your AI
                         </button>
+                        <div id="menubar-auth-actions" class="flex items-center space-x-1.5">
+                            <a href="/login" class="text-[10px] px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white/90 border border-white/15 font-semibold transition">🔑 Log In</a>
+                            <a href="/register" class="text-[10px] px-2 py-0.5 rounded bg-blue-500/25 hover:bg-blue-500/40 text-blue-100 border border-blue-400/35 font-semibold transition">Register</a>
+                        </div>
                     </div>
                 </div>
 
@@ -765,12 +769,14 @@
                 <div class="flex-grow flex overflow-hidden min-h-0">
 
                     <!-- Sidebar Navigation Pane -->
-                    <div id="explorer-sidebar" class="hidden md:flex flex-col w-52 bg-black/25 border-r border-white/10 p-3 select-none flex-shrink-0 overflow-y-auto custom-scrollbar">
+                    <aside id="explorer-sidebar" class="hidden md:flex flex-col w-52 bg-black/25 border-r border-white/10 p-3 select-none flex-shrink-0 overflow-y-auto custom-scrollbar">
                         <span class="text-[10px] font-bold text-white/40 tracking-wider uppercase px-3 mb-2">Navigation Pane</span>
-                        <div id="explorer-nav-tree" class="space-y-1">
-                            <!-- Populate categories & system folders dynamically -->
-                        </div>
-                    </div>
+                        <nav id="explorer-nav-tree" aria-label="AI Directory Categories" class="space-y-1">
+                            <!-- SSR_NAV_START -->
+                            <!-- Populate categories & system folders server-side & dynamically -->
+                            <!-- SSR_NAV_END -->
+                        </nav>
+                    </aside>
 
                     <!-- Main Grid / Content Pane -->
                     <div class="flex-grow flex flex-col overflow-hidden bg-[#101126]/65 min-w-0 min-h-0">
@@ -791,9 +797,12 @@
                             </div>
                             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                                 <a href="/submit" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-purple-600/35 border border-purple-400/50 text-white font-bold">📝 Submit AI</a>
-                                <button onclick="openDealsFolder()" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">🎁 Deals</button>
-                                <button onclick="openGuidesHub()" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-200 font-semibold">📚 Guides</button>
-                                <button onclick="openBestOf('free-ai-video-editors')" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200 font-semibold">🎬 Free Video AI</button>
+                                <span id="mobile-auth-pill" class="flex-shrink-0 inline-flex items-center gap-1">
+                                    <a href="/login" class="text-[11px] px-2.5 py-1 rounded-full bg-blue-600/30 border border-blue-400/45 text-blue-100 font-semibold">🔑 Log In</a>
+                                </span>
+                                <a href="/deals" onclick="event.preventDefault(); openDealsFolder();" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">🎁 Deals</a>
+                                <a href="/guides" onclick="event.preventDefault(); openGuidesHub();" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-200 font-semibold">📚 Guides</a>
+                                <a href="/best/free-ai-video-editors" onclick="event.preventDefault(); openBestOf('free-ai-video-editors');" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-200 font-semibold">🎬 Free Video AI</a>
                                 <button onclick="openSponsorModal()" class="flex-shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-200 font-semibold">🚀 Sponsor</button>
                             </div>
                         </div>
@@ -810,7 +819,10 @@
                         </div>
 
                         <!-- Services Card Grid & Hub Content Pane -->
-                        <div id="explorer-content-pane" class="flex-grow overflow-y-auto custom-scrollbar p-3 sm:p-5 min-h-0">
+                        <section id="explorer-content-pane" aria-labelledby="directory-section-heading" class="flex-grow overflow-y-auto custom-scrollbar p-3 sm:p-5 min-h-0">
+                            <!-- SSR_GRID_HEADING_START -->
+                            <h2 id="directory-section-heading" class="sr-only">All Curated AI Tools Directory</h2>
+                            <!-- SSR_GRID_HEADING_END -->
                             <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
                                 <!-- SSR_GRID_START -->
                                 <!-- Cards injected server-side & refreshed dynamically -->
@@ -819,7 +831,7 @@
                             <div id="hub-content-view" class="hidden">
                                 <!-- Guides, Best-Of hub, and Side-by-Side Comparison views rendered here -->
                             </div>
-                        </div>
+                        </section>
 
                         <!-- Window Footer Status Bar -->
                         <div class="h-6 bg-black/45 border-t border-white/10 flex items-center justify-between px-3 sm:px-4 select-none text-[10px] text-white/55 flex-shrink-0">
@@ -829,7 +841,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
 
         <!-- Taskbar (Bottom Control Bar - Safe Area Aware for iOS Safari & Android) -->
         <div id="taskbar" class="bg-black/45 backdrop-blur-md border-t border-white/15 flex items-center justify-between select-none z-50">
@@ -919,30 +931,30 @@
                 <!-- Right Column: System Locations & Actions -->
                 <div class="w-[42%] bg-white/5 border-l border-white/10 p-2.5 flex flex-col justify-between select-none overflow-y-auto custom-scrollbar">
                     <div class="space-y-1">
-                        <div onclick="selectCategory('all'); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
+                        <a href="/" onclick="event.preventDefault(); selectCategory('all'); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
                             <span>💻</span><span>AI Browser</span>
-                        </div>
-                        <div onclick="openDealsFolder(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-emerald-300 font-semibold cursor-pointer">
+                        </a>
+                        <a href="/deals" onclick="event.preventDefault(); openDealsFolder(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-emerald-300 font-semibold cursor-pointer">
                             <span>🎁</span><span>AI Deals</span>
-                        </div>
-                        <div onclick="openGuidesHub(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-purple-200 font-semibold cursor-pointer">
+                        </a>
+                        <a href="/guides" onclick="event.preventDefault(); openGuidesHub(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-purple-200 font-semibold cursor-pointer">
                             <span>📚</span><span>Guides</span>
-                        </div>
-                        <div onclick="goToFavoritesPage()" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
+                        </a>
+                        <a href="/profile" onclick="event.preventDefault(); goToFavoritesPage();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
                             <span>⭐</span><span>Favorites</span>
-                        </div>
-                        <div onclick="goToSubmitPage()" class="flex items-center space-x-2 px-2 py-1.5 rounded bg-purple-600/25 border border-purple-400/35 hover:bg-purple-600/40 text-xs text-white font-bold cursor-pointer">
+                        </a>
+                        <a href="/submit" class="flex items-center space-x-2 px-2 py-1.5 rounded bg-purple-600/25 border border-purple-400/35 hover:bg-purple-600/40 text-xs text-white font-bold cursor-pointer">
                             <span>📝</span><span>Submit AI</span>
-                        </div>
-                        <div onclick="openSponsorModal(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-amber-300 font-semibold cursor-pointer">
+                        </a>
+                        <button type="button" onclick="openSponsorModal(); toggleStartMenu();" class="w-full flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-amber-300 font-semibold cursor-pointer text-left">
                             <span>🚀</span><span>Promote AI</span>
-                        </div>
-                        <div onclick="openContactWindow(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
+                        </button>
+                        <button type="button" onclick="openContactWindow(); toggleStartMenu();" class="w-full flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer text-left">
                             <span>✉️</span><span>Contact</span>
-                        </div>
-                        <div onclick="openPersonalizeWindow(); toggleStartMenu();" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer">
+                        </button>
+                        <button type="button" onclick="openPersonalizeWindow(); toggleStartMenu();" class="w-full flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-white/95 font-semibold cursor-pointer text-left">
                             <span>🎨</span><span>Themes</span>
-                        </div>
+                        </button>
                         <div id="start-admin-link"></div>
                     </div>
 
@@ -952,173 +964,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- Details Properties Dialog Window -->
-        <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
-            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetailsModal()"></div>
-
-            <div class="aero-glass rounded-xl border border-white/30 w-full max-w-lg max-h-[calc(var(--app-height,100dvh)-28px)] shadow-2xl z-10 flex flex-col overflow-hidden relative">
-                <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
-                    <div class="flex items-center space-x-2 min-w-0">
-                        <span>🏷️</span>
-                        <span id="prop-window-title" class="text-xs font-semibold text-white/90 truncate">Service Properties</span>
-                    </div>
-                    <button onclick="closeDetailsModal()" aria-label="Close properties" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
-                </div>
-
-                <div class="flex px-4 pt-2.5 bg-black/15 border-b border-white/10 select-none space-x-1 flex-shrink-0">
-                    <div onclick="switchPropertiesTab('general')" id="tab-general" class="prop-tab active">General</div>
-                    <div onclick="switchPropertiesTab('details')" id="tab-details" class="prop-tab">Details &amp; Related</div>
-                </div>
-
-                <div class="p-4 sm:p-6 bg-[#16172d]/95 flex-grow text-sm select-text text-white overflow-y-auto custom-scrollbar">
-                    <div id="modal-details-content"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Promote / Sponsor Your AI Modal -->
-        <div id="sponsor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
-            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeSponsorModal()"></div>
-
-            <div class="aero-glass rounded-xl border border-white/30 w-full max-w-3xl max-h-[calc(var(--app-height,100dvh)-28px)] shadow-2xl z-10 flex flex-col overflow-hidden relative">
-                <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
-                    <div class="flex items-center space-x-2">
-                        <span>🚀</span>
-                        <span class="text-xs font-semibold text-white/95">Promote &amp; Sponsor Your AI Tool</span>
-                    </div>
-                    <button onclick="closeSponsorModal()" aria-label="Close sponsor modal" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
-                </div>
-
-                <div class="p-4 sm:p-6 bg-[#16172d]/95 overflow-y-auto custom-scrollbar text-white space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <p class="text-xs text-white/75 leading-relaxed">
-                            Reach AI builders and buyers natively inside the AI Entity desktop OS — without intrusive banner ads.
-                        </p>
-                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold uppercase tracking-wide">🎉 85% Off Launch Pricing</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                        <div class="p-3 rounded-lg bg-white/5 border border-white/15 flex flex-col justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold text-blue-300 uppercase">⚡ Fast-Track</span>
-                                <div class="flex items-baseline gap-1.5 mt-0.5">
-                                    <span class="text-lg font-extrabold text-white">£6</span>
-                                    <span class="text-[11px] line-through text-white/40">£39</span>
-                                    <span class="text-[10px] font-normal text-white/55">one-time</span>
-                                </div>
-                                <ul class="mt-2 space-y-1 text-[11px] text-white/75">
-                                    <li>✓ 48-hour guaranteed review</li>
-                                    <li>✓ Do-follow SEO backlink</li>
-                                    <li>✓ Custom window icon</li>
-                                </ul>
-                            </div>
-                            <a href="https://buy.stripe.com/00w5kFdjv7mB6fHbUZ8g000" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn aero-btn-blue py-1.5 rounded text-[11px] font-semibold">Pay £6 via Stripe →</a>
-                        </div>
-
-                        <div class="p-3 rounded-lg bg-indigo-500/10 border border-indigo-400/35 flex flex-col justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold text-indigo-300 uppercase">🌟 Featured 30d</span>
-                                <div class="flex items-baseline gap-1.5 mt-0.5">
-                                    <span class="text-lg font-extrabold text-white">£12</span>
-                                    <span class="text-[11px] line-through text-white/40">£79</span>
-                                    <span class="text-[10px] font-normal text-white/55">30 days</span>
-                                </div>
-                                <ul class="mt-2 space-y-1 text-[11px] text-white/75">
-                                    <li>✓ Everything in Fast-Track</li>
-                                    <li>✓ Pinned Start App (30d)</li>
-                                    <li>✓ Deals folder spotlight</li>
-                                </ul>
-                            </div>
-                            <a href="https://buy.stripe.com/4gM4gB5R336lcE5f7b8g001" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn aero-btn-blue py-1.5 rounded text-[11px] font-semibold">Pay £12 via Stripe →</a>
-                        </div>
-
-                        <div class="p-3 rounded-lg bg-purple-500/10 border border-purple-400/35 flex flex-col justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold text-purple-300 uppercase">📌 Pinned Start App</span>
-                                <div class="flex items-baseline gap-1.5 mt-0.5">
-                                    <span class="text-lg font-extrabold text-white">£37</span>
-                                    <span class="text-[11px] line-through text-white/40">£249</span>
-                                    <span class="text-[10px] font-normal text-white/55">/mo</span>
-                                </div>
-                                <ul class="mt-2 space-y-1 text-[11px] text-white/75">
-                                    <li>✓ Pinned in Start Menu</li>
-                                    <li>✓ Featured card boost</li>
-                                    <li>✓ Cancel anytime</li>
-                                </ul>
-                            </div>
-                            <a href="https://buy.stripe.com/00w4gB5R39uJeMd2kp8g002" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn py-1.5 rounded text-[11px] font-semibold">Subscribe £37/mo →</a>
-                        </div>
-
-                        <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-400/40 flex flex-col justify-between">
-                            <div>
-                                <span class="text-[10px] font-bold text-amber-300 uppercase">💻 Desktop Shortcut</span>
-                                <div class="flex items-baseline gap-1.5 mt-0.5">
-                                    <span class="text-lg font-extrabold text-white">£59</span>
-                                    <span class="text-[11px] line-through text-white/40">£399</span>
-                                    <span class="text-[10px] font-normal text-white/55">/mo</span>
-                                </div>
-                                <ul class="mt-2 space-y-1 text-[11px] text-white/75">
-                                    <li>✓ Prime Desktop Shortcut</li>
-                                    <li>✓ Pinned Start + Top Grid</li>
-                                    <li>✓ Dedicated Guide feature</li>
-                                </ul>
-                            </div>
-                            <a href="https://buy.stripe.com/4gMaEZfrDgXbdI92kp8g003" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn aero-btn-blue py-1.5 rounded text-[11px] font-semibold">Book £59/mo Slot →</a>
-                        </div>
-                    </div>
-
-                    <form id="sponsor-inquiry-form" onsubmit="handleSponsorSubmit(event)" class="space-y-2.5 pt-2 border-t border-white/10">
-                        <div class="text-xs font-semibold text-white/90">Questions or Custom Campaign? Send an Inquiry</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input type="text" id="sponsor-name" required placeholder="Your Name *" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
-                            <input type="email" id="sponsor-email" required placeholder="Work Email *" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
-                            <input type="text" id="sponsor-tool" placeholder="AI Tool Name" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
-                            <select id="sponsor-tier" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
-                                <option value="Pinned Start App (£37/mo — 85% Off)">Pinned Start App (£37/mo)</option>
-                                <option value="Sponsored Desktop Shortcut (£59/mo — 85% Off)">Sponsored Desktop Shortcut (£59/mo)</option>
-                                <option value="Featured Spotlight (£12 — 30d)">Featured Spotlight (£12)</option>
-                                <option value="Fast-Track Listing (£6)">Fast-Track Listing (£6)</option>
-                                <option value="Affiliate / Deals Partnership">Affiliate / Deals Partnership</option>
-                            </select>
-                        </div>
-                        <textarea id="sponsor-message" rows="2" placeholder="Optional: Website URL, deal code, or launch timing..." class="w-full px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white"></textarea>
-                        <div id="sponsor-status" class="hidden text-xs font-semibold"></div>
-                        <div class="flex justify-end gap-2">
-                            <button type="button" onclick="closeSponsorModal()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Close</button>
-                            <button type="submit" class="aero-btn aero-btn-blue px-4 py-1.5 rounded text-xs font-semibold">Send Inquiry</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- Volume Control Tray Popup -->
-        <div id="volume-popup" class="aero-glass fixed bottom-14 right-8 rounded-lg border border-white/25 w-16 h-36 hidden flex-col items-center justify-between p-3 z-50">
-            <div class="text-[10px] text-white/70 font-semibold mb-1 select-none">Vol</div>
-            <input type="range" min="0" max="100" value="80" class="w-6 h-20 accent-purple-500 cursor-pointer" style="writing-mode: vertical-lr; direction: rtl;" oninput="updateVolumeIcon(this.value)">
-            <span id="volume-indicator" class="text-[10px] text-white font-semibold mt-1">80%</span>
-        </div>
-
-        <!-- Network Control Tray Popup -->
-        <div id="network-popup" class="aero-glass fixed bottom-14 right-14 rounded-lg border border-white/25 w-44 p-3 hidden flex-col z-50 select-none">
-            <div class="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-2">Network Status</div>
-            <div class="flex items-center space-x-2">
-                <span class="text-base text-green-400">🟢</span>
-                <div class="flex flex-col">
-                    <span class="text-xs text-white font-semibold">Connected</span>
-                    <span class="text-[10px] text-white/60">AI Entity Fiber 5G</span>
-                </div>
-            </div>
-            <hr class="border-white/10 my-2">
-            <div class="text-[9px] text-white/50 text-right">Speed: 1.2 Gbps</div>
-        </div>
-
-        <!-- Language Bar Tray Popup -->
-        <div id="language-popup" class="aero-glass fixed bottom-14 right-2 sm:right-48 rounded-lg border border-white/25 w-52 p-3 hidden flex-col z-50">
-            <div class="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-2">Language Bar</div>
-            <div id="google_translate_element" class="w-full text-xs text-white/50">Loading translation...</div>
         </div>
 
         <!-- AI Assistant Floating Orb -->
@@ -1133,155 +978,14 @@
             </button>
         </div>
 
-        <!-- AI Assistant Chat Window (RAG Database-Connected) -->
-        <div id="assistant-chat-window" class="aero-glass fixed bottom-16 right-4 sm:right-6 w-[calc(100vw-24px)] sm:w-96 h-[420px] hidden flex-col overflow-hidden rounded-xl border border-white/25 z-40 shadow-2xl">
-            <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
-                <div class="flex items-center space-x-2">
-                    <span>🤖</span>
-                    <span class="text-xs font-semibold text-white/90">AI Entity Assistant (Live DB RAG)</span>
-                </div>
-                <button onclick="toggleAssistantChat(event)" aria-label="Close AI Assistant" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
-            </div>
-            <div class="flex-grow bg-[#16172d]/95 p-3.5 flex flex-col justify-between overflow-hidden min-h-0">
-                <div id="assistant-messages" class="flex-grow overflow-y-auto custom-scrollbar space-y-3 pr-1 text-xs mb-2.5">
-                    <div class="flex items-start space-x-2">
-                        <div class="w-6 h-6 rounded-full bg-purple-600/40 flex items-center justify-center flex-shrink-0 select-none">🤖</div>
-                        <div class="bg-[#1b1c35]/80 border border-white/10 rounded-lg p-2.5 text-white/90 leading-relaxed max-w-[85%]">
-                            Hi! I'm connected directly to the AI Entity database. Ask me naturally — like <em>"Find me a free video editor"</em> or <em>"Show AI deals"</em> — and I'll open the exact folder for you.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Suggestion Chips -->
-                <div class="flex flex-wrap gap-1.5 mb-2 flex-shrink-0">
-                    <button onclick="handleAssistantSuggest('Find me a free video editor')" class="bg-white/5 hover:bg-white/10 border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/85 transition">Free video editor</button>
-                    <button onclick="handleAssistantSuggest('Best AI coding assistant')" class="bg-white/5 hover:bg-white/10 border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/85 transition">Coding AI</button>
-                    <button onclick="handleAssistantSuggest('Show me AI deals')" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/25 px-2 py-0.5 rounded text-[10px] text-emerald-300 transition">🎁 AI Deals</button>
-                    <button onclick="handleAssistantSuggest('Compare AI writing tools')" class="bg-white/5 hover:bg-white/10 border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/85 transition">Guides</button>
-                </div>
-
-                <!-- Input Row -->
-                <form id="assistant-input-form" onsubmit="handleAssistantSubmit(event)" class="flex items-center space-x-2 flex-shrink-0">
-                    <input type="text" id="assistant-input" placeholder="Ask for any AI tool..." required autocomplete="off"
-                           class="flex-grow px-2.5 py-1.5 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white placeholder-white/40">
-                    <button type="submit" class="aero-btn aero-btn-blue px-3 py-1.5 rounded text-xs font-semibold">➔</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Contact Us Properties Dialog Window -->
-        <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
-            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeContactModal()"></div>
-
-            <div class="aero-glass rounded-xl border border-white/30 w-full max-w-lg max-h-[calc(var(--app-height,100dvh)-28px)] shadow-2xl z-10 flex flex-col overflow-hidden relative">
-                <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
-                    <div class="flex items-center space-x-2">
-                        <span>✉️</span>
-                        <span id="contact-window-title" class="text-xs font-semibold text-white/90">Contact Properties</span>
-                    </div>
-                    <button onclick="closeContactModal()" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
-                </div>
-
-                <div class="flex px-4 pt-2.5 bg-black/15 border-b border-white/10 select-none space-x-1 flex-shrink-0">
-                    <div onclick="switchContactTab('creator')" id="tab-contact-creator" class="prop-tab active">About the Creator</div>
-                    <div onclick="switchContactTab('form')" id="tab-contact-form" class="prop-tab">Send Message</div>
-                </div>
-
-                <div class="p-5 sm:p-6 bg-[#16172d]/95 flex-grow text-xs select-text text-white overflow-y-auto custom-scrollbar">
-                    <div id="contact-tab-creator" class="space-y-4">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-12 h-12 rounded-lg bg-purple-600 flex items-center justify-center text-2xl border border-white/20 select-none">💻</div>
-                            <div>
-                                <h3 class="text-base font-bold text-white leading-tight">Sevdalin Arsov</h3>
-                                <p class="text-[10px] text-purple-300">Professional Software Developer</p>
-                                <p class="text-[10px] text-blue-400 mt-1 select-all font-mono"><a href="mailto:s.arsov@gmail.com" class="hover:underline">s.arsov@gmail.com</a></p>
-                            </div>
-                        </div>
-                        <hr class="border-white/10 my-3">
-                        <p class="text-white/80 leading-relaxed">
-                            This AI Entity Directory portal has been engineered by <strong>Sevdalin Arsov</strong> with hybrid SEO architecture, skeuomorphic Windows 7 Aero / Win98 / Win11 themes, live database RAG search, and curated AI software deals.
-                        </p>
-                    </div>
-
-                    <div id="contact-tab-form" class="space-y-3.5 hidden">
-                        <form id="contact-input-form" onsubmit="handleContactSubmit(event)" class="space-y-3">
-                            <div>
-                                <label class="block text-[10px] font-semibold text-white/70 mb-1">Your Name</label>
-                                <input type="text" id="contact-name" required placeholder="e.g. John Doe" class="w-full px-2.5 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-semibold text-white/70 mb-1">Your Email</label>
-                                <input type="email" id="contact-email" required placeholder="name@example.com" class="w-full px-2.5 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white">
-                            </div>
-                            <div>
-                                <label class="block text-[10px] font-semibold text-white/70 mb-1">Message</label>
-                                <textarea id="contact-message" rows="3" required placeholder="Tell us about your project..." class="w-full px-2.5 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white"></textarea>
-                            </div>
-                            <button type="submit" class="w-full aero-btn aero-btn-blue py-2 rounded text-xs font-semibold">Send Message</button>
-                        </form>
-                        <div id="contact-status" class="hidden text-green-400 text-center font-semibold text-[11px] pt-1"></div>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-end px-6 py-3 bg-black/15 border-t border-white/10 select-none space-x-2 flex-shrink-0">
-                    <button onclick="closeContactModal()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Cancel</button>
-                    <button onclick="closeContactModal()" class="aero-btn aero-btn-blue px-4 py-1.5 rounded text-xs font-semibold">OK</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Personalization Modal (Theme Settings) -->
-        <div id="personalize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
-            <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closePersonalizeWindow()"></div>
-
-            <div id="personalize-window" class="aero-glass rounded-xl border border-white/25 flex flex-col w-full max-w-md max-h-[calc(var(--app-height,100dvh)-28px)] overflow-hidden shadow-2xl z-10">
-                <div class="win-header h-10 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
-                    <div class="flex items-center space-x-2">
-                        <span class="text-sm">🎨</span>
-                        <span class="text-sm font-semibold text-white/95 tracking-wide">Personalization Properties</span>
-                    </div>
-                    <div class="flex items-center space-x-1.5 z-20">
-                        <button onclick="closePersonalizeWindow()" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
-                    </div>
-                </div>
-
-                <div class="p-5 bg-[#101126]/85 flex flex-col space-y-4 overflow-y-auto custom-scrollbar">
-                    <p class="text-xs text-white/75">Select your preferred desktop OS theme:</p>
-
-                    <div class="grid grid-cols-1 gap-3">
-                        <label class="theme-option-card flex items-center space-x-4 p-3.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition select-none">
-                            <input type="radio" name="theme-selection" value="win7" class="accent-purple-500">
-                            <div class="flex flex-col">
-                                <span class="text-xs font-semibold text-white">Windows 7 (Aero Glass)</span>
-                                <span class="text-[10px] text-white/55">Glassmorphism, glowing curves, Frutiger Aero wave wallpaper.</span>
-                            </div>
-                        </label>
-
-                        <label class="theme-option-card flex items-center space-x-4 p-3.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition select-none">
-                            <input type="radio" name="theme-selection" value="win98" class="accent-purple-500">
-                            <div class="flex flex-col">
-                                <span class="text-xs font-semibold text-white">Windows 98 (Classic)</span>
-                                <span class="text-[10px] text-white/55">Retro 90s grey bevels, solid teal desktop background, Tahoma font.</span>
-                            </div>
-                        </label>
-
-                        <label class="theme-option-card flex items-center space-x-4 p-3.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition select-none">
-                            <input type="radio" name="theme-selection" value="win11" class="accent-purple-500">
-                            <div class="flex flex-col">
-                                <span class="text-xs font-semibold text-white">Windows 11 (26H1)</span>
-                                <span class="text-[10px] text-white/55">Modern mica blur, rounded corners, centered taskbar, Bloom wallpaper.</span>
-                            </div>
-                        </label>
-                    </div>
-
-                    <div class="flex justify-end space-x-3 pt-3 border-t border-white/10">
-                        <button onclick="closePersonalizeWindow()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Close</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- Dynamic OS Overlays Root (Modals & Tray Popups mounted on demand to keep initial HTML lean for SEO) -->
+        <div id="os-overlays-root"></div>
 
     </div>
+
+    <!-- SEO_FOOTER_START -->
+    <!-- Semantic directory navigation footer injected server-side -->
+    <!-- SEO_FOOTER_END -->
 
     <script>
         let currentUser = null;
@@ -1294,6 +998,7 @@
         let allLoadedServices = [];
         let cachedCategories = [];
         let categoryCountsMap = {};
+        let seoMetaCache = {};
         let totalServicesCount = 0;
         let dealsServicesCount = 0;
         let sponsoredDesktopShortcuts = [];
@@ -1326,13 +1031,467 @@
             return escHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
         }
 
-        function pushCleanUrl(path, title) {
+        function truncateDescription(text, maxLen = 240) {
+            const clean = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!clean || clean.length <= maxLen) return clean;
+            const slice = clean.slice(0, maxLen);
+            const minSentencePos = Math.floor(maxLen * 0.55);
+            const lastSentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
+            if (lastSentenceEnd >= minSentencePos) {
+                return slice.slice(0, lastSentenceEnd + 1).trim();
+            }
+            if (/[.!?]$/.test(slice)) return slice;
+            const lastSpace = slice.lastIndexOf(' ');
+            const cut = lastSpace > 40 ? slice.slice(0, lastSpace) : slice;
+            return cut.replace(/[,;:\-]+$/, '').trim() + '…';
+        }
+
+        function mountOverlay(id, html) {
+            let existing = document.getElementById(id);
+            if (existing) return existing;
+            const root = document.getElementById('os-overlays-root') || document.body;
+            root.insertAdjacentHTML('beforeend', html);
+            return document.getElementById(id);
+        }
+
+        function ensureDetailsModal() {
+            return mountOverlay('details-modal', `
+                <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+                    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetailsModal()"></div>
+                    <div class="aero-glass rounded-xl border border-white/30 w-full max-w-lg max-h-[calc(var(--app-height,100dvh)-28px)] shadow-2xl z-10 flex flex-col overflow-hidden relative">
+                        <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
+                            <div class="flex items-center space-x-2 min-w-0">
+                                <span>🏷️</span>
+                                <span id="prop-window-title" class="text-xs font-semibold text-white/90 truncate">Service Properties</span>
+                            </div>
+                            <button onclick="closeDetailsModal()" aria-label="Close properties" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
+                        </div>
+                        <div class="flex px-4 pt-2.5 bg-black/15 border-b border-white/10 select-none space-x-1 flex-shrink-0">
+                            <div onclick="switchPropertiesTab('general')" id="tab-general" class="prop-tab active">General</div>
+                            <div onclick="switchPropertiesTab('details')" id="tab-details" class="prop-tab">Details &amp; Related</div>
+                        </div>
+                        <div class="p-4 sm:p-6 bg-[#16172d]/95 flex-grow text-sm select-text text-white overflow-y-auto custom-scrollbar">
+                            <div id="modal-details-content"></div>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        function ensureSponsorModal() {
+            return mountOverlay('sponsor-modal', `
+                <div id="sponsor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+                    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeSponsorModal()"></div>
+                    <div class="aero-glass rounded-xl border border-white/30 w-full max-w-3xl max-h-[calc(var(--app-height,100dvh)-28px)] shadow-2xl z-10 flex flex-col overflow-hidden relative">
+                        <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
+                            <div class="flex items-center space-x-2">
+                                <span>🚀</span>
+                                <span class="text-xs font-semibold text-white/95">Promote &amp; Sponsor Your AI Tool</span>
+                            </div>
+                            <button onclick="closeSponsorModal()" aria-label="Close sponsor modal" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
+                        </div>
+                        <div class="p-4 sm:p-6 bg-[#16172d]/95 overflow-y-auto custom-scrollbar text-white space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-xs text-white/75 leading-relaxed">
+                                    Reach AI builders and buyers natively inside the AI Entity desktop OS — without intrusive banner ads.
+                                </p>
+                                <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold uppercase tracking-wide">🎉 85% Off Launch Pricing</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                                <div class="p-3 rounded-lg bg-white/5 border border-white/15 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[10px] font-bold text-blue-300 uppercase">⚡ Fast-Track</span>
+                                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                                            <span class="text-lg font-extrabold text-white">£6</span>
+                                            <span class="text-[11px] line-through text-white/40">£39</span>
+                                            <span class="text-[10px] font-normal text-white/55">one-time</span>
+                                        </div>
+                                        <ul class="mt-2 space-y-1 text-[11px] text-white/75">
+                                            <li>✓ 48-hour guaranteed review</li>
+                                            <li>✓ Do-follow SEO backlink</li>
+                                            <li>✓ Custom window icon</li>
+                                        </ul>
+                                    </div>
+                                    <a href="https://buy.stripe.com/00w5kFdjv7mB6fHbUZ8g000" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn aero-btn-blue py-1.5 rounded text-[11px] font-semibold">Pay £6 via Stripe →</a>
+                                </div>
+                                <div class="p-3 rounded-lg bg-indigo-500/10 border border-indigo-400/35 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[10px] font-bold text-indigo-300 uppercase">🌟 Featured 30d</span>
+                                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                                            <span class="text-lg font-extrabold text-white">£12</span>
+                                            <span class="text-[11px] line-through text-white/40">£79</span>
+                                            <span class="text-[10px] font-normal text-white/55">30 days</span>
+                                        </div>
+                                        <ul class="mt-2 space-y-1 text-[11px] text-white/75">
+                                            <li>✓ Everything in Fast-Track</li>
+                                            <li>✓ Pinned Start App (30d)</li>
+                                            <li>✓ Deals folder spotlight</li>
+                                        </ul>
+                                    </div>
+                                    <a href="https://buy.stripe.com/4gM4gB5R336lcE5f7b8g001" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn aero-btn-blue py-1.5 rounded text-[11px] font-semibold">Pay £12 via Stripe →</a>
+                                </div>
+                                <div class="p-3 rounded-lg bg-purple-500/10 border border-purple-400/35 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[10px] font-bold text-purple-300 uppercase">📌 Pinned Start App</span>
+                                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                                            <span class="text-lg font-extrabold text-white">£37</span>
+                                            <span class="text-[11px] line-through text-white/40">£249</span>
+                                            <span class="text-[10px] font-normal text-white/55">/mo</span>
+                                        </div>
+                                        <ul class="mt-2 space-y-1 text-[11px] text-white/75">
+                                            <li>✓ Pinned in Start Menu</li>
+                                            <li>✓ Featured card boost</li>
+                                            <li>✓ Cancel anytime</li>
+                                        </ul>
+                                    </div>
+                                    <a href="https://buy.stripe.com/00w4gB5R39uJeMd2kp8g002" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn py-1.5 rounded text-[11px] font-semibold">Subscribe £37/mo →</a>
+                                </div>
+                                <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-400/40 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[10px] font-bold text-amber-300 uppercase">💻 Desktop Shortcut</span>
+                                        <div class="flex items-baseline gap-1.5 mt-0.5">
+                                            <span class="text-lg font-extrabold text-white">£59</span>
+                                            <span class="text-[11px] line-through text-white/40">£399</span>
+                                            <span class="text-[10px] font-normal text-white/55">/mo</span>
+                                        </div>
+                                        <ul class="mt-2 space-y-1 text-[11px] text-white/75">
+                                            <li>✓ Prime Desktop Shortcut</li>
+                                            <li>✓ Pinned Start + Top Grid</li>
+                                            <li>✓ Dedicated Guide feature</li>
+                                        </ul>
+                                    </div>
+                                    <a href="https://buy.stripe.com/4gMaEZfrDgXbdI92kp8g003" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center aero-btn aero-btn-blue py-1.5 rounded text-[11px] font-semibold">Book £59/mo Slot →</a>
+                                </div>
+                            </div>
+                            <form id="sponsor-inquiry-form" onsubmit="handleSponsorSubmit(event)" class="space-y-2.5 pt-2 border-t border-white/10">
+                                <div class="text-xs font-semibold text-white/90">Questions or Custom Campaign? Send an Inquiry</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <input type="text" id="sponsor-name" required placeholder="Your Name *" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
+                                    <input type="email" id="sponsor-email" required placeholder="Work Email *" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
+                                    <input type="text" id="sponsor-tool" placeholder="AI Tool Name" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
+                                    <select id="sponsor-tier" class="px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white">
+                                        <option value="Pinned Start App (£37/mo — 85% Off)">Pinned Start App (£37/mo)</option>
+                                        <option value="Sponsored Desktop Shortcut (£59/mo — 85% Off)">Sponsored Desktop Shortcut (£59/mo)</option>
+                                        <option value="Featured Spotlight (£12 — 30d)">Featured Spotlight (£12)</option>
+                                        <option value="Fast-Track Listing (£6)">Fast-Track Listing (£6)</option>
+                                        <option value="Affiliate / Deals Partnership">Affiliate / Deals Partnership</option>
+                                    </select>
+                                </div>
+                                <textarea id="sponsor-message" rows="2" placeholder="Optional: Website URL, deal code, or launch timing..." class="w-full px-3 py-2 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white"></textarea>
+                                <div id="sponsor-status" class="hidden text-xs font-semibold"></div>
+                                <div class="flex justify-end gap-2">
+                                    <button type="button" onclick="closeSponsorModal()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Close</button>
+                                    <button type="submit" class="aero-btn aero-btn-blue px-4 py-1.5 rounded text-xs font-semibold">Send Inquiry</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        function ensureTrayPopups() {
+            mountOverlay('volume-popup', `
+                <div id="volume-popup" class="aero-glass fixed bottom-14 right-8 rounded-lg border border-white/25 w-16 h-36 hidden flex-col items-center justify-between p-3 z-50">
+                    <div class="text-[10px] text-white/70 font-semibold mb-1 select-none">Vol</div>
+                    <input type="range" min="0" max="100" value="80" class="w-6 h-20 accent-purple-500 cursor-pointer" style="writing-mode: vertical-lr; direction: rtl;" oninput="updateVolumeIcon(this.value)">
+                    <span id="volume-indicator" class="text-[10px] text-white font-semibold mt-1">80%</span>
+                </div>
+            `);
+            mountOverlay('network-popup', `
+                <div id="network-popup" class="aero-glass fixed bottom-14 right-14 rounded-lg border border-white/25 w-44 p-3 hidden flex-col z-50 select-none">
+                    <div class="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-2">Network Status</div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-base text-green-400">🟢</span>
+                        <div class="flex flex-col">
+                            <span class="text-xs text-white font-semibold">Connected</span>
+                            <span class="text-[10px] text-white/60">AI Entity Fiber 5G</span>
+                        </div>
+                    </div>
+                    <hr class="border-white/10 my-2">
+                    <div class="text-[9px] text-white/50 text-right">Speed: 1.2 Gbps</div>
+                </div>
+            `);
+            mountOverlay('language-popup', `
+                <div id="language-popup" class="aero-glass fixed bottom-14 right-2 sm:right-48 rounded-lg border border-white/25 w-52 p-3 hidden flex-col z-50">
+                    <div class="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-2">Language Bar</div>
+                    <div id="google_translate_element" class="w-full text-xs text-white/50"></div>
+                </div>
+            `);
+        }
+
+        function ensureAssistantChatWindow() {
+            return mountOverlay('assistant-chat-window', `
+                <div id="assistant-chat-window" class="aero-glass fixed bottom-16 right-4 sm:right-6 w-[calc(100vw-24px)] sm:w-96 h-[420px] hidden flex-col overflow-hidden rounded-xl border border-white/25 z-40 shadow-2xl">
+                    <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
+                        <div class="flex items-center space-x-2">
+                            <span>🤖</span>
+                            <span class="text-xs font-semibold text-white/90">AI Entity Assistant (Live DB RAG)</span>
+                        </div>
+                        <button onclick="toggleAssistantChat(event)" aria-label="Close AI Assistant" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
+                    </div>
+                    <div class="flex-grow bg-[#16172d]/95 p-3.5 flex flex-col justify-between overflow-hidden min-h-0">
+                        <div id="assistant-messages" class="flex-grow overflow-y-auto custom-scrollbar space-y-3 pr-1 text-xs mb-2.5">
+                            <div class="flex items-start space-x-2">
+                                <div class="w-6 h-6 rounded-full bg-purple-600/40 flex items-center justify-center flex-shrink-0 select-none">🤖</div>
+                                <div class="bg-[#1b1c35]/80 border border-white/10 rounded-lg p-2.5 text-white/90 leading-relaxed max-w-[85%]">
+                                    Hi! I'm connected directly to the AI Entity database. Ask me naturally — like <em>"Find me a free video editor"</em> or <em>"Show AI deals"</em> — and I'll open the exact folder for you.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mb-2 flex-shrink-0">
+                            <button onclick="handleAssistantSuggest('Find me a free video editor')" class="bg-white/5 hover:bg-white/10 border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/85 transition">Free video editor</button>
+                            <button onclick="handleAssistantSuggest('Best AI coding assistant')" class="bg-white/5 hover:bg-white/10 border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/85 transition">Coding AI</button>
+                            <button onclick="handleAssistantSuggest('Show me AI deals')" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/25 px-2 py-0.5 rounded text-[10px] text-emerald-300 transition">🎁 AI Deals</button>
+                            <button onclick="handleAssistantSuggest('Compare AI writing tools')" class="bg-white/5 hover:bg-white/10 border border-white/10 px-2 py-0.5 rounded text-[10px] text-white/85 transition">Guides</button>
+                        </div>
+                        <form id="assistant-input-form" onsubmit="handleAssistantSubmit(event)" class="flex items-center space-x-2 flex-shrink-0">
+                            <input type="text" id="assistant-input" placeholder="Ask for any AI tool..." required autocomplete="off"
+                                   class="flex-grow px-2.5 py-1.5 rounded text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-500 text-white placeholder-white/40">
+                            <button type="submit" class="aero-btn aero-btn-blue px-3 py-1.5 rounded text-xs font-semibold">➔</button>
+                        </form>
+                    </div>
+                </div>
+            `);
+        }
+
+        function ensureContactModal() {
+            return mountOverlay('contact-modal', `
+                <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+                    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeContactModal()"></div>
+                    <div class="aero-glass rounded-xl border border-white/30 w-full max-w-lg max-h-[calc(var(--app-height,100dvh)-28px)] shadow-2xl z-10 flex flex-col overflow-hidden relative">
+                        <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
+                            <div class="flex items-center space-x-2">
+                                <span>✉️</span>
+                                <span id="contact-window-title" class="text-xs font-semibold text-white/90">Contact Properties</span>
+                            </div>
+                            <button onclick="closeContactModal()" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
+                        </div>
+                        <div class="flex px-4 pt-2.5 bg-black/15 border-b border-white/10 select-none space-x-1 flex-shrink-0">
+                            <div onclick="switchContactTab('creator')" id="tab-contact-creator" class="prop-tab active">About the Creator</div>
+                            <div onclick="switchContactTab('form')" id="tab-contact-form" class="prop-tab">Send Message</div>
+                        </div>
+                        <div class="p-5 sm:p-6 bg-[#16172d]/95 flex-grow text-xs select-text text-white overflow-y-auto custom-scrollbar">
+                            <div id="contact-tab-creator" class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 rounded-lg bg-purple-600 flex items-center justify-center text-2xl border border-white/20 select-none">💻</div>
+                                    <div>
+                                        <h3 class="text-base font-bold text-white leading-tight">Sevdalin Arsov</h3>
+                                        <p class="text-[10px] text-purple-300">Professional Software Developer</p>
+                                        <p class="text-[10px] text-blue-400 mt-1 select-all font-mono"><a href="mailto:s.arsov@gmail.com" class="hover:underline">s.arsov@gmail.com</a></p>
+                                    </div>
+                                </div>
+                                <hr class="border-white/10 my-3">
+                                <p class="text-white/80 leading-relaxed">
+                                    This AI Entity Directory portal has been engineered by <strong>Sevdalin Arsov</strong> with hybrid SEO architecture, skeuomorphic Windows 7 Aero / Win98 / Win11 themes, live database RAG search, and curated AI software deals.
+                                </p>
+                            </div>
+                            <div id="contact-tab-form" class="space-y-3.5 hidden">
+                                <form id="contact-input-form" onsubmit="handleContactSubmit(event)" class="space-y-3">
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-white/70 mb-1">Your Name</label>
+                                        <input type="text" id="contact-name" required placeholder="Your name" class="w-full px-2.5 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-white/70 mb-1">Your Email</label>
+                                        <input type="email" id="contact-email" required placeholder="name@example.com" class="w-full px-2.5 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-semibold text-white/70 mb-1">Message</label>
+                                        <textarea id="contact-message" rows="3" required placeholder="Tell us about your project..." class="w-full px-2.5 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full aero-btn aero-btn-blue py-2 rounded text-xs font-semibold">Send Message</button>
+                                </form>
+                                <div id="contact-status" class="hidden text-green-400 text-center font-semibold text-[11px] pt-1"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-end px-6 py-3 bg-black/15 border-t border-white/10 select-none space-x-2 flex-shrink-0">
+                            <button onclick="closeContactModal()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Cancel</button>
+                            <button onclick="closeContactModal()" class="aero-btn aero-btn-blue px-4 py-1.5 rounded text-xs font-semibold">OK</button>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        function ensurePersonalizeModal() {
+            const existed = Boolean(document.getElementById('personalize-modal'));
+            const modal = mountOverlay('personalize-modal', `
+                <div id="personalize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4">
+                    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closePersonalizeWindow()"></div>
+                    <div id="personalize-window" class="aero-glass rounded-xl border border-white/25 flex flex-col w-full max-w-md max-h-[calc(var(--app-height,100dvh)-28px)] overflow-hidden shadow-2xl z-10">
+                        <div class="win-header h-10 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10 flex-shrink-0">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm">🎨</span>
+                                <span class="text-sm font-semibold text-white/95 tracking-wide">Personalization Properties</span>
+                            </div>
+                            <div class="flex items-center space-x-1.5 z-20">
+                                <button onclick="closePersonalizeWindow()" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-[#101126]/85 flex flex-col space-y-4 overflow-y-auto custom-scrollbar">
+                            <p class="text-xs text-white/75">Select your preferred desktop OS theme:</p>
+                            <div class="grid grid-cols-1 gap-3">
+                                <label class="theme-option-card flex items-center space-x-4 p-3.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition select-none">
+                                    <input type="radio" name="theme-selection" value="win7" class="accent-purple-500">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-semibold text-white">Windows 7 (Aero Glass)</span>
+                                        <span class="text-[10px] text-white/55">Glassmorphism, glowing curves, Frutiger Aero wave wallpaper.</span>
+                                    </div>
+                                </label>
+                                <label class="theme-option-card flex items-center space-x-4 p-3.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition select-none">
+                                    <input type="radio" name="theme-selection" value="win98" class="accent-purple-500">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-semibold text-white">Windows 98 (Classic)</span>
+                                        <span class="text-[10px] text-white/55">Retro 90s grey bevels, solid teal desktop background, Tahoma font.</span>
+                                    </div>
+                                </label>
+                                <label class="theme-option-card flex items-center space-x-4 p-3.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/10 cursor-pointer transition select-none">
+                                    <input type="radio" name="theme-selection" value="win11" class="accent-purple-500">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs font-semibold text-white">Windows 11 (26H1)</span>
+                                        <span class="text-[10px] text-white/55">Modern mica blur, rounded corners, centered taskbar, Bloom wallpaper.</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="flex justify-end space-x-3 pt-3 border-t border-white/10">
+                                <button onclick="closePersonalizeWindow()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+            if (!existed) {
+                document.getElementsByName('theme-selection').forEach(radio => {
+                    radio.addEventListener('change', (e) => applyTheme(e.target.value));
+                });
+            }
+            return modal;
+        }
+
+        function ensureContextMenuAndRename() {
+            mountOverlay('desktop-context-menu', `
+                <div id="desktop-context-menu" class="fixed z-50 bg-[#16172d]/95 backdrop-blur-md border border-white/20 text-white text-xs hidden flex-col w-44 rounded-lg select-none shadow-2xl py-1">
+                    <div onclick="executeContextMenuAction('open')" class="px-3 py-2 hover:bg-purple-600/80 cursor-pointer flex items-center space-x-2.5 transition">
+                        <span class="text-sm">📂</span><span class="font-semibold text-white/90">Open Shortcut</span>
+                    </div>
+                    <div onclick="executeContextMenuAction('rename')" class="px-3 py-2 hover:bg-purple-600/80 cursor-pointer flex items-center space-x-2.5 transition">
+                        <span class="text-sm">✍️</span><span class="font-semibold text-white/90">Rename Folder</span>
+                    </div>
+                    <div onclick="executeContextMenuAction('delete')" class="px-3 py-2 hover:bg-red-600/80 cursor-pointer flex items-center space-x-2.5 transition">
+                        <span class="text-sm">🗑️</span><span class="font-semibold text-white/90">Remove Shortcut</span>
+                    </div>
+                    <div id="context-restore-separator" class="border-b border-white/10 my-1 hidden"></div>
+                    <div id="context-restore-option" onclick="executeContextMenuAction('restore')" class="px-3 py-2 hover:bg-blue-600/80 cursor-pointer flex items-center space-x-2.5 transition hidden">
+                        <span class="text-sm">🔄</span><span class="font-semibold text-white/90">Restore Defaults</span>
+                    </div>
+                </div>
+            `);
+            mountOverlay('rename-modal', `
+                <div id="rename-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+                    <div class="absolute inset-0 bg-black/55 backdrop-blur-sm" onclick="closeRenameDialog()"></div>
+                    <div id="rename-window" class="aero-glass rounded-xl border border-white/25 flex flex-col w-full max-w-sm overflow-hidden shadow-2xl z-10">
+                        <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm">✍️</span><span class="text-sm font-semibold text-white/95 tracking-wide">Rename Shortcut</span>
+                            </div>
+                            <button onclick="closeRenameDialog()" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
+                        </div>
+                        <div class="p-5 bg-[#101126]/85 flex flex-col space-y-4">
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-semibold text-white/70">New name for the folder:</label>
+                                <input type="text" id="rename-input" class="w-full px-3 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white" placeholder="Enter name...">
+                            </div>
+                            <div class="flex justify-end space-x-3 pt-2">
+                                <button onclick="closeRenameDialog()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Cancel</button>
+                                <button onclick="saveRenameAction()" class="aero-btn aero-btn-blue px-4 py-1.5 rounded text-xs font-semibold">Rename</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        let googleTranslateLoaded = false;
+        window.googleTranslateElementInit = function () {
+            ensureTrayPopups();
+            if (window.google && window.google.translate) {
+                new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+            }
+        };
+        function loadGoogleTranslateScript() {
+            if (googleTranslateLoaded) return;
+            googleTranslateLoaded = true;
+            ensureTrayPopups();
+            const el = document.getElementById('google_translate_element');
+            if (el && !el.innerHTML.trim()) {
+                el.textContent = 'Loading translation...';
+            }
+            const s = document.createElement('script');
+            s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            s.async = true;
+            document.head.appendChild(s);
+        }
+
+        function setMetaTag(selector, attrName, value) {
+            if (!value) return;
+            const el = document.querySelector(selector);
+            if (el) el.setAttribute(attrName, value);
+        }
+
+        function updatePageMeta({ path, title, description }) {
+            const canonicalBase = 'https://www.aientity.co.uk';
+            const cleanPath = path ? (path === '/' ? '/' : path) : (window.location.pathname || '/');
+            const fullUrl = `${canonicalBase}${cleanPath}`;
+            if (title) {
+                document.title = title;
+                setMetaTag('meta[property="og:title"]', 'content', title);
+                setMetaTag('meta[name="twitter:title"]', 'content', title);
+            }
+            if (description) {
+                setMetaTag('meta[name="description"]', 'content', description);
+                setMetaTag('meta[property="og:description"]', 'content', description);
+                setMetaTag('meta[name="twitter:description"]', 'content', description);
+            }
+            setMetaTag('link[rel="canonical"]', 'href', fullUrl);
+            setMetaTag('meta[property="og:url"]', 'content', fullUrl);
+            setMetaTag('meta[name="twitter:url"]', 'content', fullUrl);
+        }
+
+        function pushCleanUrl(path, title, description) {
             try {
                 if (window.location.pathname !== path) {
                     window.history.pushState({ path }, title || document.title, path);
                 }
-                if (title) document.title = title;
+                updatePageMeta({ path, title, description });
             } catch (e) {}
+        }
+
+        function getViewMeta(mode, category) {
+            if (mode === 'deals') {
+                return seoMetaCache.deals || {
+                    title: 'Exclusive AI Software Deals, Discounts & Lifetime Offers',
+                    description: 'Save on top artificial intelligence software with verified AI deals, free trials, and exclusive promo codes for creators, developers, and UK businesses.'
+                };
+            }
+            if (mode === 'guides') {
+                return seoMetaCache.guides || {
+                    title: 'AI Guides, Best-Of Lists & Tool Comparisons | AI Entity',
+                    description: 'Read practical AI buyer guides, Best-Of roundups, and side-by-side comparisons like ChatGPT vs Claude vs Gemini to pick the right AI tool in 2026.'
+                };
+            }
+            if (category && category !== 'all') {
+                const catMeta = seoMetaCache.categories && seoMetaCache.categories[category];
+                if (catMeta) return catMeta;
+                return {
+                    title: `Free ${category} AI Tools & Reviews | AI Entity`,
+                    description: `Compare free and freemium ${category} AI tools and software platforms. Filter by pricing tier, rating, and features on AI Entity.`
+                };
+            }
+            return seoMetaCache.home || {
+                title: 'Free AI Services, Tools Directory & Software Deals | AI Entity',
+                description: `Discover ${totalServicesCount || 171}+ free and freemium AI tools for writing, video, images, audio, coding & productivity. Compare ratings, pricing & verified AI software deals.`
+            };
         }
 
         async function checkAuth() {
@@ -1361,9 +1520,13 @@
             const adminLink = document.getElementById('start-admin-link');
             const shutdownDiv = document.getElementById('start-shutdown-action');
             const toolsAuthEl = document.getElementById('menu-tools-auth');
+            const menubarAuthEl = document.getElementById('menubar-auth-actions');
+            const mobileAuthEl = document.getElementById('mobile-auth-pill');
 
             if (currentUser) {
-                nameEl.textContent = currentUser.email.split('@')[0];
+                const username = currentUser.email.split('@')[0];
+                const safeUsername = escHtml(username);
+                nameEl.textContent = username;
                 roleEl.textContent = currentUser.role;
                 adminLink.innerHTML = currentUser.role === 'admin' ? `
                     <div onclick="goToAdminPage()" class="flex items-center space-x-2 px-2 py-1.5 rounded hover:bg-white/10 text-xs text-blue-300 font-semibold cursor-pointer">
@@ -1375,6 +1538,18 @@
                         <span>🔴</span><span>Log Off</span>
                     </button>
                 `;
+                if (menubarAuthEl) {
+                    menubarAuthEl.innerHTML = `
+                        <a href="/profile" class="text-[10px] px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold transition max-w-[120px] truncate" title="${escHtml(currentUser.email)}">👤 ${safeUsername}</a>
+                        ${currentUser.role === 'admin' ? '<a href="/admin" class="text-[10px] px-2 py-0.5 rounded bg-blue-500/25 hover:bg-blue-500/40 text-blue-200 border border-blue-400/35 font-semibold transition">⚙️ Admin</a>' : ''}
+                        <button onclick="logout()" class="text-[10px] px-2 py-0.5 rounded bg-red-500/20 hover:bg-red-500/35 text-red-200 border border-red-400/30 font-semibold transition">Log Off</button>
+                    `;
+                }
+                if (mobileAuthEl) {
+                    mobileAuthEl.innerHTML = `
+                        <a href="/profile" class="text-[11px] px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white font-semibold">👤 ${safeUsername}</a>
+                    `;
+                }
             } else {
                 nameEl.textContent = 'Guest User';
                 roleEl.textContent = 'Visitor';
@@ -1384,11 +1559,22 @@
                         <button onclick="goToLoginPage()" class="aero-btn aero-btn-blue px-2.5 py-1.5 rounded flex items-center space-x-1 text-[11px] font-semibold shadow">
                             <span>🔑</span><span>Log In</span>
                         </button>
-                        <button onclick="window.location.href='/register'" class="aero-btn px-2.5 py-1.5 rounded flex items-center space-x-1 text-[11px] font-semibold shadow">
+                        <button onclick="goToRegisterPage()" class="aero-btn px-2.5 py-1.5 rounded flex items-center space-x-1 text-[11px] font-semibold shadow">
                             <span>📝</span><span>Join</span>
                         </button>
                     </div>
                 `;
+                if (menubarAuthEl) {
+                    menubarAuthEl.innerHTML = `
+                        <a href="/login" onclick="event.preventDefault(); goToLoginPage();" class="text-[10px] px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white/90 border border-white/15 font-semibold transition">🔑 Log In</a>
+                        <a href="/register" onclick="event.preventDefault(); goToRegisterPage();" class="text-[10px] px-2 py-0.5 rounded bg-blue-500/25 hover:bg-blue-500/40 text-blue-100 border border-blue-400/35 font-semibold transition">Register</a>
+                    `;
+                }
+                if (mobileAuthEl) {
+                    mobileAuthEl.innerHTML = `
+                        <a href="/login" onclick="event.preventDefault(); goToLoginPage();" class="text-[11px] px-2.5 py-1 rounded-full bg-blue-600/30 border border-blue-400/45 text-blue-100 font-semibold">🔑 Log In</a>
+                    `;
+                }
             }
 
             if (toolsAuthEl) toolsAuthEl.textContent = currentUser ? 'Log Off' : 'Log In...';
@@ -1422,13 +1608,13 @@
                         pinnedEl.innerHTML = `<div onclick="openSponsorModal(); toggleStartMenu();" class="px-2 py-1.5 rounded hover:bg-white/10 text-[11px] text-amber-300 cursor-pointer">+ Pin Your AI App Here</div>`;
                     } else {
                         pinnedEl.innerHTML = apps.map(app => `
-                            <div onclick="showServiceDetails(${app.id}, '${escHtml(app.slug)}'); toggleStartMenu();" class="flex items-center justify-between px-2 py-1.5 rounded hover:bg-white/10 text-white/95 text-xs cursor-pointer transition">
+                            <a href="/tool/${escHtml(app.slug)}" onclick="event.preventDefault(); showServiceDetails(${app.id}, '${escHtml(app.slug)}'); toggleStartMenu();" class="flex items-center justify-between px-2 py-1.5 rounded hover:bg-white/10 text-white/95 text-xs cursor-pointer transition">
                                 <div class="flex items-center space-x-2 min-w-0">
                                     <img src="${escHtml(app.logo_url)}" alt="${escHtml(app.name)}" class="w-5 h-5 rounded object-cover flex-shrink-0">
                                     <span class="truncate font-medium">${escHtml(app.name)}</span>
                                 </div>
                                 <span class="text-[8px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold flex-shrink-0">AD</span>
-                            </div>
+                            </a>
                         `).join('');
                     }
                 }
@@ -1451,6 +1637,7 @@
             const data = await response.json();
             totalServicesCount = data.total || 0;
             dealsServicesCount = data.deals || 0;
+            seoMetaCache = data.seoMeta || {};
             categoryCountsMap = {};
             cachedCategories = (data.categories || []).map(row => {
                 categoryCountsMap[row.category] = row.count;
@@ -1509,9 +1696,9 @@
                     <a href="/guides" onclick="event.preventDefault(); openGuidesHub()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-purple-200 text-xs font-semibold transition ${isActive('guides') ? 'bg-purple-500/15 border border-purple-500/30' : ''}">
                         <span>📚</span><span>Guides &amp; Best-Of</span>
                     </a>
-                    <div onclick="goToFavoritesPage()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition">
+                    <a href="/profile" onclick="event.preventDefault(); goToFavoritesPage()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg cursor-pointer hover:bg-white/10 text-white/90 text-xs font-medium transition">
                         <span>⭐</span><span>Favorites Folder</span>
-                    </div>
+                    </a>
                     <a href="/submit" class="mt-1 flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/40 text-white text-xs font-bold transition shadow-sm">
                         <span class="flex items-center space-x-2"><span>📝</span><span>Submit AI Service</span></span>
                         <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 font-bold">FREE</span>
@@ -1525,10 +1712,10 @@
                     const cnt = categoryCountsMap[cat] || 0;
                     const icon = CATEGORY_ICONS[cat] || '📁';
                     return `
-                    <div onclick="selectCategory('${escHtml(cat)}'); toggleStartMenu();" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-white/10 text-white/90 text-xs font-medium transition cursor-pointer">
+                    <a href="/category/${slugifyText(cat)}" onclick="event.preventDefault(); selectCategory('${escHtml(cat)}'); toggleStartMenu();" class="flex items-center justify-between px-2.5 py-1.5 rounded hover:bg-white/10 text-white/90 text-xs font-medium transition cursor-pointer">
                         <span class="flex items-center space-x-2"><span>${icon}</span><span>${escHtml(cat)} AI</span></span>
                         <span class="text-[10px] text-white/45 font-mono">${cnt}</span>
-                    </div>`;
+                    </a>`;
                 }).join('');
             }
         }
@@ -1583,13 +1770,17 @@
             if (cat !== 'all') activeTitle = `${cat} AI Folder`;
             const address = `AI Browser > AI Entity > ${cat === 'all' ? 'All Services' : cat}`;
             setExplorerHeader(activeTitle, address, '');
+            const gridHeadingEl = document.getElementById('directory-section-heading');
+            if (gridHeadingEl) {
+                gridHeadingEl.textContent = cat === 'all' ? 'All Curated AI Tools Directory' : `${cat} AI Tools Directory`;
+            }
 
+            const viewMeta = getViewMeta('directory', cat);
+            const newPath = cat === 'all' ? '/' : `/category/${slugifyText(cat)}`;
             if (!opts.skipUrlUpdate) {
-                const newPath = cat === 'all' ? '/' : `/category/${slugifyText(cat)}`;
-                const pageTitle = cat === 'all'
-                    ? 'AI Entity - Free AI Services, Tools Directory & Software Deals'
-                    : `Best ${cat} AI Tools | AI Entity Directory`;
-                pushCleanUrl(newPath, pageTitle);
+                pushCleanUrl(newPath, viewMeta.title, viewMeta.description);
+            } else if (!opts.skipMetaUpdate) {
+                updatePageMeta({ path: newPath, title: viewMeta.title, description: viewMeta.description });
             }
 
             showGridView();
@@ -1619,8 +1810,11 @@
                 </div>
             `;
             setExplorerHeader('Deals & Offers', 'AI Browser > AI Entity > 🎁 Deals & Offers', bannerHtml);
+            const dealsMeta = getViewMeta('deals');
             if (!opts.skipUrlUpdate) {
-                pushCleanUrl('/deals', 'AI Software Deals, Free Credits & Promo Codes | AI Entity');
+                pushCleanUrl('/deals', dealsMeta.title, dealsMeta.description);
+            } else {
+                updatePageMeta({ path: '/deals', title: dealsMeta.title, description: dealsMeta.description });
             }
 
             showGridView();
@@ -1649,12 +1843,15 @@
                             <div class="text-xs sm:text-sm font-bold text-white">${best.icon || '🌟'} ${escHtml(best.h1)}</div>
                             <p class="text-[11px] text-white/75 mt-0.5">${escHtml(best.description)}</p>
                         </div>
-                        <button onclick="openGuidesHub()" class="aero-btn px-3 py-1 rounded text-[11px] font-semibold">All Best-Of Lists</button>
+                        <a href="/guides" onclick="event.preventDefault(); openGuidesHub()" class="aero-btn px-3 py-1 rounded text-[11px] font-semibold">All Best-Of Lists</a>
                     </div>
                 `;
                 setExplorerHeader(best.h1, `AI Browser > Best Of > ${best.h1}`, bannerHtml);
+                const bestTitle = `${best.title} | AI Entity`;
                 if (!opts.skipUrlUpdate) {
-                    pushCleanUrl(`/best/${best.slug}`, `${best.title} | AI Entity`);
+                    pushCleanUrl(`/best/${best.slug}`, bestTitle, best.description);
+                } else {
+                    updatePageMeta({ path: `/best/${best.slug}`, title: bestTitle, description: best.description });
                 }
 
                 showGridView();
@@ -1670,8 +1867,11 @@
             currentCategory = 'all';
             renderCategoryMenus();
             setExplorerHeader('Guides, Best-Of & Comparisons', 'AI Browser > AI Entity > 📚 Guides & Comparisons', '');
+            const guidesMeta = getViewMeta('guides');
             if (!opts.skipUrlUpdate) {
-                pushCleanUrl('/guides', 'AI Guides, Best-Of Lists & Comparisons | AI Entity');
+                pushCleanUrl('/guides', guidesMeta.title, guidesMeta.description);
+            } else {
+                updatePageMeta({ path: '/guides', title: guidesMeta.title, description: guidesMeta.description });
             }
             openExplorer();
 
@@ -1756,29 +1956,33 @@
                 loadingDiv.classList.add('hidden');
 
                 setExplorerHeader(guide.title, `AI Browser > Guides > ${guide.title}`, '');
+                const guideTitle = guide.meta_title || `${guide.title} | AI Entity`;
+                const guideDesc = guide.meta_description || guide.excerpt;
                 if (!opts.skipUrlUpdate) {
-                    pushCleanUrl(`/guides/${guide.slug}`, `${guide.title} | AI Entity`);
+                    pushCleanUrl(`/guides/${guide.slug}`, guideTitle, guideDesc);
+                } else {
+                    updatePageMeta({ path: `/guides/${guide.slug}`, title: guideTitle, description: guideDesc });
                 }
 
                 const relatedHtml = (relatedTools || []).map(t => `
-                    <div onclick="showServiceDetails(${t.id}, '${escHtml(t.slug)}')" class="p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer flex items-center space-x-2.5 transition">
+                    <a href="/tool/${escHtml(t.slug)}" onclick="event.preventDefault(); showServiceDetails(${t.id}, '${escHtml(t.slug)}')" class="p-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer flex items-center space-x-2.5 transition">
                         <img src="${escHtml(t.logo_url)}" alt="${escHtml(t.name)}" class="w-8 h-8 rounded object-cover flex-shrink-0">
                         <div class="min-w-0">
                             <div class="text-xs font-bold text-white truncate">${escHtml(t.name)}</div>
                             <div class="text-[10px] text-white/60">${escHtml(t.pricing_model)} · ★ ${Number(t.rating || 4.7).toFixed(1)}</div>
                         </div>
-                    </div>
+                    </a>
                 `).join('');
 
                 showHubView(`
                     <div class="max-w-3xl mx-auto space-y-5">
-                        <button onclick="openGuidesHub()" class="aero-btn px-3 py-1 rounded text-xs font-semibold">← Back to Guides Hub</button>
+                        <a href="/guides" onclick="event.preventDefault(); openGuidesHub()" class="inline-block aero-btn px-3 py-1 rounded text-xs font-semibold">← Back to Guides Hub</a>
                         <article class="p-5 sm:p-6 rounded-xl bg-[#1b1c35]/75 border border-white/15">
                             <div class="flex items-center gap-2 text-[11px] text-purple-300 font-semibold mb-2">
                                 <span class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/30">${escHtml(guide.category)}</span>
                                 <span>${escHtml(guide.reading_time || '5 min read')}</span>
                             </div>
-                            <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">${escHtml(guide.title)}</h1>
+                            <h2 class="text-xl sm:text-2xl font-bold text-white leading-tight">${escHtml(guide.title)}</h2>
                             <p class="text-xs text-white/70 mt-2 pb-4 border-b border-white/10">${escHtml(guide.excerpt)}</p>
                             <div class="guide-prose mt-4">${guide.content}</div>
                         </article>
@@ -1786,7 +1990,7 @@
                             <div>
                                 <div class="flex items-center justify-between mb-2">
                                     <h3 class="text-sm font-bold text-white">Explore Mentioned ${escHtml(guide.related_category || '')} AI Tools</h3>
-                                    ${guide.related_category ? `<button onclick="selectCategory('${escHtml(guide.related_category)}')" class="text-xs text-purple-300 hover:underline">Open Folder →</button>` : ''}
+                                    ${guide.related_category ? `<a href="/category/${slugifyText(guide.related_category)}" onclick="event.preventDefault(); selectCategory('${escHtml(guide.related_category)}')" class="text-xs text-purple-300 hover:underline">Open Folder →</a>` : ''}
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">${relatedHtml}</div>
                             </div>
@@ -1827,8 +2031,13 @@
 
                 const title = `${toolA.name} vs ${toolB.name}`;
                 setExplorerHeader(`Compare: ${title}`, `AI Browser > Compare > ${title}`, '');
+                const baseCmpTitle = `${title} (2026): Which AI Is Best?`;
+                const cmpTitle = baseCmpTitle.length <= 49 ? `${baseCmpTitle} | AI Entity` : baseCmpTitle;
+                const cmpDesc = `Side-by-side comparison of ${toolA.name} (${toolA.pricing_model}, ★ ${Number(toolA.rating || 4.7).toFixed(1)}) vs ${toolB.name} (${toolB.pricing_model}, ★ ${Number(toolB.rating || 4.7).toFixed(1)}) in 2026. Compare features, pricing & limits.`;
                 if (!opts.skipUrlUpdate) {
-                    pushCleanUrl(`/compare/${toolA.slug}-vs-${toolB.slug}`, `${title}: Features, Pricing & Ratings | AI Entity`);
+                    pushCleanUrl(`/compare/${toolA.slug}-vs-${toolB.slug}`, cmpTitle, cmpDesc);
+                } else {
+                    updatePageMeta({ path: `/compare/${toolA.slug}-vs-${toolB.slug}`, title: cmpTitle, description: cmpDesc });
                 }
 
                 const card = (t) => `
@@ -1848,7 +2057,7 @@
                             <p class="text-xs text-white/75 leading-relaxed">${escHtml((t.description || '').slice(0, 360))}...</p>
                         </div>
                         <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                            <button onclick="showServiceDetails(${t.id}, '${escHtml(t.slug)}')" class="text-xs text-purple-300 font-semibold hover:underline">Full Properties</button>
+                            <a href="/tool/${escHtml(t.slug)}" onclick="event.preventDefault(); showServiceDetails(${t.id}, '${escHtml(t.slug)}')" class="text-xs text-purple-300 font-semibold hover:underline">Full Properties</a>
                             <a href="/go/${escHtml(t.slug)}" target="_blank" rel="noopener noreferrer" class="aero-btn aero-btn-blue px-3 py-1.5 rounded text-xs font-semibold">Launch ${escHtml(t.name)} →</a>
                         </div>
                     </div>
@@ -1857,8 +2066,8 @@
                 showHubView(`
                     <div class="max-w-4xl mx-auto space-y-4">
                         <div class="flex items-center justify-between flex-wrap gap-2">
-                            <button onclick="openGuidesHub()" class="aero-btn px-3 py-1 rounded text-xs font-semibold">← Back to Guides</button>
-                            <h1 class="text-base sm:text-lg font-bold text-white">⚖️ ${escHtml(toolA.name)} vs ${escHtml(toolB.name)}</h1>
+                            <a href="/guides" onclick="event.preventDefault(); openGuidesHub()" class="aero-btn px-3 py-1 rounded text-xs font-semibold">← Back to Guides</a>
+                            <h2 class="text-base sm:text-lg font-bold text-white">⚖️ ${escHtml(toolA.name)} vs ${escHtml(toolB.name)}</h2>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             ${card(toolA)}
@@ -1943,10 +2152,9 @@
             }
 
             gridDiv.innerHTML = services.map(service => {
-                const maxLen = 105;
                 const desc = service.description || '';
-                const isLong = desc.length > maxLen;
-                const displayDesc = isLong ? desc.substring(0, maxLen) + '...' : desc;
+                const displayDesc = truncateDescription(desc, 240);
+                const isLong = desc.replace(/\s+/g, ' ').trim().length > displayDesc.length;
                 const pricing = service.pricing_model || 'Freemium';
                 const rating = Number(service.rating || 4.7).toFixed(1);
                 const outUrl = `/go/${encodeURIComponent(service.slug || service.id)}`;
@@ -1960,12 +2168,12 @@
                         <div>
                             <div class="flex items-start justify-between mb-2 gap-2">
                                 <div class="flex items-center space-x-2.5 min-w-0">
-                                    <img src="${escHtml(service.logo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(service.name)}&background=8b5cf6&color=fff`)}"
+                                    <img src="${escHtml((service.logo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(service.name)}&background=8b5cf6&color=fff`).replace(/^http:\/\//i, 'https://'))}"
                                          alt="${escHtml(service.name)}" loading="lazy" class="w-10 h-10 rounded-md border border-white/10 shadow object-cover flex-shrink-0">
                                     <div class="min-w-0">
-                                        <h2 class="font-semibold text-sm text-white/95 tracking-wide leading-snug truncate">
+                                        <h3 class="font-semibold text-sm text-white/95 tracking-wide leading-snug truncate">
                                             <a href="/tool/${escHtml(service.slug)}" onclick="event.preventDefault(); event.stopPropagation(); showServiceDetails(${service.id}, '${escHtml(service.slug)}')" class="hover:text-purple-300 transition">${escHtml(service.name)}</a>
-                                        </h2>
+                                        </h3>
                                         <div class="flex flex-wrap items-center gap-1 mt-0.5">
                                             <span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/25 font-semibold">${escHtml(pricing)}</span>
                                             <span class="text-[9px] text-yellow-400 font-semibold">★ ${rating}</span>
@@ -1989,10 +2197,8 @@
                                 </div>
                             ` : ''}
 
-                            <p class="text-white/65 text-[11px] leading-normal mt-2">
-                                ${escHtml(displayDesc)}
-                                ${isLong ? `<button onclick="event.stopPropagation(); showServiceDetails(${service.id}, '${escHtml(service.slug)}')" class="text-purple-400 hover:text-purple-300 font-semibold hover:underline focus:outline-none transition ml-0.5">Read More</button>` : ''}
-                            </p>
+                            <p class="text-white/65 text-[11px] leading-normal mt-2 line-clamp-3">${escHtml(displayDesc)}</p>
+                            ${isLong ? `<a href="/tool/${escHtml(service.slug)}" onclick="event.preventDefault(); event.stopPropagation(); showServiceDetails(${service.id}, '${escHtml(service.slug)}')" class="inline-block mt-1 text-[11px] text-purple-400 hover:text-purple-300 font-semibold hover:underline transition">Read More</a>` : ''}
                         </div>
 
                         <div class="flex items-center justify-between mt-3 border-t border-white/5 pt-2.5">
@@ -2126,9 +2332,9 @@
             const startBtn = document.getElementById('start-button');
 
             if (isStartMenuOpen && !startMenu.contains(e.target) && !startBtn.contains(e.target)) toggleStartMenu();
-            if (isVolumeOpen && !volPopup.contains(e.target)) { volPopup.classList.add('hidden'); isVolumeOpen = false; }
-            if (isNetworkOpen && !netPopup.contains(e.target)) { netPopup.classList.add('hidden'); isNetworkOpen = false; }
-            if (isLanguageOpen && !langPopup.contains(e.target)) {
+            if (isVolumeOpen && volPopup && !volPopup.contains(e.target)) { volPopup.classList.add('hidden'); isVolumeOpen = false; }
+            if (isNetworkOpen && netPopup && !netPopup.contains(e.target)) { netPopup.classList.add('hidden'); isNetworkOpen = false; }
+            if (isLanguageOpen && langPopup && !langPopup.contains(e.target)) {
                 const isGT = e.target.closest('.goog-te-menu-value, .goog-te-combo, .skiptranslate, [class*="goog-"], #language-tray-btn');
                 if (!isGT) { langPopup.classList.add('hidden'); isLanguageOpen = false; }
             }
@@ -2169,7 +2375,7 @@
         }
 
         function showAboutProperties() {
-            const modal = document.getElementById('details-modal');
+            const modal = ensureDetailsModal();
             const modalContent = document.getElementById('modal-details-content');
             document.getElementById('prop-window-title').textContent = 'About AI Entity OS';
             document.getElementById('tab-general').classList.add('active');
@@ -2200,6 +2406,7 @@
 
         function toggleVolumePopup(e) {
             if (e) e.stopPropagation();
+            ensureTrayPopups();
             isVolumeOpen = !isVolumeOpen; isNetworkOpen = false; isLanguageOpen = false;
             document.getElementById('volume-popup').classList.toggle('hidden', !isVolumeOpen);
             document.getElementById('network-popup').classList.add('hidden');
@@ -2208,6 +2415,7 @@
 
         function toggleNetworkPopup(e) {
             if (e) e.stopPropagation();
+            ensureTrayPopups();
             isNetworkOpen = !isNetworkOpen; isVolumeOpen = false; isLanguageOpen = false;
             document.getElementById('network-popup').classList.toggle('hidden', !isNetworkOpen);
             document.getElementById('volume-popup').classList.add('hidden');
@@ -2244,14 +2452,16 @@
 
         function toggleLanguagePopup(e) {
             if (e) e.stopPropagation();
+            ensureTrayPopups();
             isLanguageOpen = !isLanguageOpen; isVolumeOpen = false; isNetworkOpen = false;
             document.getElementById('language-popup').classList.toggle('hidden', !isLanguageOpen);
             document.getElementById('volume-popup').classList.add('hidden');
             document.getElementById('network-popup').classList.add('hidden');
             if (isLanguageOpen) {
+                loadGoogleTranslateScript();
                 const el = document.getElementById('google_translate_element');
                 setTimeout(() => {
-                    if (el && el.innerHTML.includes('Loading translation...')) renderLanguageFallback();
+                    if (el && (el.innerHTML.includes('Loading translation...') || !el.innerHTML.trim())) renderLanguageFallback();
                 }, 1500);
             }
         }
@@ -2281,6 +2491,7 @@
         let activePropertiesServiceObj = null;
 
         async function showServiceDetails(serviceIdOrSlug, slugOpt = null, opts = {}) {
+            const modal = ensureDetailsModal();
             document.getElementById('tab-details').classList.remove('hidden');
             let service = null;
             try {
@@ -2300,25 +2511,33 @@
             activePropertiesServiceObj = service;
             document.getElementById('prop-window-title').textContent = `${service.name} Properties`;
 
-            if (!opts.skipUrlUpdate && service.slug) {
-                pushCleanUrl(`/tool/${service.slug}`, `${service.name} — ${service.category} AI Tool (${service.pricing_model}) | AI Entity`);
+            if (service.slug) {
+                const toolTitle = `${service.name} — ${service.category} AI Tool Review, Pricing (${service.pricing_model}) & Alternatives | AI Entity`;
+                const toolDesc = `${service.name} (${service.pricing_model}, ★ ${Number(service.rating || 4.7).toFixed(1)}/5): ${truncateDescription(service.description, 115)}`;
+                if (!opts.skipUrlUpdate) {
+                    pushCleanUrl(`/tool/${service.slug}`, toolTitle, toolDesc);
+                } else {
+                    updatePageMeta({ path: `/tool/${service.slug}`, title: toolTitle, description: toolDesc });
+                }
             }
 
             switchPropertiesTab('general');
-            const modal = document.getElementById('details-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
         function closeDetailsModal() {
             const modal = document.getElementById('details-modal');
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
-            document.getElementById('tab-details').classList.remove('hidden');
-            // Restore category URL when closing tool modal
+            const tabDetails = document.getElementById('tab-details');
+            if (tabDetails) tabDetails.classList.remove('hidden');
+            // Restore category URL & metadata when closing tool modal
             if (window.location.pathname.startsWith('/tool/')) {
                 const backPath = currentMode === 'deals' ? '/deals' : (currentCategory && currentCategory !== 'all' ? `/category/${slugifyText(currentCategory)}` : '/');
-                pushCleanUrl(backPath, 'AI Entity - Free AI Services & Tools Directory');
+                const backMeta = getViewMeta(currentMode, currentCategory);
+                pushCleanUrl(backPath, backMeta.title, backMeta.description);
             }
         }
 
@@ -2403,8 +2622,8 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         ${related.map(r => `
                             <div class="p-2 rounded bg-white/5 border border-white/10 flex items-center justify-between gap-2">
-                                <button onclick="showServiceDetails(${r.id}, '${escHtml(r.slug)}')" class="text-left text-xs text-white hover:text-purple-300 font-semibold truncate">${escHtml(r.name)}</button>
-                                <button onclick="closeDetailsModal(); openComparison('${escHtml(service.slug)}-vs-${escHtml(r.slug)}')" class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 hover:bg-purple-500/35 flex-shrink-0">vs</button>
+                                <a href="/tool/${escHtml(r.slug)}" onclick="event.preventDefault(); showServiceDetails(${r.id}, '${escHtml(r.slug)}')" class="text-left text-xs text-white hover:text-purple-300 font-semibold truncate">${escHtml(r.name)}</a>
+                                <a href="/compare/${escHtml(service.slug)}-vs-${escHtml(r.slug)}" onclick="event.preventDefault(); closeDetailsModal(); openComparison('${escHtml(service.slug)}-vs-${escHtml(r.slug)}')" class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 hover:bg-purple-500/35 flex-shrink-0">vs</a>
                             </div>
                         `).join('')}
                     </div>
@@ -2429,12 +2648,13 @@
 
         // Sponsor Modal
         function openSponsorModal() {
-            const modal = document.getElementById('sponsor-modal');
+            const modal = ensureSponsorModal();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
         function closeSponsorModal() {
             const modal = document.getElementById('sponsor-modal');
+            if (!modal) return;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
@@ -2476,19 +2696,19 @@
         // ==========================================================================
         let desktopShortcuts = [];
         const DEFAULT_SHORTCUTS = [
-            { id: 'computer', label: 'AI Browser', defaultLabel: 'AI Browser', icon: '💻', xIndex: 0, yIndex: 0, action: 'openExplorer()' },
-            { id: 'deals', label: 'AI Deals', defaultLabel: 'AI Deals', icon: '🎁', xIndex: 0, yIndex: 1, action: 'openDealsFolder()' },
-            { id: 'guides', label: 'Guides Hub', defaultLabel: 'Guides Hub', icon: '📚', xIndex: 0, yIndex: 2, action: 'openGuidesHub()' },
-            { id: 'favorites', label: 'Favorites', defaultLabel: 'Favorites', icon: '⭐', xIndex: 0, yIndex: 3, action: 'goToFavoritesPage()' },
-            { id: 'submit', label: 'Submit AI', defaultLabel: 'Submit AI', icon: '📝', xIndex: 0, yIndex: 4, action: 'goToSubmitPage()' },
+            { id: 'computer', label: 'AI Browser', defaultLabel: 'AI Browser', icon: '💻', xIndex: 0, yIndex: 0, href: '/', action: 'openExplorer()' },
+            { id: 'deals', label: 'AI Deals', defaultLabel: 'AI Deals', icon: '🎁', xIndex: 0, yIndex: 1, href: '/deals', action: 'openDealsFolder()' },
+            { id: 'guides', label: 'Guides Hub', defaultLabel: 'Guides Hub', icon: '📚', xIndex: 0, yIndex: 2, href: '/guides', action: 'openGuidesHub()' },
+            { id: 'favorites', label: 'Favorites', defaultLabel: 'Favorites', icon: '⭐', xIndex: 0, yIndex: 3, href: '/profile', action: 'goToFavoritesPage()' },
+            { id: 'submit', label: 'Submit AI', defaultLabel: 'Submit AI', icon: '📝', xIndex: 0, yIndex: 4, href: '/submit', action: 'goToSubmitPage()' },
             { id: 'personalize', label: 'Themes', defaultLabel: 'Themes', icon: '🎨', xIndex: 0, yIndex: 5, action: 'openPersonalizeWindow()' },
-            { id: 'cat-text', label: 'Text AI', defaultLabel: 'Text AI', icon: '✍️', xIndex: 1, yIndex: 0, action: "selectCategory('Text')" },
-            { id: 'cat-image', label: 'Images AI', defaultLabel: 'Images AI', icon: '🖼️', xIndex: 1, yIndex: 1, action: "selectCategory('Image')" },
-            { id: 'cat-video', label: 'Video AI', defaultLabel: 'Video AI', icon: '🎬', xIndex: 1, yIndex: 2, action: "selectCategory('Video')" },
-            { id: 'cat-audio', label: 'Audio AI', defaultLabel: 'Audio AI', icon: '🔊', xIndex: 1, yIndex: 3, action: "selectCategory('Audio')" },
-            { id: 'cat-code', label: 'Code AI', defaultLabel: 'Code AI', icon: '💻', xIndex: 1, yIndex: 4, action: "selectCategory('Code')" },
-            { id: 'cat-productivity', label: 'Productivity', defaultLabel: 'Productivity', icon: '⚡', xIndex: 1, yIndex: 5, action: "selectCategory('Productivity')" },
-            { id: 'cat-data', label: 'Data AI', defaultLabel: 'Data AI', icon: '📊', xIndex: 2, yIndex: 0, action: "selectCategory('Data')" },
+            { id: 'cat-text', label: 'Text AI', defaultLabel: 'Text AI', icon: '✍️', xIndex: 1, yIndex: 0, href: '/category/text', action: "selectCategory('Text')" },
+            { id: 'cat-image', label: 'Images AI', defaultLabel: 'Images AI', icon: '🖼️', xIndex: 1, yIndex: 1, href: '/category/image', action: "selectCategory('Image')" },
+            { id: 'cat-video', label: 'Video AI', defaultLabel: 'Video AI', icon: '🎬', xIndex: 1, yIndex: 2, href: '/category/video', action: "selectCategory('Video')" },
+            { id: 'cat-audio', label: 'Audio AI', defaultLabel: 'Audio AI', icon: '🔊', xIndex: 1, yIndex: 3, href: '/category/audio', action: "selectCategory('Audio')" },
+            { id: 'cat-code', label: 'Code AI', defaultLabel: 'Code AI', icon: '💻', xIndex: 1, yIndex: 4, href: '/category/code', action: "selectCategory('Code')" },
+            { id: 'cat-productivity', label: 'Productivity', defaultLabel: 'Productivity', icon: '⚡', xIndex: 1, yIndex: 5, href: '/category/productivity', action: "selectCategory('Productivity')" },
+            { id: 'cat-data', label: 'Data AI', defaultLabel: 'Data AI', icon: '📊', xIndex: 2, yIndex: 0, href: '/category/data', action: "selectCategory('Data')" },
             { id: 'sponsor', label: 'Promote AI', defaultLabel: 'Promote AI', icon: '🚀', xIndex: 2, yIndex: 1, action: 'openSponsorModal()' },
             { id: 'contact', label: 'Contact Us', defaultLabel: 'Contact Us', icon: '✉️', xIndex: 2, yIndex: 2, action: 'openContactWindow()' }
         ];
@@ -2508,7 +2728,7 @@
             if (!isAuthenticated) {
                 desktopShortcuts.push(
                     { id: 'login', label: 'Log In', defaultLabel: 'Log In', icon: '🔑', xIndex: 2, yIndex: 3, action: 'goToLoginPage()', isAuth: true },
-                    { id: 'register', label: 'Register', defaultLabel: 'Register', icon: '➕', xIndex: 2, yIndex: 4, action: 'window.location.href="/register"', isAuth: true }
+                    { id: 'register', label: 'Register', defaultLabel: 'Register', icon: '➕', xIndex: 2, yIndex: 4, action: 'goToRegisterPage()', isAuth: true }
                 );
             }
         }
@@ -2532,13 +2752,20 @@
                     xIndex: 3,
                     yIndex: idx,
                     isSponsored: true,
+                    href: `/tool/${sp.slug}`,
                     action: `showServiceDetails(${sp.id}, '${escHtml(sp.slug)}')`
                 });
             });
 
             combined.forEach(shortcut => {
                 if (shortcut.deleted) return;
-                const div = document.createElement('div');
+                const defaultDef = DEFAULT_SHORTCUTS.find(d => d.id === shortcut.id);
+                const href = shortcut.href || (defaultDef && defaultDef.href) || null;
+                const div = document.createElement(href ? 'a' : 'div');
+                if (href) {
+                    div.href = href;
+                    div.draggable = false;
+                }
                 div.id = `shortcut-${shortcut.id}`;
                 div.className = 'desktop-shortcut flex flex-col items-center justify-center p-2.5 text-center cursor-pointer pointer-events-auto select-none absolute md:w-[92px] md:h-[92px]';
 
@@ -2553,7 +2780,8 @@
                 div.style.left = `${left}px`;
                 div.style.top = `${top}px`;
 
-                div.addEventListener('click', () => {
+                div.addEventListener('click', (e) => {
+                    if (href) e.preventDefault();
                     if (div.classList.contains('dragging-active')) return;
                     eval(shortcut.action);
                 });
@@ -2621,6 +2849,7 @@
 
         let activeShortcutId = null;
         function showContextMenu(e, shortcutId) {
+            ensureContextMenuAndRename();
             const menu = document.getElementById('desktop-context-menu');
             if (!menu) return;
             activeShortcutId = shortcutId;
@@ -2665,6 +2894,7 @@
 
         let renamingShortcutId = null;
         function openRenameDialog(shortcut) {
+            ensureContextMenuAndRename();
             renamingShortcutId = shortcut.id;
             const modal = document.getElementById('rename-modal');
             const input = document.getElementById('rename-input');
@@ -2673,8 +2903,10 @@
             input.focus(); input.select();
         }
         function closeRenameDialog() {
-            document.getElementById('rename-modal').classList.add('hidden');
-            document.getElementById('rename-modal').classList.remove('flex');
+            const modal = document.getElementById('rename-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
             renamingShortcutId = null;
         }
         function saveRenameAction() {
@@ -2689,14 +2921,16 @@
 
         // Theme Personalization
         function openPersonalizeWindow() {
-            const modal = document.getElementById('personalize-modal');
+            const modal = ensurePersonalizeModal();
             modal.classList.remove('hidden'); modal.classList.add('flex');
             const activeTheme = localStorage.getItem('selected-theme') || 'win7';
             document.getElementsByName('theme-selection').forEach(r => { r.checked = (r.value === activeTheme); });
         }
         function closePersonalizeWindow() {
-            document.getElementById('personalize-modal').classList.add('hidden');
-            document.getElementById('personalize-modal').classList.remove('flex');
+            const modal = document.getElementById('personalize-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
         function applyTheme(themeName) {
             document.body.classList.remove('theme-win7', 'theme-win98', 'theme-win11');
@@ -2710,10 +2944,23 @@
             }
         }
 
-        function goToLoginPage() { window.location.href = '/login'; }
+        function goToLoginPage(nextPath) {
+            const target = nextPath || (window.location.pathname + window.location.search);
+            window.location.href = target && target !== '/' ? `/login?next=${encodeURIComponent(target)}` : '/login';
+        }
+        function goToRegisterPage(nextPath) {
+            const target = nextPath || (window.location.pathname + window.location.search);
+            window.location.href = target && target !== '/' ? `/register?next=${encodeURIComponent(target)}` : '/register';
+        }
         function goToSubmitPage() { window.location.href = '/submit'; }
-        function goToFavoritesPage() { window.location.href = '/profile'; }
-        function goToAdminPage() { window.location.href = '/admin'; }
+        function goToFavoritesPage() {
+            if (!currentUser) { goToLoginPage('/profile'); return; }
+            window.location.href = '/profile';
+        }
+        function goToAdminPage() {
+            if (!currentUser) { goToLoginPage('/admin'); return; }
+            window.location.href = '/admin';
+        }
 
         // Bind filter controls
         document.getElementById('category-filter').addEventListener('change', (e) => {
@@ -2757,8 +3004,8 @@
 
         function toggleAssistantChat(e) {
             if (e) e.stopPropagation();
+            const chatWindow = ensureAssistantChatWindow();
             isAssistantOpen = !isAssistantOpen;
-            const chatWindow = document.getElementById('assistant-chat-window');
             const bubble = document.getElementById('assistant-bubble');
             chatWindow.classList.toggle('hidden', !isAssistantOpen);
             chatWindow.classList.toggle('flex', isAssistantOpen);
@@ -2851,13 +3098,15 @@
 
         // Contact Us Modal
         function openContactWindow() {
-            const modal = document.getElementById('contact-modal');
+            const modal = ensureContactModal();
             modal.classList.remove('hidden'); modal.classList.add('flex');
             switchContactTab('creator');
         }
         function closeContactModal() {
-            document.getElementById('contact-modal').classList.add('hidden');
-            document.getElementById('contact-modal').classList.remove('flex');
+            const modal = document.getElementById('contact-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
         function switchContactTab(tabName) {
             document.getElementById('tab-contact-creator').classList.toggle('active', tabName === 'creator');
@@ -2908,9 +3157,10 @@
             const savedTheme = localStorage.getItem('selected-theme') || 'win7';
             applyTheme(savedTheme);
 
-            document.getElementsByName('theme-selection').forEach(radio => {
-                radio.addEventListener('change', (e) => applyTheme(e.target.value));
-            });
+            // Only auto-load Google Translate if user previously selected a translation cookie
+            if (document.cookie && document.cookie.includes('googtrans=')) {
+                loadGoogleTranslateScript();
+            }
 
             initShortcutsState();
 
@@ -2946,7 +3196,7 @@
             }
 
             if (initRoute && initRoute.type === 'tool') {
-                selectCategory(initRoute.category || 'all', { skipUrlUpdate: true });
+                selectCategory(initRoute.category || 'all', { skipUrlUpdate: true, skipMetaUpdate: true });
                 await showServiceDetails(initRoute.serviceId || initRoute.slug, initRoute.slug, { skipUrlUpdate: true });
             } else if (initRoute && initRoute.type === 'category') {
                 selectCategory(initRoute.category || 'all', { skipUrlUpdate: true });
@@ -2982,53 +3232,5 @@
 
         initDesktopApp();
     </script>
-
-    <!-- Desktop Context Menu -->
-    <div id="desktop-context-menu" class="fixed z-50 bg-[#16172d]/95 backdrop-blur-md border border-white/20 text-white text-xs hidden flex-col w-44 rounded-lg select-none shadow-2xl py-1">
-        <div onclick="executeContextMenuAction('open')" class="px-3 py-2 hover:bg-purple-600/80 cursor-pointer flex items-center space-x-2.5 transition">
-            <span class="text-sm">📂</span><span class="font-semibold text-white/90">Open Shortcut</span>
-        </div>
-        <div onclick="executeContextMenuAction('rename')" class="px-3 py-2 hover:bg-purple-600/80 cursor-pointer flex items-center space-x-2.5 transition">
-            <span class="text-sm">✍️</span><span class="font-semibold text-white/90">Rename Folder</span>
-        </div>
-        <div onclick="executeContextMenuAction('delete')" class="px-3 py-2 hover:bg-red-600/80 cursor-pointer flex items-center space-x-2.5 transition">
-            <span class="text-sm">🗑️</span><span class="font-semibold text-white/90">Remove Shortcut</span>
-        </div>
-        <div id="context-restore-separator" class="border-b border-white/10 my-1 hidden"></div>
-        <div id="context-restore-option" onclick="executeContextMenuAction('restore')" class="px-3 py-2 hover:bg-blue-600/80 cursor-pointer flex items-center space-x-2.5 transition hidden">
-            <span class="text-sm">🔄</span><span class="font-semibold text-white/90">Restore Defaults</span>
-        </div>
-    </div>
-
-    <!-- Rename Shortcut Dialog Modal -->
-    <div id="rename-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/55 backdrop-blur-sm" onclick="closeRenameDialog()"></div>
-        <div id="rename-window" class="aero-glass rounded-xl border border-white/25 flex flex-col w-full max-w-sm overflow-hidden shadow-2xl z-10">
-            <div class="win-header h-9 border-b border-white/10 flex items-center justify-between px-4 select-none relative z-10">
-                <div class="flex items-center space-x-2">
-                    <span class="text-sm">✍️</span><span class="text-sm font-semibold text-white/95 tracking-wide">Rename Shortcut</span>
-                </div>
-                <button onclick="closeRenameDialog()" class="win-btn win-btn-close bg-white/5 text-lg">×</button>
-            </div>
-            <div class="p-5 bg-[#101126]/85 flex flex-col space-y-4">
-                <div class="space-y-1.5">
-                    <label class="block text-xs font-semibold text-white/70">New name for the folder:</label>
-                    <input type="text" id="rename-input" class="w-full px-3 py-2 rounded text-xs bg-[#101126]/80 border border-white/15 outline-none focus:border-purple-500 text-white" placeholder="Enter name...">
-                </div>
-                <div class="flex justify-end space-x-3 pt-2">
-                    <button onclick="closeRenameDialog()" class="aero-btn px-4 py-1.5 rounded text-xs font-semibold">Cancel</button>
-                    <button onclick="saveRenameAction()" class="aero-btn aero-btn-blue px-4 py-1.5 rounded text-xs font-semibold">Rename</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Google Translate API scripts -->
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

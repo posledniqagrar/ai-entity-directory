@@ -1,5 +1,6 @@
 const express = require('express');
 const { getDb } = require('../database');
+const { DEALS_META, GUIDES_HUB_META, buildHomeMeta, resolveCategoryMeta } = require('../services/contentData');
 
 const router = express.Router();
 
@@ -68,16 +69,19 @@ router.get('/', async (req, res) => {
   const countResult = await db.get(countQuery, params);
   const total = countResult.total;
 
-  // Get favorites if user is authenticated
+  // Get favorites if user is authenticated and active
   let favorites = [];
-  const token = req.cookies.token || req.headers.authorization?.split(' ')[1];
+  const { verifyToken, extractToken } = require('../middleware/auth');
+  const token = extractToken(req);
   if (token) {
     try {
-      const { verifyToken } = require('../middleware/auth');
       const decoded = verifyToken(token);
-      if (decoded) {
-        const favs = await db.all('SELECT service_id FROM favorites WHERE user_id = ?', [decoded.userId]);
-        favorites = favs.map(f => f.service_id);
+      if (decoded && decoded.userId) {
+        const activeUser = await db.get('SELECT id FROM users WHERE id = ? AND is_active = 1', [decoded.userId]);
+        if (activeUser) {
+          const favs = await db.all('SELECT service_id FROM favorites WHERE user_id = ?', [activeUser.id]);
+          favorites = favs.map(f => f.service_id);
+        }
       }
     } catch (e) {}
   }
@@ -116,16 +120,28 @@ router.get('/categories', async (req, res) => {
   res.json(categories.map(c => c.category));
 });
 
-// Get all categories with exact item counts for folders
+// Get all categories with exact item counts and live SEO metadata for folders
 router.get('/categories-with-counts', async (req, res) => {
   const db = getDb();
   const rows = await db.all('SELECT category, COUNT(*) as count FROM services WHERE status = "approved" GROUP BY category ORDER BY category');
   const totalRow = await db.get('SELECT COUNT(*) as total FROM services WHERE status = "approved"');
   const dealsRow = await db.get('SELECT COUNT(*) as count FROM services WHERE status = "approved" AND is_deal = 1');
+  const total = totalRow?.total || 0;
+  const deals = dealsRow?.count || 0;
+  const categoryMeta = {};
+  for (const row of rows) {
+    categoryMeta[row.category] = resolveCategoryMeta(row.category, row.count);
+  }
   res.json({
-    total: totalRow?.total || 0,
-    deals: dealsRow?.count || 0,
-    categories: rows
+    total,
+    deals,
+    categories: rows,
+    seoMeta: {
+      home: buildHomeMeta(total),
+      deals: DEALS_META,
+      guides: GUIDES_HUB_META,
+      categories: categoryMeta
+    }
   });
 });
 

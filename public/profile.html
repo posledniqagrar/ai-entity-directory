@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
     <title>My Profile - AI Entity Directory</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -362,25 +363,32 @@
             document.body.classList.add('theme-win7');
         }
 
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
         async function checkAuth() {
             try {
                 const response = await fetch('/api/auth/me', { credentials: 'include' });
                 if (!response.ok) {
-                    window.location.href = '/login';
+                    window.location.replace('/login?next=%2Fprofile');
                     return;
                 }
                 const data = await response.json();
                 loadFavorites(data.user);
             } catch (error) {
-                window.location.href = '/login';
+                window.location.replace('/login?next=%2Fprofile');
             }
         }
 
         async function loadFavorites(user) {
             try {
                 const response = await fetch('/api/favorites', { credentials: 'include' });
-                const favorites = await response.json();
-                
+                const favorites = response.ok ? await response.json() : [];
+                const safeEmail = escapeHtml(user.email);
+                const safeName = escapeHtml(user.email.split('@')[0]);
+                const safeRole = escapeHtml(user.role);
+
                 const content = document.getElementById('profile-content');
                 content.innerHTML = `
                     <div class="bg-[#1b1c35]/50 border border-white/10 rounded-xl p-6 relative overflow-hidden select-none">
@@ -392,20 +400,36 @@
                                 </div>
                                 <div>
                                     <h2 class="text-2xl font-bold text-white tracking-wide">
-                                        Welcome, ${user.email.split('@')[0]}
+                                        Welcome, ${safeName}
                                     </h2>
                                     <p class="text-white/60 text-xs mt-1">
-                                        Email: <span class="text-white/80 select-all font-mono">${user.email}</span> | 
-                                        System Role: <span class="capitalize font-semibold text-purple-300">${user.role}</span>
+                                        Email: <span class="text-white/80 select-all font-mono">${safeEmail}</span> | 
+                                        System Role: <span class="capitalize font-semibold text-purple-300">${safeRole}</span>
                                     </p>
                                 </div>
                             </div>
-                            <div class="flex gap-3">
+                            <div class="flex gap-3 flex-wrap">
                                 ${user.role === 'admin' ? '<a href="/admin" class="aero-btn px-4 py-2 rounded text-xs font-semibold border-blue-500/30 text-blue-300">Control Panel (Admin)</a>' : ''}
                                 <a href="/submit" class="aero-btn aero-btn-blue text-white px-4 py-2 rounded text-xs font-semibold shadow">+ Submit AI</a>
                             </div>
                         </div>
                     </div>
+
+                    <details class="bg-[#1b1c35]/40 border border-white/10 rounded-xl p-4">
+                        <summary class="cursor-pointer text-xs font-semibold text-purple-300 select-none">🔐 Security &amp; Change Password</summary>
+                        <form id="change-password-form" class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <input type="password" id="current-password" required autocomplete="current-password" placeholder="Current password"
+                                   class="px-3 py-2 rounded bg-[#101122] border border-white/15 text-white outline-none focus:border-purple-500">
+                            <input type="password" id="new-password" required minlength="6" autocomplete="new-password" placeholder="New password (6+ chars)"
+                                   class="px-3 py-2 rounded bg-[#101122] border border-white/15 text-white outline-none focus:border-purple-500">
+                            <input type="password" id="confirm-new-password" required minlength="6" autocomplete="new-password" placeholder="Confirm new password"
+                                   class="px-3 py-2 rounded bg-[#101122] border border-white/15 text-white outline-none focus:border-purple-500">
+                            <div class="sm:col-span-3 flex items-center justify-between flex-wrap gap-2">
+                                <span id="pw-status" class="text-xs hidden"></span>
+                                <button type="submit" id="pw-submit-btn" class="aero-btn aero-btn-blue px-4 py-2 rounded text-xs font-semibold ml-auto">Update Password</button>
+                            </div>
+                        </form>
+                    </details>
                     
                     <div>
                         <h3 class="text-lg font-bold mb-4 text-white/90 border-b border-white/10 pb-1.5 select-none">
@@ -414,8 +438,12 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             ${favorites.map(service => {
                                 const maxLen = 110;
-                                const isLong = service.description.length > maxLen;
-                                const displayDesc = isLong ? service.description.substring(0, maxLen) + '...' : service.description;
+                                const rawDesc = service.description || '';
+                                const isLong = rawDesc.length > maxLen;
+                                const displayDesc = escapeHtml(isLong ? rawDesc.substring(0, maxLen) + '...' : rawDesc);
+                                const safeServiceName = escapeHtml(service.name);
+                                const safeCategory = escapeHtml(service.category);
+                                const logoUrl = escapeHtml(service.logo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(service.name)}&background=8b5cf6&color=fff`);
 
                                 return `
                                 <div class="bg-[#1b1c35]/55 border border-white/10 rounded-lg p-5 shadow flex flex-col justify-between relative overflow-hidden group select-none">
@@ -423,24 +451,74 @@
                                     
                                     <div class="relative z-10">
                                         <div class="flex items-center space-x-3 mb-2.5">
-                                            <img src="${service.logo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(service.name)}&background=8b5cf6&color=fff`}" 
-                                                 alt="${service.name}" class="w-10 h-10 rounded-md border border-white/10">
-                                            <h4 class="font-semibold text-sm text-white tracking-wide">${service.name}</h4>
+                                            <img src="${logoUrl}" 
+                                                 alt="${safeServiceName}" class="w-10 h-10 rounded-md border border-white/10 object-cover">
+                                            <h4 class="font-semibold text-sm text-white tracking-wide">${safeServiceName}</h4>
                                         </div>
                                         <p class="text-white/60 text-[11px] leading-normal select-text">${displayDesc}</p>
                                     </div>
                                     <div class="flex justify-between items-center mt-4 border-t border-white/5 pt-2.5 relative z-10">
-                                        <span style="font-size: 9px;" class="px-2 py-0.5 bg-purple-500/10 text-purple-300 rounded border border-purple-500/20 font-semibold">${service.category}</span>
-                                        <a href="${service.url}" target="_blank" rel="noopener noreferrer" 
+                                        <span style="font-size: 9px;" class="px-2 py-0.5 bg-purple-500/10 text-purple-300 rounded border border-purple-500/20 font-semibold">${safeCategory}</span>
+                                        <a href="${escapeHtml(service.url)}" target="_blank" rel="noopener noreferrer" 
                                            class="text-purple-400 hover:text-purple-300 text-xs font-semibold transition">Open →</a>
                                     </div>
                                 </div>
-                            `}).join('') || '<p class="text-white/40 text-xs font-medium py-6 col-span-full select-none">No favorites bookmarked yet. Double-click "Computer" to browse and star AI services.</p>'}
+                            `}).join('') || '<p class="text-white/40 text-xs font-medium py-6 col-span-full select-none">No favorites bookmarked yet. Double-click "AI Browser" to browse and star AI services.</p>'}
                         </div>
                     </div>
                 `;
+
+                const pwForm = document.getElementById('change-password-form');
+                if (pwForm) {
+                    pwForm.addEventListener('submit', handlePasswordChange);
+                }
             } catch (error) {
                 console.error('Failed to load favorites:', error);
+            }
+        }
+
+        async function handlePasswordChange(e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-new-password').value;
+            const statusEl = document.getElementById('pw-status');
+            const btn = document.getElementById('pw-submit-btn');
+
+            const setStatus = (msg, isError) => {
+                statusEl.textContent = msg;
+                statusEl.className = `text-xs ${isError ? 'text-red-300' : 'text-emerald-300'}`;
+                statusEl.classList.remove('hidden');
+            };
+
+            if (newPassword.length < 6 || newPassword.trim().length < 6) {
+                return setStatus('New password must be at least 6 non-space characters.', true);
+            }
+            if (newPassword !== confirmPassword) {
+                return setStatus('New passwords do not match.', true);
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Updating...';
+            try {
+                const res = await fetch('/api/auth/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ currentPassword, newPassword, confirmPassword })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    setStatus(data.message || 'Password updated successfully.', false);
+                    e.target.reset();
+                } else {
+                    setStatus(data.error || 'Could not update password.', true);
+                }
+            } catch (_) {
+                setStatus('Network error. Please try again.', true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Update Password';
             }
         }
 

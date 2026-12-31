@@ -132,52 +132,97 @@ const CATEGORY_META = {
     slug: 'text',
     label: 'Text & Writing AI',
     icon: '✍️',
-    headline: 'Best AI Writing & Text Generation Tools',
-    description: 'Discover top AI writing assistants, conversational LLMs, copywriting engines, paraphrasing tools, and research companions.'
+    headline: 'Free AI Writing Tools & Chatbots Directory',
+    title: 'Free AI Writing Tools & Chatbots Directory | AI Entity',
+    description: 'Find the best free AI writing assistants, copy generators, and chatbots. Compare features, pricing tiers, and free limits across {count}+ top AI text tools.'
   },
   'Image': {
     slug: 'image',
     label: 'Image & Design AI',
     icon: '🖼️',
-    headline: 'Best AI Image Generators & Design Tools',
-    description: 'Explore AI art generators, photo enhancers, logo designers, and text-to-image creative suites.'
+    headline: 'Free AI Image Generators & Design Tools',
+    title: 'Free AI Image Generators & Design Tools | AI Entity',
+    description: 'Create stunning visuals with our curated list of free AI image generators, logo makers, and photo editors. Filter by free credits and commercial rights.'
   },
   'Video': {
     slug: 'video',
     label: 'Video Creation AI',
     icon: '🎬',
-    headline: 'Best AI Video Generators & Editors',
-    description: 'Compare AI video editors, text-to-video generators, talking avatar studios, and clip repurposing tools.'
+    headline: 'Best Free AI Video Editors in 2026',
+    title: 'Best Free AI Video Editors in 2026: Top Tools & Reviews',
+    description: 'Compare the best free AI video editors in 2026. Discover top tools for automated editing, captions, and text-to-video generation without watermarks.'
   },
   'Audio': {
     slug: 'audio',
     label: 'Audio & Voice AI',
     icon: '🔊',
-    headline: 'Best AI Voice, Speech & Music Generators',
-    description: 'Find realistic text-to-speech engines, voice cloning platforms, podcast editors, and AI music creators.'
+    headline: 'Free AI Voice, Speech & Music Generators',
+    title: 'Free AI Voice, Speech & Music Generators | AI Entity',
+    description: 'Discover the best free AI voice generators, text-to-speech tools, voice cloners, and AI music creators. Compare audio quality, pricing, and free tiers.'
   },
   'Code': {
     slug: 'code',
     label: 'Code & Developer AI',
     icon: '💻',
-    headline: 'Best AI Coding Assistants & Developer Tools',
-    description: 'Boost engineering velocity with AI pair programmers, code completion, automated debugging, and app builders.'
+    headline: 'Free AI Coding Assistants & Developer Tools',
+    title: 'Free AI Coding Assistants & Developer Tools | AI Entity',
+    description: 'Compare top free and freemium AI coding assistants, IDE copilots, and app builders. Review code completion accuracy, pricing, and free developer plans.'
   },
   'Productivity': {
     slug: 'productivity',
     label: 'AI Productivity Tools',
     icon: '⚡',
-    headline: 'Best AI Productivity & Workflow Automation Tools',
-    description: 'Streamline meetings, emails, project management, presentations, and team workflows with AI.'
+    headline: 'Free AI Productivity & Workflow Automation Tools',
+    title: 'Free AI Productivity & Workflow Automation Tools | AI Entity',
+    description: 'Streamline meetings, emails, presentations, and team workflows with curated AI productivity tools. Compare ratings, pricing, and free plans in one place.'
   },
   'Data': {
     slug: 'data',
     label: 'Data & Analytics AI',
     icon: '📊',
-    headline: 'Best AI Data Analytics & BI Platforms',
-    description: 'Transform spreadsheets, SQL databases, and business metrics into actionable charts and insights with AI.'
+    headline: 'Free AI Data Analytics & BI Tools Directory',
+    title: 'Free AI Data Analytics & BI Tools Directory | AI Entity',
+    description: 'Turn spreadsheets, SQL databases, and business metrics into insights with top AI data analytics tools. Compare BI features, ratings, and pricing tiers.'
   }
 };
+
+const DEALS_META = {
+  headline: 'Exclusive AI Software Deals, Discounts & Promo Codes',
+  title: 'Exclusive AI Software Deals, Discounts & Lifetime Offers',
+  description: 'Save on top artificial intelligence software with verified AI deals, free trials, and exclusive promo codes for creators, developers, and UK businesses.'
+};
+
+const GUIDES_HUB_META = {
+  headline: 'AI Guides, Best-Of Lists & Tool Comparisons',
+  title: 'AI Guides, Best-Of Lists & Tool Comparisons | AI Entity',
+  description: 'Read practical AI buyer guides, Best-Of roundups, and side-by-side comparisons like ChatGPT vs Claude vs Gemini to pick the right AI tool in 2026.'
+};
+
+function buildHomeMeta(total) {
+  return {
+    title: 'Free AI Services, Tools Directory & Software Deals | AI Entity',
+    description: `Discover ${total}+ free and freemium AI tools for writing, video, images, audio, coding & productivity. Compare ratings, pricing & verified AI software deals.`
+  };
+}
+
+function resolveCategoryMeta(category, count = 0) {
+  const base = CATEGORY_META[category];
+  if (!base) {
+    return {
+      slug: String(category || '').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      label: `${category} AI`,
+      icon: '📁',
+      headline: `Best ${category} AI Tools`,
+      title: `Free ${category} AI Tools & Reviews | AI Entity`,
+      description: `Compare ${count ? `${count}+ ` : ''}free and freemium ${category} AI tools and software platforms. Filter by pricing tier, rating, and features on AI Entity.`
+    };
+  }
+  const safeCount = Number(count) > 0 ? Number(count) : 25;
+  return {
+    ...base,
+    description: base.description.replace(/\{count\}/g, String(safeCount))
+  };
+}
 
 // Programmatic "Best Of" landing pages (rendered as pre-filtered Explorer windows + indexable SEO HTML)
 const BEST_OF_PAGES = [
@@ -264,6 +309,8 @@ const DEFAULT_GUIDES = [
   {
     slug: 'best-free-ai-video-editors-2026',
     title: 'Best Free AI Video Editors in 2026: Complete Directory Guide',
+    meta_title: 'Best Free AI Video Editors Guide (2026) | AI Entity',
+    meta_description: 'Hands-on guide to the best free and freemium AI video editors in 2026 for YouTube, TikTok, and marketing teams, including captions and text-to-video tools.',
     excerpt: 'A hands-on breakdown of the best free and freemium AI video editors for YouTube, TikTok, and marketing teams — including text-to-video and automated captions.',
     category: 'Video',
     related_category: 'Video',
@@ -282,6 +329,8 @@ const DEFAULT_GUIDES = [
   {
     slug: 'chatgpt-vs-claude-vs-gemini',
     title: 'ChatGPT vs Claude vs Gemini: Which AI Assistant Wins in 2026?',
+    meta_title: 'ChatGPT vs Claude vs Gemini (2026): Which AI Is Best?',
+    meta_description: 'A side-by-side comparison of ChatGPT, Claude, and Gemini in 2026. Compare coding accuracy, creative writing, pricing, and free tier limits before choosing.',
     excerpt: 'Side-by-side comparison of OpenAI ChatGPT, Anthropic Claude, and Google Gemini across writing quality, coding accuracy, context windows, and pricing.',
     category: 'Comparisons',
     related_category: 'Text',
@@ -298,6 +347,8 @@ const DEFAULT_GUIDES = [
   {
     slug: 'best-ai-coding-assistants-developers',
     title: 'Best AI Coding Assistants for Developers in 2026',
+    meta_title: 'Best AI Coding Assistants for Developers (2026) | AI Entity',
+    meta_description: 'Compare top AI coding assistants, IDE copilots, and autonomous debugging tools in 2026 to accelerate full-stack development across VS Code and JetBrains.',
     excerpt: 'Compare IDE copilots, agentic editors, and autonomous debugging tools to accelerate full-stack software engineering.',
     category: 'Code',
     related_category: 'Code',
@@ -315,6 +366,8 @@ const DEFAULT_GUIDES = [
   {
     slug: 'best-ai-image-generators-guide',
     title: 'Best AI Image Generators for Designers, Marketers & Creators',
+    meta_title: 'Best AI Image Generators Guide (2026) | AI Entity',
+    meta_description: 'Compare Midjourney, DALL-E, Leonardo, Ideogram, and Stable Diffusion for photorealism, typography, commercial licensing, and free credits in 2026.',
     excerpt: 'How to pick between Midjourney, DALL-E, Leonardo, Ideogram, and Stable Diffusion for photorealism, typography, and brand consistency.',
     category: 'Image',
     related_category: 'Image',
@@ -331,6 +384,8 @@ const DEFAULT_GUIDES = [
   {
     slug: 'how-to-build-an-ai-productivity-stack',
     title: 'How to Build a Free AI Productivity Stack for Small Teams',
+    meta_title: 'Free AI Productivity Stack for Small Teams | AI Entity',
+    meta_description: 'Build a zero-cost AI productivity stack for small teams by combining free and freemium AI tools for research, writing, meetings, design, and automation.',
     excerpt: 'Combine 5 free and freemium AI tools for research, writing, meetings, design, and automation without blowing your SaaS budget.',
     category: 'Productivity',
     related_category: 'Productivity',
@@ -362,7 +417,11 @@ function inferPricingModel(name, description = '') {
 module.exports = {
   SERVICE_METADATA_DEFAULTS,
   CATEGORY_META,
+  DEALS_META,
+  GUIDES_HUB_META,
   BEST_OF_PAGES,
   DEFAULT_GUIDES,
+  buildHomeMeta,
+  resolveCategoryMeta,
   inferPricingModel
 };

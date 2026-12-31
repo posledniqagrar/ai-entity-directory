@@ -1,6 +1,6 @@
 const express = require('express');
 const { getDb } = require('../database');
-const { authenticate, verifyToken } = require('../middleware/auth');
+const { authenticate, verifyToken, extractToken } = require('../middleware/auth');
 const { body, validationResult } = require('express-validator');
 const { analyzeToolUrl } = require('../services/ingestion');
 const { STRIPE_PAYMENT_LINKS } = require('../services/paymentLinks');
@@ -30,15 +30,17 @@ function simpleRateLimit(bucketKey, maxHits, windowMs) {
 
 // Optional auth: lets both logged-in users AND guest startup founders submit seamlessly
 async function optionalAuth(req, res, next) {
-  const token = req.cookies.token || req.headers.authorization?.split(' ')[1];
-  if (token) {
-    const decoded = verifyToken(token);
-    if (decoded) {
-      const db = getDb();
-      const user = await db.get('SELECT id, email, role FROM users WHERE id = ?', [decoded.userId]);
-      if (user) req.user = user;
+  try {
+    const token = extractToken(req);
+    if (token) {
+      const decoded = verifyToken(token);
+      if (decoded && decoded.userId) {
+        const db = getDb();
+        const user = await db.get('SELECT id, email, role FROM users WHERE id = ? AND is_active = 1', [decoded.userId]);
+        if (user) req.user = user;
+      }
     }
-  }
+  } catch (e) {}
   next();
 }
 

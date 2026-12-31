@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Admin Panel - AI Entity Directory</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -412,7 +413,7 @@
                 loadLinkHealth();
                 loadSponsorInquiries();
             } catch (error) {
-                window.location.href = '/login';
+                window.location.replace('/login?next=%2Fadmin');
             }
         }
 

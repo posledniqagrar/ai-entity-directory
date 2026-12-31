@@ -213,6 +213,11 @@ async function migrateSchema() {
     { name: 'payment_status', def: "TEXT DEFAULT 'free'" },
     { name: 'ai_summary_generated', def: 'INTEGER DEFAULT 0' }
   ]);
+
+  await ensureColumns('guides', [
+    { name: 'meta_title', def: 'TEXT' },
+    { name: 'meta_description', def: 'TEXT' }
+  ]);
 }
 
 async function ensureColumns(table, columns) {
@@ -330,9 +335,18 @@ async function backfillServiceMetadata() {
 async function seedGuides() {
   for (const guide of DEFAULT_GUIDES) {
     await db.run(`
-      INSERT OR IGNORE INTO guides (slug, title, excerpt, content, category, related_category, reading_time, is_published)
-      VALUES (?, ?, ?, ?, ?, ?, ?, 1)
-    `, [guide.slug, guide.title, guide.excerpt, guide.content, guide.category, guide.related_category, guide.reading_time]);
+      INSERT OR IGNORE INTO guides (slug, title, meta_title, meta_description, excerpt, content, category, related_category, reading_time, is_published)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    `, [guide.slug, guide.title, guide.meta_title || null, guide.meta_description || null, guide.excerpt, guide.content, guide.category, guide.related_category, guide.reading_time]);
+
+    if (guide.meta_title || guide.meta_description) {
+      await db.run(`
+        UPDATE guides
+        SET meta_title = ?,
+            meta_description = ?
+        WHERE slug = ?
+      `, [guide.meta_title || null, guide.meta_description || null, guide.slug]);
+    }
   }
   console.log('Synced default SEO guides & comparison content hub.');
 }

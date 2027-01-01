@@ -280,37 +280,54 @@
         .guide-prose ol { list-style-type: decimal; }
         .guide-prose li { margin-bottom: 0.35rem; }
 
-        /* Style Google Translate Widget */
-        .goog-te-gadget-simple {
-            background-color: rgba(22, 23, 45, 0.95) !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
-            border-radius: 4px !important;
-            padding: 5px 10px !important;
-            font-size: 11px !important;
-            color: #ffffff !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            width: 100% !important;
-            justify-content: space-between !important;
-        }
-        .goog-te-gadget-simple a, .goog-te-gadget-simple span {
-            color: #ffffff !important;
-            text-decoration: none !important;
-        }
-        .goog-te-banner-frame, .goog-tooltip, .goog-te-menu-value img {
+        /* Suppress Google Translate Chrome & Keep Custom Language Bar Clean */
+        .goog-te-banner-frame,
+        iframe.goog-te-banner-frame,
+        iframe.skiptranslate,
+        .VIpgJd-ZVi9od-ORHb-OEVmcd,
+        .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+        #goog-gt-tt,
+        .goog-tooltip,
+        .goog-te-balloon-frame {
             display: none !important;
+            visibility: hidden !important;
         }
-        body { top: 0px !important; }
-        #google_translate_element select {
-            background: rgba(20, 20, 35, 0.8) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            color: #e5e5e5 !important;
-            padding: 5px 10px !important;
-            border-radius: 6px !important;
-            font-size: 11px !important;
-            outline: none !important;
-            width: 100% !important;
-            cursor: pointer !important;
+        .goog-text-highlight {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        html, body { top: 0px !important; }
+        #google_translate_element {
+            position: fixed !important;
+            left: -9999px !important;
+            top: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+        .lang-option-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            width: 100%;
+            text-align: left;
+            padding: 6px 8px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.03);
+            transition: background 0.15s ease, border-color 0.15s ease;
+            cursor: pointer;
+        }
+        .lang-option-btn:hover {
+            background: rgba(139, 92, 246, 0.22);
+            border-color: rgba(167, 139, 250, 0.35);
+        }
+        .lang-option-btn.active {
+            background: rgba(139, 92, 246, 0.32);
+            border-color: rgba(196, 181, 253, 0.65);
         }
 
         /* ==========================================================================
@@ -329,7 +346,8 @@
             #explorer-search-input,
             #assistant-input,
             #category-filter,
-            #pricing-filter-mobile {
+            #pricing-filter-mobile,
+            #language-search-input {
                 font-size: 16px !important;
             }
             .win-btn {
@@ -379,6 +397,13 @@
             }
             #language-popup, #volume-popup, #network-popup {
                 bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+            }
+            #language-popup {
+                right: 8px !important;
+                left: 8px !important;
+                width: auto !important;
+                max-width: 340px !important;
+                margin-left: auto !important;
             }
         }
 
@@ -578,6 +603,49 @@
         .theme-win98 #start-menu-pinned div:hover span {
             color: #ffffff !important;
         }
+        .theme-win98 #language-popup {
+            background: #c0c0c0 !important;
+            color: #000000 !important;
+        }
+        .theme-win98 #language-popup input {
+            background: #ffffff !important;
+            color: #000000 !important;
+            border-top: 2px solid #808080 !important;
+            border-left: 2px solid #808080 !important;
+            border-right: 2px solid #ffffff !important;
+            border-bottom: 2px solid #ffffff !important;
+            border-radius: 0px !important;
+        }
+        .theme-win98 #language-list {
+            background: #ffffff !important;
+            border-top: 2px solid #808080 !important;
+            border-left: 2px solid #808080 !important;
+            border-right: 2px solid #ffffff !important;
+            border-bottom: 2px solid #ffffff !important;
+            padding: 4px !important;
+        }
+        .theme-win98 .lang-option-btn {
+            background: transparent !important;
+            border-radius: 0px !important;
+            color: #000000 !important;
+        }
+        .theme-win98 .lang-option-btn span {
+            color: #000000 !important;
+        }
+        .theme-win98 .lang-option-btn:hover,
+        .theme-win98 .lang-option-btn.active {
+            background: #000080 !important;
+            border-color: #000080 !important;
+            color: #ffffff !important;
+        }
+        .theme-win98 .lang-option-btn:hover span,
+        .theme-win98 .lang-option-btn.active span {
+            color: #ffffff !important;
+        }
+        .theme-win98 #language-popup .lang-header-text,
+        .theme-win98 #language-status {
+            color: #000000 !important;
+        }
         .theme-win98 * {
             font-family: 'Tahoma', 'Arial', sans-serif !important;
         }
@@ -709,6 +777,7 @@
                             <div id="menu-dd-tools" class="hidden absolute top-6 left-0 bg-[#16172d] border border-white/20 rounded shadow-xl py-1 w-40 z-50 text-[11px] text-white/95">
                                 <div onclick="goToFavoritesPage()" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Favorites Folder</div>
                                 <div onclick="openPersonalizeWindow(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Personalize OS Theme</div>
+                                <div onclick="closeAllDropdowns(); toggleLanguagePopup(event);" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">🌐 Language...</div>
                                 <div onclick="goToAdminPage(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Control Panel</div>
                                 <hr class="border-white/10 my-1">
                                 <div id="menu-tools-auth" onclick="handleMenuAuthAction(); closeAllDropdowns();" class="px-3 py-1.5 hover:bg-purple-600/80 cursor-pointer transition">Log In...</div>
@@ -875,8 +944,9 @@
             <!-- System Tray (Clock, Network, Show Desktop) -->
             <div class="flex items-center space-x-1.5 sm:space-x-3 flex-shrink-0">
                 <!-- Language Bar Selector -->
-                <button id="language-tray-btn" class="bg-white/5 border border-white/10 px-2 py-1 rounded text-[11px] sm:text-xs text-white/85 font-bold hover:bg-white/15 transition select-none outline-none" onclick="toggleLanguagePopup(event)" title="Language Bar">
-                    EN
+                <button id="language-tray-btn" translate="no" aria-haspopup="true" aria-expanded="false" class="notranslate bg-white/5 border border-white/10 px-2 py-1 rounded text-[11px] sm:text-xs text-white/90 font-bold hover:bg-white/15 transition select-none outline-none flex items-center gap-1" onclick="toggleLanguagePopup(event)" title="Language: English (Original)">
+                    <span id="language-tray-flag" class="text-xs leading-none">🇬🇧</span>
+                    <span id="language-tray-code">EN</span>
                 </button>
                 <!-- System Tray Indicators -->
                 <div class="hidden sm:flex items-center space-x-2.5 text-white/70 text-sm">
@@ -1213,11 +1283,32 @@
                 </div>
             `);
             mountOverlay('language-popup', `
-                <div id="language-popup" class="aero-glass fixed bottom-14 right-2 sm:right-48 rounded-lg border border-white/25 w-52 p-3 hidden flex-col z-50">
-                    <div class="text-[10px] text-white/40 font-bold uppercase tracking-wider mb-2">Language Bar</div>
-                    <div id="google_translate_element" class="w-full text-xs text-white/50"></div>
+                <div id="language-popup" translate="no" class="notranslate aero-glass fixed bottom-14 right-2 sm:right-28 rounded-xl border border-white/25 w-72 sm:w-80 p-3 hidden flex-col z-50 shadow-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm">🌐</span>
+                            <span class="lang-header-text text-[11px] text-white/90 font-bold uppercase tracking-wider">Language</span>
+                            <span id="language-active-pill" class="px-1.5 py-0.5 rounded bg-purple-500/25 border border-purple-400/35 text-[9px] font-bold text-purple-200">EN</span>
+                        </div>
+                        <button onclick="closeLanguagePopup()" aria-label="Close Language Bar" class="win-btn win-btn-close bg-white/5 text-sm">×</button>
+                    </div>
+                    <div class="relative mb-2">
+                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] opacity-60 pointer-events-none">🔍</span>
+                        <input id="language-search-input" type="text" autocomplete="off" placeholder="Search 32 languages..."
+                               oninput="renderLanguageList(this.value)"
+                               onkeydown="handleLanguageSearchKeydown(event)"
+                               class="w-full pl-7 pr-2.5 py-1.5 rounded-lg text-xs bg-[#101126]/90 border border-white/15 outline-none focus:border-purple-400 text-white placeholder-white/40">
+                    </div>
+                    <div id="language-list" class="grid grid-cols-2 gap-1 max-h-60 overflow-y-auto custom-scrollbar pr-0.5"></div>
+                    <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                        <span id="language-status" class="text-[10px] text-white/55 truncate">English (Original)</span>
+                        <button id="language-reset-btn" onclick="selectLanguage('en')" class="hidden flex-shrink-0 px-2 py-1 rounded bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-semibold text-white/90 transition">
+                            ↺ English
+                        </button>
+                    </div>
                 </div>
             `);
+            mountOverlay('google_translate_element', `<div id="google_translate_element" aria-hidden="true"></div>`);
         }
 
         function ensureAssistantChatWindow() {
@@ -1412,25 +1503,173 @@
             `);
         }
 
+        const SUPPORTED_LANGUAGES = [
+            { code: 'en', short: 'EN', name: 'English', english: 'English (Original)', flag: '🇬🇧' },
+            { code: 'es', short: 'ES', name: 'Español', english: 'Spanish', flag: '🇪🇸' },
+            { code: 'fr', short: 'FR', name: 'Français', english: 'French', flag: '🇫🇷' },
+            { code: 'de', short: 'DE', name: 'Deutsch', english: 'German', flag: '🇩🇪' },
+            { code: 'bg', short: 'BG', name: 'Български', english: 'Bulgarian', flag: '🇧🇬' },
+            { code: 'it', short: 'IT', name: 'Italiano', english: 'Italian', flag: '🇮🇹' },
+            { code: 'pt', short: 'PT', name: 'Português', english: 'Portuguese', flag: '🇵🇹' },
+            { code: 'nl', short: 'NL', name: 'Nederlands', english: 'Dutch', flag: '🇳🇱' },
+            { code: 'pl', short: 'PL', name: 'Polski', english: 'Polish', flag: '🇵🇱' },
+            { code: 'ro', short: 'RO', name: 'Română', english: 'Romanian', flag: '🇷🇴' },
+            { code: 'el', short: 'EL', name: 'Ελληνικά', english: 'Greek', flag: '🇬🇷' },
+            { code: 'tr', short: 'TR', name: 'Türkçe', english: 'Turkish', flag: '🇹🇷' },
+            { code: 'ru', short: 'RU', name: 'Русский', english: 'Russian', flag: '🇷🇺' },
+            { code: 'uk', short: 'UK', name: 'Українська', english: 'Ukrainian', flag: '🇺🇦' },
+            { code: 'cs', short: 'CS', name: 'Čeština', english: 'Czech', flag: '🇨🇿' },
+            { code: 'hu', short: 'HU', name: 'Magyar', english: 'Hungarian', flag: '🇭🇺' },
+            { code: 'sv', short: 'SV', name: 'Svenska', english: 'Swedish', flag: '🇸🇪' },
+            { code: 'no', short: 'NO', name: 'Norsk', english: 'Norwegian', flag: '🇳🇴' },
+            { code: 'da', short: 'DA', name: 'Dansk', english: 'Danish', flag: '🇩🇰' },
+            { code: 'fi', short: 'FI', name: 'Suomi', english: 'Finnish', flag: '🇫🇮' },
+            { code: 'sr', short: 'SR', name: 'Српски', english: 'Serbian', flag: '🇷🇸' },
+            { code: 'hr', short: 'HR', name: 'Hrvatski', english: 'Croatian', flag: '🇭🇷' },
+            { code: 'ar', short: 'AR', name: 'العربية', english: 'Arabic', flag: '🇸🇦', rtl: true },
+            { code: 'he', short: 'HE', name: 'עברית', english: 'Hebrew', flag: '🇮🇱', rtl: true },
+            { code: 'hi', short: 'HI', name: 'हिन्दी', english: 'Hindi', flag: '🇮🇳' },
+            { code: 'zh-CN', short: 'ZH', name: '简体中文', english: 'Chinese (Simplified)', flag: '🇨🇳' },
+            { code: 'zh-TW', short: 'ZH', name: '繁體中文', english: 'Chinese (Traditional)', flag: '🇹🇼' },
+            { code: 'ja', short: 'JA', name: '日本語', english: 'Japanese', flag: '🇯🇵' },
+            { code: 'ko', short: 'KO', name: '한국어', english: 'Korean', flag: '🇰🇷' },
+            { code: 'vi', short: 'VI', name: 'Tiếng Việt', english: 'Vietnamese', flag: '🇻🇳' },
+            { code: 'th', short: 'TH', name: 'ไทย', english: 'Thai', flag: '🇹🇭' },
+            { code: 'id', short: 'ID', name: 'Bahasa Indonesia', english: 'Indonesian', flag: '🇮🇩' }
+        ];
+
         let googleTranslateLoaded = false;
+        let googleTranslateReady = false;
+        let pendingLanguageCode = null;
+        let activeLanguageCode = 'en';
+
+        function getLanguageMeta(code) {
+            return SUPPORTED_LANGUAGES.find(l => l.code === code) || SUPPORTED_LANGUAGES[0];
+        }
+
+        function readGoogTransCookie() {
+            const match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+            if (!match) return null;
+            try {
+                const decoded = decodeURIComponent(match[1]);
+                const parts = decoded.split('/').filter(Boolean);
+                return parts.length >= 2 ? parts[1] : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function getSavedLanguage() {
+            const stored = localStorage.getItem('selected-language');
+            if (stored && SUPPORTED_LANGUAGES.some(l => l.code === stored)) return stored;
+            const fromCookie = readGoogTransCookie();
+            if (fromCookie && SUPPORTED_LANGUAGES.some(l => l.code === fromCookie)) return fromCookie;
+            return 'en';
+        }
+
+        function setGoogTransCookie(langCode) {
+            const host = window.location.hostname;
+            const isLocal = host === 'localhost' || host === '127.0.0.1' || /^\d+\.\d+\.\d+\.\d+$/.test(host);
+            const parts = host.split('.');
+            const rootDomain = (!isLocal && parts.length >= 2)
+                ? '.' + parts.slice(parts.length >= 3 && parts[parts.length - 2].length <= 2 ? -3 : -2).join('.')
+                : null;
+
+            if (!langCode || langCode === 'en') {
+                const expired = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax';
+                document.cookie = expired;
+                if (rootDomain) document.cookie = `${expired}; domain=${rootDomain}`;
+                if (!isLocal) document.cookie = `${expired}; domain=.${host}`;
+            } else {
+                const val = `googtrans=/en/${langCode}; path=/; SameSite=Lax`;
+                document.cookie = val;
+                if (rootDomain) document.cookie = `${val}; domain=${rootDomain}`;
+            }
+        }
+
+        function updateLanguageTrayUI(langCode, statusText = null) {
+            const meta = getLanguageMeta(langCode);
+            const flagEl = document.getElementById('language-tray-flag');
+            const codeEl = document.getElementById('language-tray-code');
+            const trayBtn = document.getElementById('language-tray-btn');
+            const pillEl = document.getElementById('language-active-pill');
+            const resetBtn = document.getElementById('language-reset-btn');
+            const statusEl = document.getElementById('language-status');
+
+            if (flagEl) flagEl.textContent = meta.flag;
+            if (codeEl) codeEl.textContent = meta.short;
+            if (trayBtn) trayBtn.title = `Language: ${meta.english} (${meta.name}) — Click to switch`;
+            if (pillEl) pillEl.textContent = `${meta.flag} ${meta.short}`;
+            if (resetBtn) resetBtn.classList.toggle('hidden', meta.code === 'en');
+            if (statusEl) {
+                statusEl.innerHTML = statusText || (meta.code === 'en' ? 'English (Original)' : `Active: ${escHtml(meta.name)}`);
+            }
+        }
+
         window.googleTranslateElementInit = function () {
             ensureTrayPopups();
             if (window.google && window.google.translate) {
-                new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+                new window.google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: SUPPORTED_LANGUAGES.map(l => l.code).join(','),
+                    autoDisplay: false
+                }, 'google_translate_element');
+                googleTranslateReady = true;
+                if (pendingLanguageCode && pendingLanguageCode !== 'en') {
+                    applyGoogleTranslateCombo(pendingLanguageCode);
+                }
             }
         };
+
         function loadGoogleTranslateScript() {
             if (googleTranslateLoaded) return;
             googleTranslateLoaded = true;
             ensureTrayPopups();
-            const el = document.getElementById('google_translate_element');
-            if (el && !el.innerHTML.trim()) {
-                el.textContent = 'Loading translation...';
-            }
             const s = document.createElement('script');
             s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
             s.async = true;
+            s.onerror = () => {
+                if (pendingLanguageCode && pendingLanguageCode !== 'en') {
+                    showTranslateFallbackHint(pendingLanguageCode);
+                }
+            };
             document.head.appendChild(s);
+        }
+
+        function keepBodyPinnedTop() {
+            if (document.body && document.body.style.top && document.body.style.top !== '0px') {
+                document.body.style.top = '0px';
+            }
+        }
+
+        function showTranslateFallbackHint(langCode) {
+            const meta = getLanguageMeta(langCode);
+            updateLanguageTrayUI(
+                langCode,
+                `<button onclick="translateRedirect('${meta.code}')" class="text-purple-300 hover:underline font-semibold">Open ${escHtml(meta.name)} via Google Translate ↗</button>`
+            );
+        }
+
+        function applyGoogleTranslateCombo(langCode, attempt = 0) {
+            const combo = document.querySelector('#google_translate_element select.goog-te-combo');
+            if (combo && combo.options && combo.options.length > 1) {
+                const hasOption = Array.from(combo.options).some(opt => opt.value === langCode);
+                if (hasOption) {
+                    combo.value = langCode;
+                    combo.dispatchEvent(new Event('change', { bubbles: true }));
+                    pendingLanguageCode = null;
+                    const meta = getLanguageMeta(langCode);
+                    updateLanguageTrayUI(langCode, `Translated to ${escHtml(meta.name)}`);
+                    setTimeout(keepBodyPinnedTop, 250);
+                    setTimeout(keepBodyPinnedTop, 1000);
+                    return;
+                }
+            }
+            if (attempt < 30) {
+                setTimeout(() => applyGoogleTranslateCombo(langCode, attempt + 1), 150);
+            } else {
+                showTranslateFallbackHint(langCode);
+            }
         }
 
         function setMetaTag(selector, attrName, value) {
@@ -2336,9 +2575,13 @@
             if (isNetworkOpen && netPopup && !netPopup.contains(e.target)) { netPopup.classList.add('hidden'); isNetworkOpen = false; }
             if (isLanguageOpen && langPopup && !langPopup.contains(e.target)) {
                 const isGT = e.target.closest('.goog-te-menu-value, .goog-te-combo, .skiptranslate, [class*="goog-"], #language-tray-btn');
-                if (!isGT) { langPopup.classList.add('hidden'); isLanguageOpen = false; }
+                if (!isGT) closeLanguagePopup();
             }
             closeAllDropdowns();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isLanguageOpen) closeLanguagePopup();
         });
 
         function closeAllDropdowns() {
@@ -2407,42 +2650,96 @@
         function toggleVolumePopup(e) {
             if (e) e.stopPropagation();
             ensureTrayPopups();
-            isVolumeOpen = !isVolumeOpen; isNetworkOpen = false; isLanguageOpen = false;
+            isVolumeOpen = !isVolumeOpen; isNetworkOpen = false;
             document.getElementById('volume-popup').classList.toggle('hidden', !isVolumeOpen);
             document.getElementById('network-popup').classList.add('hidden');
-            document.getElementById('language-popup').classList.add('hidden');
+            closeLanguagePopup();
         }
 
         function toggleNetworkPopup(e) {
             if (e) e.stopPropagation();
             ensureTrayPopups();
-            isNetworkOpen = !isNetworkOpen; isVolumeOpen = false; isLanguageOpen = false;
+            isNetworkOpen = !isNetworkOpen; isVolumeOpen = false;
             document.getElementById('network-popup').classList.toggle('hidden', !isNetworkOpen);
             document.getElementById('volume-popup').classList.add('hidden');
-            document.getElementById('language-popup').classList.add('hidden');
+            closeLanguagePopup();
         }
 
-        const LANGUAGES_FALLBACK = [
-            { code: 'es', name: 'Español', flag: '🇪🇸' },
-            { code: 'fr', name: 'Français', flag: '🇫🇷' },
-            { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-            { code: 'bg', name: 'Български', flag: '🇧🇬' },
-            { code: 'it', name: 'Italiano', flag: '🇮🇹' },
-            { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-            { code: 'tr', name: 'Türkçe', flag: '🇹🇷' },
-            { code: 'zh-CN', name: '中文', flag: '🇨🇳' }
-        ];
+        function renderLanguageList(query = '') {
+            const listEl = document.getElementById('language-list');
+            if (!listEl) return;
+            const q = String(query || '').trim().toLowerCase();
+            const filtered = q
+                ? SUPPORTED_LANGUAGES.filter(l =>
+                    l.name.toLowerCase().includes(q) ||
+                    l.english.toLowerCase().includes(q) ||
+                    l.code.toLowerCase().includes(q) ||
+                    l.short.toLowerCase().includes(q)
+                )
+                : SUPPORTED_LANGUAGES;
 
-        function renderLanguageFallback() {
-            const el = document.getElementById('google_translate_element');
-            if (!el) return;
-            let html = `<div class="grid grid-cols-2 gap-1 px-1 mt-1 font-sans">
-                <div onclick="translateRedirect('en')" class="flex items-center space-x-1.5 p-1 rounded hover:bg-white/10 cursor-pointer text-[10px] text-white/90"><span>🇺🇸</span><span>English</span></div>`;
-            LANGUAGES_FALLBACK.forEach(lang => {
-                html += `<div onclick="translateRedirect('${lang.code}')" class="flex items-center space-x-1.5 p-1 rounded hover:bg-white/10 cursor-pointer text-[10px] text-white/90"><span>${lang.flag}</span><span class="truncate">${lang.name}</span></div>`;
-            });
-            html += `</div>`;
-            el.innerHTML = html;
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="col-span-2 text-center py-4 text-[11px] text-white/50">No matching language</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(lang => {
+                const isActive = lang.code === activeLanguageCode;
+                return `
+                    <button type="button" onclick="selectLanguage('${lang.code}')" class="lang-option-btn ${isActive ? 'active' : ''}" data-lang="${lang.code}">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-sm leading-none flex-shrink-0">${lang.flag}</span>
+                            <div class="min-w-0 leading-tight">
+                                <div class="text-[11px] font-semibold text-white/95 truncate">${escHtml(lang.name)}</div>
+                                <div class="text-[9px] text-white/45 truncate">${escHtml(lang.english)}</div>
+                            </div>
+                        </div>
+                        ${isActive ? '<span class="text-[11px] font-bold text-purple-300 flex-shrink-0">✓</span>' : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function handleLanguageSearchKeydown(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const firstBtn = document.querySelector('#language-list .lang-option-btn');
+                if (firstBtn && firstBtn.dataset.lang) {
+                    selectLanguage(firstBtn.dataset.lang);
+                }
+            }
+        }
+
+        function selectLanguage(langCode) {
+            const meta = getLanguageMeta(langCode);
+            const wasTranslated = activeLanguageCode !== 'en' ||
+                document.documentElement.classList.contains('translated-ltr') ||
+                document.documentElement.classList.contains('translated-rtl');
+
+            activeLanguageCode = meta.code;
+            localStorage.setItem('selected-language', meta.code);
+            setGoogTransCookie(meta.code);
+            document.documentElement.lang = meta.code;
+
+            const searchInput = document.getElementById('language-search-input');
+            renderLanguageList(searchInput ? searchInput.value : '');
+
+            if (meta.code === 'en') {
+                pendingLanguageCode = null;
+                updateLanguageTrayUI('en', 'Restoring English...');
+                if (wasTranslated) {
+                    window.location.reload();
+                    return;
+                }
+                updateLanguageTrayUI('en', 'English (Original)');
+                closeLanguagePopup();
+                return;
+            }
+
+            pendingLanguageCode = meta.code;
+            updateLanguageTrayUI(meta.code, `Translating to ${escHtml(meta.name)}...`);
+            loadGoogleTranslateScript();
+            applyGoogleTranslateCombo(meta.code);
         }
 
         function translateRedirect(langCode) {
@@ -2450,19 +2747,54 @@
             else window.open(`https://translate.google.com/translate?sl=en&tl=${langCode}&u=${encodeURIComponent(window.location.href)}`, '_blank');
         }
 
+        function closeLanguagePopup() {
+            const popup = document.getElementById('language-popup');
+            if (popup) {
+                popup.classList.add('hidden');
+                popup.classList.remove('flex');
+            }
+            isLanguageOpen = false;
+            const btn = document.getElementById('language-tray-btn');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
         function toggleLanguagePopup(e) {
             if (e) e.stopPropagation();
             ensureTrayPopups();
             isLanguageOpen = !isLanguageOpen; isVolumeOpen = false; isNetworkOpen = false;
-            document.getElementById('language-popup').classList.toggle('hidden', !isLanguageOpen);
+            const popup = document.getElementById('language-popup');
+            if (popup) {
+                popup.classList.toggle('hidden', !isLanguageOpen);
+                popup.classList.toggle('flex', isLanguageOpen);
+            }
+            const btn = document.getElementById('language-tray-btn');
+            if (btn) btn.setAttribute('aria-expanded', String(isLanguageOpen));
             document.getElementById('volume-popup').classList.add('hidden');
             document.getElementById('network-popup').classList.add('hidden');
             if (isLanguageOpen) {
+                const searchInput = document.getElementById('language-search-input');
+                if (searchInput) {
+                    searchInput.value = '';
+                    setTimeout(() => searchInput.focus(), 30);
+                }
+                renderLanguageList('');
+                updateLanguageTrayUI(activeLanguageCode);
                 loadGoogleTranslateScript();
-                const el = document.getElementById('google_translate_element');
-                setTimeout(() => {
-                    if (el && (el.innerHTML.includes('Loading translation...') || !el.innerHTML.trim())) renderLanguageFallback();
-                }, 1500);
+            }
+        }
+
+        function initLanguageBar() {
+            activeLanguageCode = getSavedLanguage();
+            updateLanguageTrayUI(activeLanguageCode);
+            if (activeLanguageCode !== 'en') {
+                document.documentElement.lang = activeLanguageCode;
+                setGoogTransCookie(activeLanguageCode);
+                pendingLanguageCode = activeLanguageCode;
+                loadGoogleTranslateScript();
+            }
+            const bodyObserver = new MutationObserver(() => keepBodyPinnedTop());
+            if (document.body) {
+                bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['style'] });
             }
         }
 
@@ -3157,10 +3489,8 @@
             const savedTheme = localStorage.getItem('selected-theme') || 'win7';
             applyTheme(savedTheme);
 
-            // Only auto-load Google Translate if user previously selected a translation cookie
-            if (document.cookie && document.cookie.includes('googtrans=')) {
-                loadGoogleTranslateScript();
-            }
+            // Sync Language Bar tray indicator and restore any previously selected language
+            initLanguageBar();
 
             initShortcutsState();
 

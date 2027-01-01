@@ -260,6 +260,15 @@
                 </button>
             </div>
             <div id="health-summary" class="hidden p-4 rounded-xl bg-purple-900/30 border border-purple-500/30 text-xs text-purple-100"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div id="health-filters" class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <button onclick="setHealthFilter('all')" data-health-filter="all" class="health-filter-btn px-3 py-1.5 rounded-lg bg-purple-600/30 border border-purple-400/50 text-white font-semibold">All</button>
+                    <button onclick="setHealthFilter('issues')" data-health-filter="issues" class="health-filter-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-purple-200/75 hover:bg-white/10 font-semibold">Issues Only</button>
+                    <button onclick="setHealthFilter('broken')" data-health-filter="broken" class="health-filter-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-red-300/80 hover:bg-white/10 font-semibold">Broken / Timeout</button>
+                    <button onclick="setHealthFilter('unchecked')" data-health-filter="unchecked" class="health-filter-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 font-semibold">Unchecked</button>
+                </div>
+                <input type="text" id="health-search" oninput="renderLinkHealthList()" placeholder="Filter by name or URL..." class="px-3 py-1.5 rounded-lg text-xs w-56">
+            </div>
             <div id="health-list" class="space-y-2.5"></div>
         </div>
 
@@ -522,41 +531,101 @@
             } catch (error) {}
         }
 
+        let healthRowsCache = [];
+        let activeHealthFilter = 'all';
+
+        function setHealthFilter(filter) {
+            activeHealthFilter = filter;
+            document.querySelectorAll('.health-filter-btn').forEach(btn => {
+                const isActive = btn.dataset.healthFilter === filter;
+                btn.classList.toggle('bg-purple-600/30', isActive);
+                btn.classList.toggle('border-purple-400/50', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('bg-white/5', !isActive);
+                btn.classList.toggle('border-white/10', !isActive);
+            });
+            renderLinkHealthList();
+        }
+
+        function renderLinkHealthList() {
+            const listEl = document.getElementById('health-list');
+            if (!listEl) return;
+            const q = (document.getElementById('health-search')?.value || '').trim().toLowerCase();
+
+            const filtered = healthRowsCache.filter(s => {
+                const isBrokenOrTimeout = s.link_status === 'broken' || s.link_status === 'timeout';
+                const hasPricingShift = Boolean(s.pricing_changed_flag);
+                const hasIssue = isBrokenOrTimeout || hasPricingShift;
+                const isUnchecked = !s.link_status || s.link_status === 'unchecked';
+
+                if (activeHealthFilter === 'issues' && !hasIssue) return false;
+                if (activeHealthFilter === 'broken' && !isBrokenOrTimeout) return false;
+                if (activeHealthFilter === 'unchecked' && !isUnchecked) return false;
+                if (q && !String(s.name || '').toLowerCase().includes(q) && !String(s.url || '').toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            if (!filtered.length) {
+                listEl.innerHTML = '<div class="bg-gray-900/30 border border-purple-500/10 rounded-xl p-8 text-center text-purple-300/50 text-xs">No matching services in this filter.</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(s => {
+                const isBrokenOrTimeout = s.link_status === 'broken' || s.link_status === 'timeout';
+                const hasPricingShift = Boolean(s.pricing_changed_flag);
+                const hasIssue = isBrokenOrTimeout || hasPricingShift;
+                const badge = s.link_status === 'ok' || s.link_status === 'redirect'
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                    : (isBrokenOrTimeout
+                        ? 'bg-red-500/20 text-red-300 border-red-500/30'
+                        : 'bg-gray-700/40 text-gray-300 border-gray-600/30');
+                const rowClass = isBrokenOrTimeout
+                    ? 'bg-red-950/15 border border-red-500/30'
+                    : (hasPricingShift
+                        ? 'bg-amber-950/10 border border-amber-500/30'
+                        : 'bg-gray-900/40 border border-purple-500/10');
+                const deleteBtnClass = hasIssue
+                    ? 'px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-500/45 text-red-200 hover:bg-red-500/35 transition font-semibold'
+                    : 'text-red-400/80 hover:text-red-300 hover:underline font-semibold';
+                return `
+                    <div class="${rowClass} rounded-xl p-3.5 flex items-center justify-between flex-wrap gap-2 text-xs">
+                        <div class="min-w-0">
+                            <span class="font-bold text-white">${escapeHtml(s.name)}</span>
+                            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-purple-300 hover:underline ml-2 break-all">${escapeHtml(s.url)}</a>
+                            ${hasPricingShift ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠ Pricing Shift Detected</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-2 py-0.5 rounded border text-[10px] uppercase font-bold ${badge}">${escapeHtml(s.link_status || 'unchecked')} ${s.http_status ? `(${s.http_status})` : ''}</span>
+                            <span class="text-[10px] text-white/40">${s.last_checked_at ? new Date(s.last_checked_at).toLocaleDateString() : 'Never'}</span>
+                            <button onclick="editService(${s.id})" class="text-purple-400 hover:underline font-semibold">Edit</button>
+                            <button onclick="deleteService(${s.id})" class="${deleteBtnClass}" title="Delete listing permanently">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         async function loadLinkHealth() {
             try {
-                const resp = await fetch('/api/admin/link-health', { credentials: 'include' });
+                const resp = await fetch('/api/admin/link-health', { credentials: 'include', cache: 'no-store' });
                 const rows = await resp.json();
-                rows.forEach(s => { serviceNamesById[s.id] = s.name; });
-                document.getElementById('health-list').innerHTML = rows.map(s => {
-                    const isBrokenOrTimeout = s.link_status === 'broken' || s.link_status === 'timeout';
-                    const hasPricingShift = Boolean(s.pricing_changed_flag);
-                    const hasIssue = isBrokenOrTimeout || hasPricingShift;
-                    const badge = s.link_status === 'ok' || s.link_status === 'redirect'
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                        : (isBrokenOrTimeout
-                            ? 'bg-red-500/20 text-red-300 border-red-500/30'
-                            : 'bg-gray-700/40 text-gray-300 border-gray-600/30');
-                    const rowClass = isBrokenOrTimeout
-                        ? 'bg-red-950/15 border border-red-500/30'
-                        : (hasPricingShift
-                            ? 'bg-amber-950/10 border border-amber-500/30'
-                            : 'bg-gray-900/40 border border-purple-500/10');
-                    return `
-                        <div class="${rowClass} rounded-xl p-3.5 flex items-center justify-between flex-wrap gap-2 text-xs">
-                            <div class="min-w-0">
-                                <span class="font-bold text-white">${escapeHtml(s.name)}</span>
-                                <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-purple-300 hover:underline ml-2 break-all">${escapeHtml(s.url)}</a>
-                                ${hasPricingShift ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠ Pricing Shift Detected</span>' : ''}
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded border text-[10px] uppercase font-bold ${badge}">${escapeHtml(s.link_status || 'unchecked')} ${s.http_status ? `(${s.http_status})` : ''}</span>
-                                <span class="text-[10px] text-white/40">${s.last_checked_at ? new Date(s.last_checked_at).toLocaleDateString() : 'Never'}</span>
-                                <button onclick="editService(${s.id})" class="text-purple-400 hover:underline font-semibold">Edit</button>
-                                ${hasIssue ? `<button onclick="deleteService(${s.id})" class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-500/35 text-red-300 hover:bg-red-500/30 transition font-semibold" title="Delete service with issue">Delete</button>` : ''}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                healthRowsCache = Array.isArray(rows) ? rows : [];
+                healthRowsCache.forEach(s => { serviceNamesById[s.id] = s.name; });
+
+                const brokenCount = healthRowsCache.filter(s => s.link_status === 'broken' || s.link_status === 'timeout').length;
+                const issuesCount = healthRowsCache.filter(s => s.link_status === 'broken' || s.link_status === 'timeout' || Boolean(s.pricing_changed_flag)).length;
+                const uncheckedCount = healthRowsCache.filter(s => !s.link_status || s.link_status === 'unchecked').length;
+
+                const setLabel = (filter, label) => {
+                    const b = document.querySelector(`[data-health-filter="${filter}"]`);
+                    if (b) b.textContent = label;
+                };
+                setLabel('all', `All (${healthRowsCache.length})`);
+                setLabel('issues', `Issues Only (${issuesCount})`);
+                setLabel('broken', `Broken / Timeout (${brokenCount})`);
+                setLabel('unchecked', `Unchecked (${uncheckedCount})`);
+
+                renderLinkHealthList();
             } catch (e) {}
         }
 

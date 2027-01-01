@@ -256,7 +256,7 @@
                     <p class="text-xs text-purple-200/60 mt-1">Weekly background cron pings listed URLs, flags dead links, and detects Free → Paid pricing shifts.</p>
                 </div>
                 <button onclick="runHealthCheckNow()" id="run-health-btn" class="gradient-bg text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition text-xs font-semibold">
-                    🔍 Run Batch Check (20 URLs)
+                    🔍 Run Batch Check (50 URLs)
                 </button>
             </div>
             <div id="health-summary" class="hidden p-4 rounded-xl bg-purple-900/30 border border-purple-500/30 text-xs text-purple-100"></div>
@@ -398,6 +398,16 @@
         else document.body.classList.add('theme-win7');
 
         let currentUser = null;
+        const serviceNamesById = {};
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         async function checkAdmin() {
             try {
@@ -484,6 +494,7 @@
             try {
                 const response = await fetch('/api/admin/services', { credentials: 'include' });
                 const services = await response.json();
+                services.forEach(s => { serviceNamesById[s.id] = s.name; });
                 document.getElementById('services-list').innerHTML = services.map(service => `
                     <div class="bg-gray-900/40 border border-purple-500/15 rounded-xl p-4 hover:border-purple-500/30 transition flex justify-between items-center flex-wrap gap-3">
                         <div class="flex-1 min-w-[220px]">
@@ -515,23 +526,33 @@
             try {
                 const resp = await fetch('/api/admin/link-health', { credentials: 'include' });
                 const rows = await resp.json();
+                rows.forEach(s => { serviceNamesById[s.id] = s.name; });
                 document.getElementById('health-list').innerHTML = rows.map(s => {
+                    const isBrokenOrTimeout = s.link_status === 'broken' || s.link_status === 'timeout';
+                    const hasPricingShift = Boolean(s.pricing_changed_flag);
+                    const hasIssue = isBrokenOrTimeout || hasPricingShift;
                     const badge = s.link_status === 'ok' || s.link_status === 'redirect'
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                        : (s.link_status === 'broken' || s.link_status === 'timeout'
+                        : (isBrokenOrTimeout
                             ? 'bg-red-500/20 text-red-300 border-red-500/30'
                             : 'bg-gray-700/40 text-gray-300 border-gray-600/30');
+                    const rowClass = isBrokenOrTimeout
+                        ? 'bg-red-950/15 border border-red-500/30'
+                        : (hasPricingShift
+                            ? 'bg-amber-950/10 border border-amber-500/30'
+                            : 'bg-gray-900/40 border border-purple-500/10');
                     return `
-                        <div class="bg-gray-900/40 border border-purple-500/10 rounded-xl p-3.5 flex items-center justify-between flex-wrap gap-2 text-xs">
+                        <div class="${rowClass} rounded-xl p-3.5 flex items-center justify-between flex-wrap gap-2 text-xs">
                             <div class="min-w-0">
-                                <span class="font-bold text-white">${s.name}</span>
-                                <span class="text-white/40 ml-2">${s.url}</span>
-                                ${s.pricing_changed_flag ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠ Pricing Shift Detected</span>' : ''}
+                                <span class="font-bold text-white">${escapeHtml(s.name)}</span>
+                                <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="text-white/40 hover:text-purple-300 hover:underline ml-2 break-all">${escapeHtml(s.url)}</a>
+                                ${hasPricingShift ? '<span class="ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠ Pricing Shift Detected</span>' : ''}
                             </div>
                             <div class="flex items-center gap-3">
-                                <span class="px-2 py-0.5 rounded border text-[10px] uppercase font-bold ${badge}">${s.link_status || 'unchecked'} ${s.http_status ? `(${s.http_status})` : ''}</span>
+                                <span class="px-2 py-0.5 rounded border text-[10px] uppercase font-bold ${badge}">${escapeHtml(s.link_status || 'unchecked')} ${s.http_status ? `(${s.http_status})` : ''}</span>
                                 <span class="text-[10px] text-white/40">${s.last_checked_at ? new Date(s.last_checked_at).toLocaleDateString() : 'Never'}</span>
                                 <button onclick="editService(${s.id})" class="text-purple-400 hover:underline font-semibold">Edit</button>
+                                ${hasIssue ? `<button onclick="deleteService(${s.id})" class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-500/35 text-red-300 hover:bg-red-500/30 transition font-semibold" title="Delete service with issue">Delete</button>` : ''}
                             </div>
                         </div>
                     `;
@@ -542,23 +563,28 @@
         async function runHealthCheckNow() {
             const btn = document.getElementById('run-health-btn');
             const box = document.getElementById('health-summary');
-            btn.disabled = true; btn.textContent = 'Checking URLs...';
+            btn.disabled = true; btn.textContent = 'Checking 50 URLs...';
             try {
                 const resp = await fetch('/api/admin/link-health/run', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     credentials: 'include',
-                    body: JSON.stringify({ limit: 20 })
+                    body: JSON.stringify({ limit: 50 })
                 });
                 const data = await resp.json();
+                if (!resp.ok) throw new Error(data.error || 'Health check failed');
                 box.classList.remove('hidden');
-                box.textContent = `Checked ${data.checked} services — OK: ${data.ok}, Broken: ${data.broken}, Timeout: ${data.timeout}, Pricing Shift Alerts: ${data.pricingAlerts}`;
+                if (data.alreadyRunning) {
+                    box.textContent = 'A link health check is already running in the background. Please try again shortly.';
+                } else {
+                    box.textContent = `Checked ${data.checked} services — OK: ${data.ok}, Broken: ${data.broken}, Timeout: ${data.timeout}, Pricing Shift Alerts: ${data.pricingAlerts}`;
+                }
                 loadLinkHealth();
                 loadStats();
             } catch (e) {
-                alert('Health check failed');
+                alert('Health check failed: ' + (e.message || 'Unknown error'));
             } finally {
-                btn.disabled = false; btn.textContent = '🔍 Run Batch Check (20 URLs)';
+                btn.disabled = false; btn.textContent = '🔍 Run Batch Check (50 URLs)';
             }
         }
 
@@ -719,9 +745,23 @@
         }
 
         async function deleteService(id) {
-            if (confirm('Delete this service?')) {
-                await fetch(`/api/admin/services/${id}`, { method: 'DELETE', credentials: 'include' });
-                loadServices(); loadStats();
+            const serviceName = serviceNamesById[id];
+            const promptMsg = serviceName
+                ? `Delete "${serviceName}" permanently from the directory?`
+                : 'Delete this service?';
+            if (confirm(promptMsg)) {
+                try {
+                    const resp = await fetch(`/api/admin/services/${id}`, { method: 'DELETE', credentials: 'include' });
+                    if (!resp.ok) {
+                        const err = await resp.json().catch(() => ({}));
+                        return alert('Delete failed: ' + (err.error || resp.statusText));
+                    }
+                    loadServices();
+                    loadLinkHealth();
+                    loadStats();
+                } catch (e) {
+                    alert('Delete failed: ' + (e.message || 'Network error'));
+                }
             }
         }
 

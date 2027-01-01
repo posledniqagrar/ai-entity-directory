@@ -130,6 +130,13 @@ async function initializeDatabase() {
       status TEXT DEFAULT 'new',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS deleted_services (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT,
+      url TEXT,
+      deleted_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   await migrateSchema();
@@ -232,8 +239,17 @@ async function ensureColumns(table, columns) {
 }
 
 async function seedServices() {
+  const deletedRows = await db.all('SELECT name, url FROM deleted_services');
+  const deletedNames = new Set(deletedRows.map(r => String(r.name || '').toLowerCase()).filter(Boolean));
+  const deletedUrls = new Set(deletedRows.map(r => String(r.url || '').toLowerCase()).filter(Boolean));
+
+  const isDeleted = (service) =>
+    deletedNames.has(String(service.name || '').toLowerCase()) ||
+    deletedUrls.has(String(service.url || '').toLowerCase());
+
   let insertedCount = 0;
   for (const service of aiServices) {
+    if (isDeleted(service)) continue;
     const slug = toSlug(service.name);
     const pricingModel = service.pricing_model || inferPricingModel(service.name, service.description);
     const pricingDetails = service.pricing_details || null;
@@ -252,6 +268,7 @@ async function seedServices() {
 
   // Sync existing seeded services cleanly without touching user-submitted entries
   for (const service of aiServices) {
+    if (isDeleted(service)) continue;
     await db.run(`
       UPDATE services 
       SET is_featured = ?,

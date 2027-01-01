@@ -55,7 +55,7 @@ async function checkSingleService(service) {
   return { id: service.id, name: service.name, url: service.url, status, httpStatus, pricingChangedFlag };
 }
 
-async function runLinkHealthCheck({ limit = 25, onlyStale = false } = {}) {
+async function runLinkHealthCheck({ limit = 50, onlyStale = false } = {}) {
   if (isRunningCheck) {
     return { alreadyRunning: true, checked: 0, results: [] };
   }
@@ -71,8 +71,8 @@ async function runLinkHealthCheck({ limit = 25, onlyStale = false } = {}) {
 
     const services = await db.all(query, [limit]);
 
-    // Check in batches of 5 for politeness & speed
-    const batchSize = 5;
+    // Check in batches of 10 for politeness & speed across 50-URL runs
+    const batchSize = 10;
     for (let i = 0; i < services.length; i += batchSize) {
       const batch = services.slice(i, i + batchSize);
       const batchResults = await Promise.all(batch.map(checkSingleService));

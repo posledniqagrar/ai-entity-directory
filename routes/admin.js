@@ -92,6 +92,11 @@ router.post('/approve/:id', async (req, res) => {
   const isFeaturedTier = pending.submission_tier === 'featured';
 
   await db.run(
+    'DELETE FROM deleted_services WHERE LOWER(name) = LOWER(?) OR LOWER(url) = LOWER(?)',
+    [pending.name, pending.url]
+  );
+
+  await db.run(
     `INSERT INTO services (
       name, slug, description, url, category, logo_url, status,
       is_featured, is_sponsored, sponsor_tier, pricing_model, pricing_details,
@@ -168,6 +173,11 @@ router.post('/services', [
   const db = getDb();
   const slug = await makeUniqueSlug(db, name);
 
+  await db.run(
+    'DELETE FROM deleted_services WHERE LOWER(name) = LOWER(?) OR LOWER(url) = LOWER(?)',
+    [name, url]
+  );
+
   const result = await db.run(
     `INSERT INTO services (
       name, slug, description, url, category, logo_url, status,
@@ -234,8 +244,14 @@ router.put('/services/:id', [
 // Delete service
 router.delete('/services/:id', async (req, res) => {
   const db = getDb();
+  const existing = await db.get('SELECT id, name, url FROM services WHERE id = ?', [req.params.id]);
+  if (!existing) {
+    return res.status(404).json({ error: 'Service not found' });
+  }
+  await db.run('INSERT INTO deleted_services (name, url) VALUES (?, ?)', [existing.name, existing.url]);
+  await db.run('DELETE FROM favorites WHERE service_id = ?', [req.params.id]);
   await db.run('DELETE FROM services WHERE id = ?', [req.params.id]);
-  res.json({ message: 'Service deleted successfully' });
+  res.json({ message: 'Service deleted successfully', id: existing.id, name: existing.name });
 });
 
 // Automated Link & Pricing Health Check status + trigger
@@ -254,7 +270,7 @@ router.get('/link-health', async (req, res) => {
 
 router.post('/link-health/run', async (req, res) => {
   try {
-    const limit = Math.min(80, Math.max(5, parseInt(req.body?.limit) || 20));
+    const limit = Math.min(100, Math.max(5, parseInt(req.body?.limit) || 50));
     const summary = await runLinkHealthCheck({ limit, onlyStale: false });
     res.json(summary);
   } catch (err) {
